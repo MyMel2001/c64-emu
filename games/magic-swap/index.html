@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Magic Swap</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../_web/style.css">
+</head>
+<body>
+<header>
+<a class="back" href="../index.html">All games</a>
+<h1>Magic Swap</h1>
+<p class="lead">Swap numbers in a 3 by 3 grid until every line adds to 15.</p>
+</header>
+<main>
+<div id="stage">
+<div id="view">
+<canvas id="screen" width="384" height="272" tabindex="0" aria-label="C64 screen"></canvas>
+<button id="play" type="button">Start</button>
+<div class="badge" id="loading" hidden>Loading</div>
+<div class="badge" id="paused" hidden>Paused</div>
+</div>
+<div id="keyboard" role="group" aria-label="C64 keyboard" hidden></div>
+</div>
+<div class="bar">
+<button id="pause" type="button" aria-pressed="false">Pause</button>
+<button id="fast" type="button" aria-pressed="false">Fast forward</button>
+<button id="reset" type="button">Restart</button>
+<button id="mute" type="button" aria-pressed="false">Sound is on</button>
+<button id="keys" type="button" aria-pressed="false">C64 keyboard</button>
+<button id="full" type="button">Full screen</button>
+<a class="button main" href="magic-swap.d64" download>Download disk image (.d64)</a>
+</div>
+<p id="note" role="status"></p>
+<div class="bar" id="saves" hidden>
+<span>This game saved files in this browser.</span>
+<button id="get-saves" type="button">Disk with your files</button>
+<button id="drop-saves" type="button">Erase them</button>
+</div>
+<h2>How to play</h2>
+<pre>A SCRAMBLED MAGIC SQUARE. TYPE TWO
+CELL NUMBERS (1-9, LEFT TO RIGHT, TOP
+TO BOTTOM) TO SWAP THEM. MAKE ALL
+ROWS, COLUMNS AND BOTH DIAGONALS ADD
+TO 15.</pre>
+<h2>Levels and passwords</h2>
+<p>There are 20 levels, each harder than the last, and 3 lives per sitting. A 9-letter password is shown before every level and on game over. It stores your level and score, so no disk is needed.</p>
+<p>On the title screen press <strong>N</strong> for a new game, <strong>P</strong> to type a password, or <strong>Q</strong> to quit. During a level, <strong>Q</strong> gives up and returns to the title.</p>
+<h2>Keyboard</h2>
+<p>Type as you would on a C64. The arrow keys are the cursor keys. <kbd>Esc</kbd> is RUN/STOP, <kbd>Backspace</kbd> is DEL, <kbd>Alt</kbd> is the Commodore key and <kbd>Page Up</kbd> is RESTORE.</p>
+<h2>Controller</h2>
+<p id="pad-state" role="status"></p>
+<p>Back (Select, Share) switches between playing and typing. When typing, the D-pad picks a key on the on-screen keyboard, A presses it, B is DEL, X is Space, Y is SHIFT and Start is RETURN. </p>
+<details>
+<summary>Buttons, and how to change them</summary>
+<table><tbody id="binds"></tbody></table>
+<p><button id="pad-reset" type="button" hidden>Back to the original buttons</button></p>
+</details>
+</main>
+<footer>Runs in a small C64 emulator inside this page.</footer>
+<script>window.PROGRAM = {"pad":{"a":"SPACE","b":"RETURN","start":"N","lt":"Q","rt":"P"},"joystick":false,"chords":false,"typing":true,"first":"N","id":"games/magic-swap","name":"magic-swap","file":"MAGIC-SWAP","disk":[[336,"EQoBCCEIAQCPIE1BR0lDIFNXQVAgLSBDNjQgQkFTSUMgVjIAMwgCAElEsjI4OTqJIDIwMDAAYAhkAIEgSbIxIKQgOTpHKEkpssUoyigiMjc2OTUxNDM4IixJLDEpKTqCIEkAeghmAEuyM6q1KExWrTMpOoEgSrIxIKQgSwCeCGcAWLIxqqVSKDkpOlmyMaqlUig5KTqLIFiyWSCnIDEwMwC+CGgAVLJHKFgpOkcoWCmyRyhZKTpHKFkpslQ6giBKANIIaQCNIDMwMDqLIEYgpyAxMDAA2ghqAE2ySwAXCWwAmTqBIEmyMCCkIDI6mSBHKEmsM6oxKTtHKEmsM6oyKQB0Vig0KawxNqpWKDUpAB8TrBdDskxWrDeqU0OsM6pJRKwxMTpDskOrNDA5Nqy1KEOtNDA5NikAVBO2F4sgQ7OxVig2KawyNTaqVig3KawxNqpWKDgpILAgTFazMSCwIExWsTIwIKcgQkSyMQBaE8AXjgAAACCkIDE1OosgyihRJCxJqjEsMSmyyihBJCxKqjEsMSkgpyBDskoAnRKOF4IgSjqLIEOzMCCnIEJEsjE6Q7IwAL8SmBdWKEkpsihDq0lEq0msNatQKa8gMTU6ULJDOoIgSQD2EqIXTFayVigwKawxNqpWKDEpOlNDslYoMimsNDA5NqpWKDMprDI1NqoRDFMgQSBLRVkiOoEgRFqyMSCkIDkwMDqCIERaOo0gMTEwMDqJIDIxMDAAPRGIE1YoMCmytShMVq0xNik6VigxKbJMVqsxNqxWKDApOlSyU0MAcBGSE4EgSbI1IKQgMiCpIKsxOlYoSSmyVKsxNqy1KFStMTYpOlSytShUrTE2KTqCIEkAtBGcE0OyTFasN6pTQ6wzqklErDExOkOyQ6s0MDk2rLUoQ600MDk2KTpWKDYpsrUoQ60yNTYpOkOyQ6syNTasVig2KQDUEaETVig3KbK1KEOtMTYpOlYoOCmyQ6sxNqxWKDcpAAMSphNQVySyIiI6ULIwOoEgSbIwIKQg"],[340,"EQ4gMjUwMAARDzgJTEmyTEmrMTqLIExJsjAgpyAyMzcwAFYPOgmZOpkgIk5PVCBUSElTIFRJTUUuIFBSRVNTIEEgS0VZIjqBIERasjEgpCAzMDA6giBEWjqNIDExMDA6iSAyMzEwAJAPQgmZOpkgIkdBTUUgT1ZFUi4gUFJFU1MgQSBLRVkiOoEgRFqyMSCkIDMwMDqCIERaOo0gMTEwMADLD0cJjSA1MDAwOo0gMTAwMDqZICJDT05USU5VRSBBTlkgVElNRSBXSVRIOiI6mTqZICIgICI7UFckAAEQVgmZOpkgIlBSRVNTIEEgS0VZIjqBIERasjEgpCA2MDA6gg=="],[342,"ERBHSFQsIFRPUCIAKQ1CCJkgIlRPIEJPVFRPTSkgVE8gU1dBUCBUSEVNLiBNQUtFIEFMTCIAVg1ECJkgIlJPV1MsIENPTFVNTlMgQU5EIEJPVEggRElBR09OQUxTIEFERCIAZQ1GCJkgIlRPIDE1LiIAjg2ECJk6mSAiTj1ORVcgR0FNRSAgUD1QQVNTV09SRCAgUT1RVUlUIgC1DY4IjSAxMTAwOosgSySyIk4iIKcgTFayMTpTQ7IwOokgMjMwMADPDZgIiyBLJLIiUSIgpyCZIMcoMTQ3KTqAAOQNogiLIEsks7EiUCIgpyAyMTkwAA0OrAhRJLIiIjqXIDE5OA=="],[344,"ERKBIFpasjEgpCDDKFEkKTqLIFpaszEwIK8gyihRJCxaWiwxKbOxIkUiIKcgggA6C5ADQbLFKMgoUSQsWlqrMSkpAEALmAOOAEwLogOXIDE5OCwwAGMLowOhIEskOosgSySyIiIgpyA5MzEAdwukA4sgSySyIlEiIKcgUVSyMQB9C6UDjgCOC+gDmSDHKDE0Nyk7VFQkALcL8gOZICJMRVZFTCI7TFY7IiBMSVZFUyI7TEk7IiBTQ09SRSI7U0MAvwv8A5k6jgDLC0wElyAxOTgsMADjC1YEoSBLJDqLIEsksiIiIKcgMTExMADpC2AEjgAIDLAEmTqZIE0kOoEgRA=="],[346,"ERQ7RyhJrDOqMyk6giBJOpkgIlNXQVBTIjtNADoJbgCZICJGSVJTVCBDRUxMIjs6jSA5MTA6iyBRVCCnII4AVwlwAFiytShBKTqLIFizMSCwIFixOSCnIDExMAB7CXIAmSAiU0VDT05EIENFTEwiOzqNIDkxMDqLIFFUIKcgjgCeCXQAWbK1KEEpOosgWbMxILAgWbE5ILAgWbJYIKcgMTE0AMYJdgBUskcoWCk6RyhYKbJHKFkpOkcoWSmyVDpNsk2rMTqNIDMwMADiCXgAiyBGIKcgV06yMTqZICJNQUdJQyEiOo4A8gl6AIsgTbEwIKcgMTA4ABUKfACZICJUSA=="],[348,"EQE4OlCyKFYoSSmqSUSqSaw1qlApryAxNQAhErATUFckslBXJKrKKEEkLFCqMSwxKTqCIEk6jgA5EnAXQkSyMTqLIMMoUSQps7E5IKcgjgBVEnoXQkSyMDpQsjA6gSBJsjAgpCA4OkOyqzEAhBKEF4EgSrIwIKQgMTU6iyDKKFEkLEmqMSwxKbLKKEEkLEqqMSwxKSCnIEOySgCdEo4XgiBKOosgQ7MwIKcgQkSyMTpDsjAAvxKYF1YoSSmyKEOrSUSrSaw1q1ApryAxNTpQskM6giBJAPYSohdMVrJWKDAprDE2qlYoMSk6U0OyVigyKaw0MDk2qlYoMymsMjU2qg=="],[350,"EQIgRFo6jSAxMTAwOokgMjEwMAAnEMQJU0OyU0OqTFasMTA6iyBTQ7E2NTAwMCCnIFNDsjY1MDAwAGMQzgmZOpkgIkxFVkVMIENMRUFSISBQUkVTUyBBIEtFWSI6gSBEWrIxIKQgMzAwOoIgRFo6jSAxMTAwAH8Q0wlMVrJMVqoxOosgTFazsjIwIKcgMjMxMAC2ENgJTFayMjA6jSA1MDAwOo0gMTAwMDqZICIqKiogWU9VIE1BU1RFUkVEIElUISAqKioiOpkA4BDiCZkgIkZJTkFMIFNDT1JFIjtTQzqZICJQQVNTV09SRDogIjtQVyQAFhHsCZk6mSAiUFJFUw=="],[352,"EQQsMDqFICJQQVNTV09SRCI7USQ6jSA2MDAwAEgOtgiLIEJEsjEgpyBNJLIiVEhBVCBQQVNTV09SRCBJUyBOT1QgVkFMSUQiOo0gMTIwMDqJIDIxMDAAWg78CExJsjM6WLK7KKtUSSkAfw4GCY0gNTAwMDqNIDEwMDA6mSAiUEFTU1dPUkQ6ICI7UFckAKYOEAmZOpkgIlBSRVNTIEEgS0VZIChRPVRJVExFKSI6jSAxMTAwALoOGgmLIEsksiJRIiCnIDIxMDAA5Q4kCVdOsjA6UVSyMDqNIDEwMDA6lyAxOTgsMDqNIDEwMDqXIDY0NiwxAPcOLgmLIFdOsjEgpw=="],[354,"EQZasjEgpCA5MDA6giBEWjqOADsM0AeXIDUzMjgwLDA6lyA1MzI4MSwwOpcgNjQ2LDE6lyA2NTAsMTI4OliyuyirVEkpAG0M2geGIFYoOCk6QSSyIkJDREZHSEpLTE1OUFJTVFgiOlRUJLIiTUFHSUMgU1dBUCIAgwzkB5YgpVIoTimytSi7KDEprE4pAJMM7geGIEcoOSksWig5KQCmDDQImSDHKDE0Nyk7VFQkOpkA0Qw+CJkgIkEgU0NSQU1CTEVEIE1BR0lDIFNRVUFSRS4gVFlQRSBUV08iAP8MQAiZICJDRUxMIE5VTUJFUlMgKDEtOSwgTEVGVCBUTyBSSQ=="],[356,"EQhFIFNRVUFSRSBTVEFZUyBCUk9LRU4uIjqOACcKLAFGsjE6gSBJsjAgpCAyAFIKLQGLIEcoSawzqjEpqkcoSawzqjIpqkcoSawzqjMps7ExNSCnIEayMAB3Ci4BiyBHKEmqMSmqRyhJqjQpqkcoSao3KbOxMTUgpyBGsjAAfwovAYIgSQCeCjABiyBHKDEpqkcoNSmqRyg5KbOxMTUgpyBGsjAAvQoxAYsgRygzKapHKDUpqkcoNymzsTE1IKcgRrIwAMMKMgGOAM4KhANRVLIwOo4A9QqOA1EksiIiOpcgMTk4LDA6hSBRJDqLIFEksiJRIiCnIFFUsjEAJguPAxIBQQAV//8fFf//HxX//x8V//8fFf//HxX//x8V//8fFf//HxX//x8V//8fFf//HxX//x8V//8fFf//HxX//x8V//8fCaiqChH8/wcT//8HE///BxP//wcT//8HE///BxP//wcS//8DEv//AxL//wMS//8DEv//AxL//wMR//8BEf//ARH//wER//8BEf//AU1BR0lDLVNXQVCgoKCgoKCgoDAxoDJBoKCgoAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/4IRAE1BR0lDLVNXQVCgoKCgoKAAAAAAAAAAAAAMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"]]};</script>
+<script src="../_web/c64.js"></script>
+<script src="../_web/drive.js"></script>
+<script src="../_web/roms.js"></script>
+<script src="../_web/page.js"></script>
+</body>
+</html>

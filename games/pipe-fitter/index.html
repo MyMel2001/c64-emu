@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pipe Fitter</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../_web/style.css">
+</head>
+<body>
+<header>
+<a class="back" href="../index.html">All games</a>
+<h1>Pipe Fitter</h1>
+<p class="lead">Rotate pipes to lead water from tap to drain.</p>
+</header>
+<main>
+<div id="stage">
+<div id="view">
+<canvas id="screen" width="384" height="272" tabindex="0" aria-label="C64 screen"></canvas>
+<button id="play" type="button">Start</button>
+<div class="badge" id="loading" hidden>Loading</div>
+<div class="badge" id="paused" hidden>Paused</div>
+</div>
+<div id="keyboard" role="group" aria-label="C64 keyboard" hidden></div>
+</div>
+<div class="bar">
+<button id="pause" type="button" aria-pressed="false">Pause</button>
+<button id="fast" type="button" aria-pressed="false">Fast forward</button>
+<button id="reset" type="button">Restart</button>
+<button id="mute" type="button" aria-pressed="false">Sound is on</button>
+<button id="keys" type="button" aria-pressed="false">C64 keyboard</button>
+<button id="full" type="button">Full screen</button>
+<a class="button main" href="pipe-fitter.d64" download>Download disk image (.d64)</a>
+</div>
+<p id="note" role="status"></p>
+<div class="bar" id="saves" hidden>
+<span>This game saved files in this browser.</span>
+<button id="get-saves" type="button">Disk with your files</button>
+<button id="drop-saves" type="button">Erase them</button>
+</div>
+<h2>How to play</h2>
+<pre>WASD MOVES. SPACE ROTATES. F FLOWS.
+CONNECT THE LEFT TAP TO THE DRAIN.</pre>
+<h2>Levels and passwords</h2>
+<p>There are 20 levels, each harder than the last, and 3 lives per sitting. An 8-letter password is shown before every level and on game over. It stores your level and score, so no disk is needed.</p>
+<p>On the title screen press <strong>N</strong> for a new game, <strong>P</strong> to type a password, or <strong>Q</strong> to quit. Between levels, <strong>Q</strong> returns to the title.</p>
+<h2>Keyboard</h2>
+<p>Type as you would on a C64. The arrow keys are the cursor keys. <kbd>Esc</kbd> is RUN/STOP, <kbd>Backspace</kbd> is DEL, <kbd>Alt</kbd> is the Commodore key and <kbd>Page Up</kbd> is RESTORE.</p>
+<h2>Controller</h2>
+<p id="pad-state" role="status"></p>
+<p>Back (Select, Share) switches between playing and typing. When typing, the D-pad picks a key on the on-screen keyboard, A presses it, B is DEL, X is Space, Y is SHIFT and Start is RETURN. </p>
+<details>
+<summary>Buttons, and how to change them</summary>
+<table><tbody id="binds"></tbody></table>
+<p><button id="pad-reset" type="button" hidden>Back to the original buttons</button></p>
+</details>
+</main>
+<footer>Runs in a small C64 emulator inside this page.</footer>
+<script>window.PROGRAM = {"pad":{"up":"W","left":"A","down":"S","right":"D","a":"SPACE","b":"RETURN","start":"N","x":"F","lt":"Q","rt":"P"},"joystick":false,"chords":false,"typing":false,"first":"N","id":"games/pipe-fitter","name":"pipe-fitter","file":"PIPE-FITTER","disk":[[336,"EQoBCCIIAQCPIFBJUEUgRklUVEVSIC0gQzY0IEJBU0lDIFYyADkIAgBJRLIxODQ6TUSyMDqJIDIwMDAAVQhkAFeyNKq1KExWrTQpOosgV7E4IKcgV7I4AHgIZwCNIDEwMDA6mSAiTEFZSU5HIFRIRSBQSVBFUy4uLiIAoghpAEiyNKq1KExWrTgpOoEgSbIwIKQgV6xIqzE6S7K1KLsoMSmsNCkAyAhsAEcoSSmyxSjKKCIwMzA2MTIwOSIsS6wyqjEsMikpOoIgSQDkCG4AU7K1KLsoMSmsSCk6WLIwOlmyUzpGsjgAFAl4AEmyWaxXqlg6RbIyOosgWLNXqzEgrxELTEVBUiEiOo0gMTIwMDpMVrJMVqoxOosgTFazsjIwIKcgMjMxMABGE9gJTFayMjA6jSA1MDAwOo0gMTAwMDqZICIqKiogWU9VIE1BU1RFUkVEIElUISAqKioiOpkAcBPiCZkgIkZJTkFMIFNDT1JFIjtTQzqZICJQQVNTV09SRDogIjtQVyQAphPsCZk6mSAiUFJFU1MgQSBLRVkiOoEgRFqyMSCkIDkwMDqCIERaOo0gMTEwMDqJIDIxMDAAzROIE1YoMCmytShMVq0xNik6VigxKbJMVqsxNqxWKDApOlSyU0MAABSSE4EgSbI1IKQgMiCpIKsxOlYoSSmyVKsRDAAXEawIUSSyIiI6lyAxOTgsMDqFICJQQVNTV09SRCI7USQ6jSA2MDAwAFIRtgiLIEJEsjEgpyBNJLIiVEhBVCBQQVNTV09SRCBJUyBOT1QgVkFMSUQiOo0gMTIwMDqJIDIxMDAAZBH8CExJsjM6WLK7KKtUSSkAiREGCY0gNTAwMDqNIDEwMDA6mSAiUEFTU1dPUkQ6ICI7UFckALAREAmZOpkgIlBSRVNTIEEgS0VZIChRPVRJVExFKSI6jSAxMTAwAMQRGgmLIEsksiJRIiCnIDIxMDAA6hEkCVdOsjA6jSAxMDAwOpcgMTk4LDA6jSAxMDA6lyA2NDYsMQD8ANwsSqoxLDEpIKcgQ7JKAAwVjheCIEo6iyBDszAgpyBCRLIxOkOyMAAuFZgXVihJKbIoQ6tJRKtJrDWrUCmvIDE1OlCyQzqCIEkAZRWiF0xWslYoMCmsMTaqVigxKTpTQ7JWKDIprDQwOTaqVigzKawyNTaqVig0KawxNqpWKDUpAIwVrBdDskxWrDeqU0OsM6pJRKwxMTpDskOrMjU2rLUoQ60yNTYpALgVtheLIEOzsVYoNimsMTaqVig3KSCwIExWszEgsCBMVrEyMCCnIEJEsjEAvhXAF44AAAAxAPMUhBeBIEqyMCCkIDE1OosgyihRJCxJqjEsMSmyyihBJBEORFqyMSCkIDkwMDqCIERaOo4AKQ8UBZcgNzgxLFk6lyA3ODIsWDqXIDc4MywwOp4gNjU1MjA6jgBcD9AHlyA1MzI4MCwwOpcgNTMyODEsMDqXIDY0NiwxOpcgNjUwLDEyODpYsrsoq1RJKQCED9UHSbIwOkqyMDpQsjA6T7IwOliyMDpZsjA6Q7IwOlGyMDpLsjAAtw/aB4YgVig3KTpBJLIiQkNERkdISktMTU5QUlNUWCI6VFQksiJQSVBFIEZJVFRFUiIAwQ/kB40gOTAwANQPNAiZIMcoMTQ3KTtUVCQ6mQAAED4ImSAiV0FTRCBNT1ZFUy4gU1BBQ0UgUk8="],[342,"ERANmgGLIFmyVCCnIFNDslNDqlqqMzA6V06yMTpNJLIiSVQgRkxPV1MhIjqNIDEyMDA6jgBJDaQBTSSyIkxFQUshIjqNIDEyMDA6iyBas7I0IKcgjgBxDa4BWrJaqzQ6gSBJsjAgpCBXrEirMTqNIDUwMDqCIEk6iSAyMTAAoA30AU+yMTAyNKooN6q1KEmtVymsMimsNDCqMjCrV6ooSatXrLUoSa1XKSmsMgC6Df4BULI4MTqLIEcoSSmyMTAgpyBQsjY3AM4NCAKLIEcoSSmyNSCnIFCyOTMA4w0SAosgRyhJKbIzIKcgULIxMDkA+A0cAosgRyhJKbI2IKcgUA=="],[344,"ERIAiyBLJLIiVyIgryBSsTAgpyBSslKrMQAuC/oAiyBLJLIiUyIgryBSs0irMSCnIFKyUqoxAEkLBAGLIEsksiJBIiCvIEOxMCCnIEOyQ6sxAGYLDgGLIEsksiJEIiCvIEOzV6sxIKcgQ7JDqjEAdwsYAYsgSySyIlEiIKcgjgCKCyIBiyBLJLIiRiIgpyAzNTAAngssAYsgSySzsSIgIiCnIDIyMADZCzYBSbJSrFeqQzqNIDcwMDqNIDUwMDqLIE1EsjIgryBDs1erMSCnIEmySaoxOo0gNzAwOo0gNTAwAPILQAFaslqrMTqLIE1EsjEgpyBaslqrMQACDEoBiw=="],[346,"ERQgKLsoMSmzLjUgsCBIsjEpIKcgMTUwADAJegCLIFiyV6sxIK8guygxKbMuNCCnIDE1MABJCX0ARLIxOosguygxKbMuNSCnIESyqzEAZQmCAIsgWapEszAgsCBZqkSxskggpyBEsqtEAIwJhwCLIChEsqsxIK8gRrIxKSCwIChEsjEgryBGsjQpIKcgMTUwAKEJjABFsjQ6iyBEsqsxIKcgRbIxAMYJlgBHKEkpskaqRTqLIEWyMiCnIFiyWKoxOkayODqJIDE3MADhCaAAWbJZqkQ6RrIxOosgRLKrMSCnIEayNADxCaoAiyBYs1cgpyAxMjAAJwq0AFSyWTqBIBEDMTastShUrTE2KTpUsrUoVK0xNik6giBJAEMUnBNDskxWrDeqU0OsM6pJRKwxMTpDskOrMjU2rLUoQ60yNTYpOlYoNimytShDrTE2KTpWKDcpskOrMTasVig2KQByFKYTUFcksiIiOlCyMDqBIEmyMCCkIDc6ULIoVihJKapJRKpJrDWqUCmvIDE1AJAUsBNQVySyUFckqsooQSQsUKoxLDEpOoIgSTqOAKgUcBdCRLIxOosgwyhRJCmzsTggpyCOAMQUehdCRLIwOlCyMDqBIEmyMCCkIDc6Q7KrMQDzFIQXgSBKsjAgpCAxNTqLIMooUSQsSaoxLDEpssooQSQRAREuCYsgV06yMSCnIDI1MDAALxI4CUxJskxJqzE6iyBMSbEwIKcgTSSyIlRSWSBBR0FJTiEiOo0gMTIwMDqJIDIzMTAAURJCCY0gNTAwMDqNIDEwMDA6mSAiR0FNRSBPVkVSIjqZAH4STAmZICJDT05USU5VRSBBTlkgVElNRSBXSVRIOiI6mTqZICIgICI7UFckALQSVgmZOpkgIlBSRVNTIEEgS0VZIjqBIERasjEgpCA2MDA6giBEWjqNIDExMDA6iSAyMTAwANoSxAlTQ7JTQ6pMVqwxMDqLIFNDsTY1MDAwIKcgU0OyNjUwMDAADxPOCU0ksiJMRVZFTCBD"],[350,"EQJUQVRFUy4gRiBGTE9XUy4iACsQQAiZICJDT05ORUNUIFRIRSBMRUZUIFRBUCBUTyBUSEUgRFJBSU4uIgAxEEIImQBgEEQImSAiUk9UQVRFIFBJUEVTIFRPIExFQUQgV0FURVIgRlJPTSBUQVAgVE8iAG8QRgiZICJEUkFJTi4iAJgQhAiZOpkgIk49TkVXIEdBTUUgIFA9UEFTU1dPUkQgIFE9UVVJVCIAvxCOCI0gMTEwMDqLIEsksiJOIiCnIExWsjE6U0OyMDqJIDIzMDAA2RCYCIsgSySyIlEiIKcgmSDHKDE0Nyk6gADuEKIIiyBLJLOxIlAiIKcgMjE5MA=="],[352,"EQSyMTEyAA4OJgKLIEcoSSmyMTIgpyBQsjExMAAjDjACiyBHKEkpsjkgpyBQsjEyNQA7DjoClyBPLFA6lyBPqjU0MjcyLDU6jgBkDrwCRyhJKbJHKEkprDI6iyBHKEkpsTE1IKcgRyhJKbJHKEkpqzE1AGoOxgKOAHgOhAOGIEcoNjQpOo4AiQ7oA5kgxygxNDcpO1RUJACyDvIDmSAiTEVWRUwiO0xWOyIgTElWRVMiO0xJOyIgU0NPUkUiO1NDALoO/AOZOo4Axg5MBJcgMTk4LDAA3g5WBKEgSyQ6iyBLJLIiIiCnIDExMTAA5A5gBI4AAw+wBJk6mSBNJDqBIA=="],[354,"EQYgWrEwIKcgMjEwABIMXgFYsjA6WbJTOkayOAAzDGgBSbJZrFeqWDqLIChHKEkpIK8gRimyMCCnIDQyMABTDHIBjSA1MDA6lyBPqjU0MjcyLDE0OkWyRyhJKatGAHUMfAGLIEWyMiCnIFiyWKoxOkayODqLIFiyVyCnIDQxMACLDH4BiyBFsjggpyBYslirMTpGsjIAoQyAAYsgRbIxIKcgWbJZqzE6RrI0ALcMggGLIEWyNCCnIFmyWaoxOkayMQDbDIYBiyBYszAgsCBYsbJXILAgWbMwILAgWbGySCCnIDQyMAD0DJABgSBRsjEgpCA4MDqCIFE6iSAzNjAAKA=="],[356,"EQhJsjAgpCBXrEirMTqBIEuyMSCkILUouygxKaw0KTqNIDcwMDqCIEs6giBJAGIKvgBDsjA6UrIwOlqyV6xIrDSqNDCrTFasMjqNIDEwMDA6gSBJsjAgpCBXrEirMTqNIDUwMDqCIEkAmgrIAJcgMTAyNKooN6pTrDIprDQwqjE5q1csNjI6lyAxMDI0qig3qlSsMimsNDCqMjCqVyw2MgC+CtIAmSDHKDE5KTqZOpkgIlRVUk5TIExFRlQiO1o7IiAgIgDdCtwASbJSrFeqQzqNIDUwMDqXIE8swihPKaoxMjgA9grmAI0gMTEwMDpJslKsV6pDOo0gNTAwABEL8BIBQQAV//8fFf//HxX//x8V//8fFf//HxX//x8V//8fFf//HxX//x8V//8fFf//HxX//x8V//8fFf//HxX//x8V//8fB6CiChH8/wcT//8HE///BxP//wcT//8HE///BxP//wcS//8DEv//AxL//wMS//8DEv//AxL//wMR//8BEf//ARH//wER//8BEf//AVBJUEUtRklUVEVSoKCgoKCgoDAxoDJBoKCgoAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/4IRAFBJUEUtRklUVEVSoKCgoKAAAAAAAAAAAAAOAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"]]};</script>
+<script src="../_web/c64.js"></script>
+<script src="../_web/drive.js"></script>
+<script src="../_web/roms.js"></script>
+<script src="../_web/page.js"></script>
+</body>
+</html>

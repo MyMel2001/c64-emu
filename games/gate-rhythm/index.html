@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gate Rhythm</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../_web/style.css">
+</head>
+<body>
+<header>
+<a class="back" href="../index.html">All games</a>
+<h1>Gate Rhythm</h1>
+<p class="lead">Cross laser gates that open on their own beats.</p>
+</header>
+<main>
+<div id="stage">
+<div id="view">
+<canvas id="screen" width="384" height="272" tabindex="0" aria-label="C64 screen"></canvas>
+<button id="play" type="button">Start</button>
+<div class="badge" id="loading" hidden>Loading</div>
+<div class="badge" id="paused" hidden>Paused</div>
+</div>
+<div id="keyboard" role="group" aria-label="C64 keyboard" hidden></div>
+</div>
+<div class="bar">
+<button id="pause" type="button" aria-pressed="false">Pause</button>
+<button id="fast" type="button" aria-pressed="false">Fast forward</button>
+<button id="reset" type="button">Restart</button>
+<button id="mute" type="button" aria-pressed="false">Sound is on</button>
+<button id="keys" type="button" aria-pressed="false">C64 keyboard</button>
+<button id="full" type="button">Full screen</button>
+<a class="button main" href="gate-rhythm.d64" download>Download disk image (.d64)</a>
+</div>
+<p id="note" role="status"></p>
+<div class="bar" id="saves" hidden>
+<span>This game saved files in this browser.</span>
+<button id="get-saves" type="button">Disk with your files</button>
+<button id="drop-saves" type="button">Erase them</button>
+</div>
+<h2>How to play</h2>
+<pre>A ROW OF LASER GATES, EACH OPEN FOR
+ONE BEAT IN EVERY CYCLE (SHOWN AS
+EVERY-N, STARTING AT BEAT B). EACH BEAT
+PRESS S TO STEP THROUGH THE NEXT GATE
+OR SPACE TO WAIT. STEP ONLY WHEN IT IS
+OPEN.</pre>
+<h2>Levels and passwords</h2>
+<p>There are 20 levels, each harder than the last, and 3 lives per sitting. A 9-letter password is shown before every level and on game over. It stores your level and score, so no disk is needed.</p>
+<p>On the title screen press <strong>N</strong> for a new game, <strong>P</strong> to type a password, or <strong>Q</strong> to quit. During a level, <strong>Q</strong> gives up and returns to the title.</p>
+<h2>Keyboard</h2>
+<p>Type as you would on a C64. The arrow keys are the cursor keys. <kbd>Esc</kbd> is RUN/STOP, <kbd>Backspace</kbd> is DEL, <kbd>Alt</kbd> is the Commodore key and <kbd>Page Up</kbd> is RESTORE.</p>
+<h2>Controller</h2>
+<p id="pad-state" role="status"></p>
+<p>Back (Select, Share) switches between playing and typing. When typing, the D-pad picks a key on the on-screen keyboard, A presses it, B is DEL, X is Space, Y is SHIFT and Start is RETURN. </p>
+<details>
+<summary>Buttons, and how to change them</summary>
+<table><tbody id="binds"></tbody></table>
+<p><button id="pad-reset" type="button" hidden>Back to the original buttons</button></p>
+</details>
+</main>
+<footer>Runs in a small C64 emulator inside this page.</footer>
+<script>window.PROGRAM = {"pad":{"a":"SPACE","b":"RETURN","start":"N","x":"S","lt":"Q","rt":"P"},"joystick":false,"chords":false,"typing":true,"first":"N","id":"games/gate-rhythm","name":"gate-rhythm","file":"GATE-RHYTHM","disk":[[336,"EQoBCCIIAQCPIEdBVEUgUkhZVEhNIC0gQzY0IEJBU0lDIFYyADQIAgBJRLI0NTE6iSAyMDAwAHUIZABOsjSqtShMVq01KTqBIEmyMSCkIE46UChJKbIyqqVSKDOqtShMVq02KSk6QihJKbKlUihQKEkpKTqCIEkAhwhmAFSyMDpHsjE6TbJOrDcAsghoAJkgIkJFQVQiO1Q7IiBHQVRFIjtHOyJPRiI7TjsiIFRVUk5TIjtNAPAIagCBIEmyRyCkIE46mSAiR0FURSI7STsiIE9QRU5TIEVWRVJZIjtQKEkpOyJGUk9NIEJFQVQiO0IoSSkA+AhsAIIgSQALCW4AjQ=="],[338,"EQwpOlYoNimytShDrTI1Nik6Q7JDqzI1NqxWKDYpACoRoRNWKDcpsrUoQ60xNik6Vig4KbJDqzE2rFYoNykAWRGmE1BXJLIiIjpQsjA6gSBJsjAgpCA4OlCyKFYoSSmqSUSqSaw1qlApryAxNQB3EbATUFckslBXJKrKKEEkLFCqMSwxKTqCIEk6jgCPEXAXQkSyMTqLIMMoUSQps7E5IKcgjgCrEXoXQkSyMDpQsjA6gSBJsjAgpCA4OkOyqzEA2hGEF4EgSrIwIKQgMTU6iyDKKFEkLEmqMSwxKbLKKEEkLEqqMSwxKSCnIEOySgDzEY4XgiBKOosgQ7MwIKcgQg=="],[340,"EQ6NIDEwMDA6mSAiQ09OVElOVUUgQU5ZIFRJTUUgV0lUSDoiOpk6mSAiICAiO1BXJABXD1YJmTqZICJQUkVTUyBBIEtFWSI6gSBEWrIxIKQgNjAwOoIgRFo6jSAxMTAwOokgMjEwMAB9D8QJU0OyU0OqTFasMTA6iyBTQ7E2NTAwMCCnIFNDsjY1MDAwALkPzgmZOpkgIkxFVkVMIENMRUFSISBQUkVTUyBBIEtFWSI6gSBEWrIxIKQgMzAwOoIgRFo6jSAxMTAwANUP0wlMVrJMVqoxOosgTFazsjIwIKcgMjMxMAAMENgJTFayMjA6jSA1MDAwOo0gMTAwMDqZIA=="],[342,"ERBOIiCnIExWsjE6U0OyMDqJIDIzMDAAJQ2YCIsgSySyIlEiIKcgmSDHKDE0Nyk6gAA6DaIIiyBLJLOxIlAiIKcgMjE5MABjDawIUSSyIiI6lyAxOTgsMDqFICJQQVNTV09SRCI7USQ6jSA2MDAwAJ4NtgiLIEJEsjEgpyBNJLIiVEhBVCBQQVNTV09SRCBJUyBOT1QgVkFMSUQiOo0gMTIwMDqJIDIxMDAAsA38CExJsjM6WLK7KKtUSSkA1Q0GCY0gNTAwMDqNIDEwMDA6mSAiUEFTU1dPUkQ6ICI7UFckAPwNEAmZOpkgIlBSRVNTIEEgS0VZIChRPVRJVExFKQ=="],[344,"ERJLJLIiIiCnIDExMTAADAtgBI4AKwuwBJk6mSBNJDqBIERasjEgpCA5MDA6giBEWjqOAF4L0AeXIDUzMjgwLDA6lyA1MzI4MSwwOpcgNjQ2LDE6lyA2NTAsMTI4OliyuyirVEkpAJEL2geGIFYoOCk6QSSyIkJDREZHSEpLTE1OUFJTVFgiOlRUJLIiR0FURSBSSFlUSE0iAKcL5AeWIKVSKE4psrUouygxKaxOKQC3C+4HhiBQKDkpLEIoOSkAygs0CJkgxygxNDcpO1RUJDqZAPYLPgiZICJBIFJPVyBPRiBMQVNFUiBHQVRFUywgRUFDSCBPUEVOIEZPUiIAIA=="],[346,"ERQgOTMwOosgUVQgpyCOAFUJcACLIEsksiJTIiCnIIsgKFSrQihHKSmrUChHKay1KChUq0IoRykprVAoRykpsjAgryBUsbJCKEcpIKcgR7JHqjE6iSAxMTgAbwlyAIsgSySyIlMiIKcgmSAiWkFQISI6jgCDCXQAiyBLJLOxIiAiIKcgMTEwALoJdgBUslSqMTpNsk2rMTqLIEexTiCnIFdOsjE6mSAiVEhST1VHSCBUSEUgTEFTRVJTISI6jgDKCXgAiyBNsTAgpyAxMDQA5gl6AJkgIlRIRSBBTEFSTSBTT1VORFMuIjqOAPEJhANRVLIwOo4AGAqOA1EksiIiOg=="],[348,"AMhEsjE6Q7IwABUSmBdWKEkpsihDq0lEq0msNatQKa8gMTU6ULJDOoIgSQBMEqIXTFayVigwKawxNqpWKDEpOlNDslYoMimsNDA5NqpWKDMprDI1NqpWKDQprDE2qlYoNSkAdRKsF0OyTFasN6pTQ6wzqklErDExOkOyQ6s0MDk2rLUoQ600MDk2KQCqErYXiyBDs7FWKDYprDI1NqpWKDcprDE2qlYoOCkgsCBMVrMxILAgTFaxMjAgpyBCRLIxALASwBeOAAAAIKQgMTU6iyDKKFEkLEmqMSwxKbLKKEEkLEqqMSwxKSCnIEOySgDzEY4XgiBKOosgQ7MwIKcgQg=="],[350,"EQIiKioqIFlPVSBNQVNURVJFRCBJVCEgKioqIjqZADYQ4gmZICJGSU5BTCBTQ09SRSI7U0M6mSAiUEFTU1dPUkQ6ICI7UFckAGwQ7AmZOpkgIlBSRVNTIEEgS0VZIjqBIERasjEgpCA5MDA6giBEWjqNIDExMDA6iSAyMTAwAJMQiBNWKDApsrUoTFatMTYpOlYoMSmyTFarMTasVigwKTpUslNDAMYQkhOBIEmyNSCkIDIgqSCrMTpWKEkpslSrMTastShUrTE2KTpUsrUoVK0xNik6giBJAAoRnBNDskxWrDeqU0OsM6pJRKwxMTpDskOrNDA5Nqy1KEOtNDA5Ng=="],[352,"EQQiOo0gMTEwMAAQDhoJiyBLJLIiUSIgpyAyMTAwADsOJAlXTrIwOlFUsjA6jSAxMDAwOpcgMTk4LDA6jSAxMDA6lyA2NDYsMQBNDi4JiyBXTrIxIKcgMjUwMABnDjgJTEmyTEmrMTqLIExJsjAgpyAyMzcwAKwOOgmZOpkgIk5PVCBUSElTIFRJTUUuIFBSRVNTIEEgS0VZIjqBIERasjEgpCAzMDA6giBEWjqNIDExMDA6iSAyMzEwAOYOQgmZOpkgIkdBTUUgT1ZFUi4gUFJFU1MgQSBLRVkiOoEgRFqyMSCkIDMwMDqCIERaOo0gMTEwMAAhD0cJjSA1MDAwOg=="],[354,"EQYMQAiZICJPTkUgQkVBVCBJTiBFVkVSWSBDWUNMRSAoU0hPV04gQVMiAFAMQgiZICJFVkVSWS1OLCBTVEFSVElORyBBVCBCRUFUIEIpLiBFQUNIIEJFQVQiAH4MRAiZICJQUkVTUyBTIFRPIFNURVAgVEhST1VHSCBUSEUgTkVYVCBHQVRFIgCtDEYImSAiT1IgU1BBQ0UgVE8gV0FJVC4gU1RFUCBPTkxZIFdIRU4gSVQgSVMiALsMSAiZICJPUEVOLiIA5AyECJk6mSAiTj1ORVcgR0FNRSAgUD1QQVNTV09SRCAgUT1RVUlUIgALDY4IjSAxMTAwOosgSySyIg=="],[356,"EQiXIDE5OCwwOoUgUSQ6iyBRJLIiUSIgpyBRVLIxAEkKjwOBIFpasjEgpCDDKFEkKTqLIFpaszEwIK8gyihRJCxaWiwxKbOxIkUiIKcgggBdCpADQbLFKMgoUSQsWlqrMSkpAGMKmAOOAG8KogOXIDE5OCwwAIYKowOhIEskOosgSySyIiIgpyA5MzEAmgqkA4sgSySyIlEiIKcgUVSyMQCgCqUDjgCxCugDmSDHKDE0Nyk7VFQkANoK8gOZICJMRVZFTCI7TFY7IiBMSVZFUyI7TEk7IiBTQ09SRSI7U0MA4gr8A5k6jgDuCkwElyAxOTgsMAAGC1YEoSBLJDqLIBIBQQAV//8fFf//HxX//x8V//8fFf//HxX//x8V//8fFf//HxX//x8V//8fFf//HxX//x8V//8fFf//HxX//x8V//8fCqqqChH8/wcT//8HE///BxP//wcT//8HE///BxP//wcS//8DEv//AxL//wMS//8DEv//AxL//wMR//8BEf//ARH//wER//8BEf//AUdBVEUtUkhZVEhNoKCgoKCgoDAxoDJBoKCgoAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/4IRAEdBVEUtUkhZVEhNoKCgoKAAAAAAAAAAAAALAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"]]};</script>
+<script src="../_web/c64.js"></script>
+<script src="../_web/drive.js"></script>
+<script src="../_web/roms.js"></script>
+<script src="../_web/page.js"></script>
+</body>
+</html>

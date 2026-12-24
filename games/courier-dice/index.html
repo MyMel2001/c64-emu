@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Courier Dice</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../_web/style.css">
+</head>
+<body>
+<header>
+<a class="back" href="../index.html">All games</a>
+<h1>Courier Dice</h1>
+<p class="lead">Spend three dice on moving, fuel or repairs.</p>
+</header>
+<main>
+<div id="stage">
+<div id="view">
+<canvas id="screen" width="384" height="272" tabindex="0" aria-label="C64 screen"></canvas>
+<button id="play" type="button">Start</button>
+<div class="badge" id="loading" hidden>Loading</div>
+<div class="badge" id="paused" hidden>Paused</div>
+</div>
+<div id="keyboard" role="group" aria-label="C64 keyboard" hidden></div>
+</div>
+<div class="bar">
+<button id="pause" type="button" aria-pressed="false">Pause</button>
+<button id="fast" type="button" aria-pressed="false">Fast forward</button>
+<button id="reset" type="button">Restart</button>
+<button id="mute" type="button" aria-pressed="false">Sound is on</button>
+<button id="keys" type="button" aria-pressed="false">C64 keyboard</button>
+<button id="full" type="button">Full screen</button>
+<a class="button main" href="courier-dice.d64" download>Download disk image (.d64)</a>
+</div>
+<p id="note" role="status"></p>
+<div class="bar" id="saves" hidden>
+<span>This game saved files in this browser.</span>
+<button id="get-saves" type="button">Disk with your files</button>
+<button id="drop-saves" type="button">Erase them</button>
+</div>
+<h2>How to play</h2>
+<pre>EACH TURN YOU ROLL 3 DICE. FOR EACH
+ONE PRESS M (MOVE), F (FUEL) OR R
+(REPAIR). MOVING BURNS 1 FUEL. THE VAN
+LOSES HEALTH EVERY TURN. DELIVER IN
+TIME.</pre>
+<h2>Levels and passwords</h2>
+<p>There are 20 levels, each harder than the last, and 3 lives per sitting. A 9-letter password is shown before every level and on game over. It stores your level and score, so no disk is needed.</p>
+<p>On the title screen press <strong>N</strong> for a new game, <strong>P</strong> to type a password, or <strong>Q</strong> to quit. During a level, <strong>Q</strong> gives up and returns to the title.</p>
+<h2>Keyboard</h2>
+<p>Type as you would on a C64. The arrow keys are the cursor keys. <kbd>Esc</kbd> is RUN/STOP, <kbd>Backspace</kbd> is DEL, <kbd>Alt</kbd> is the Commodore key and <kbd>Page Up</kbd> is RESTORE.</p>
+<h2>Controller</h2>
+<p id="pad-state" role="status"></p>
+<p>Back (Select, Share) switches between playing and typing. When typing, the D-pad picks a key on the on-screen keyboard, A presses it, B is DEL, X is Space, Y is SHIFT and Start is RETURN. </p>
+<details>
+<summary>Buttons, and how to change them</summary>
+<table><tbody id="binds"></tbody></table>
+<p><button id="pad-reset" type="button" hidden>Back to the original buttons</button></p>
+</details>
+</main>
+<footer>Runs in a small C64 emulator inside this page.</footer>
+<script>window.PROGRAM = {"pad":{"a":"SPACE","b":"RETURN","start":"N","x":"F","y":"M","rb":"R","lt":"Q","rt":"P"},"joystick":false,"chords":false,"typing":true,"first":"N","id":"games/courier-dice","name":"courier-dice","file":"COURIER-DICE","disk":[[336,"EQoBCCMIAQCPIENPVVJJRVIgRElDRSAtIEM2NCBCQVNJQyBWMgA1CAIASUSyMzY2OokgMjAwMABZCGQARLIyNKpMVqwyOkayNDpIsjEwOk6yMTCqtShMVq0yKQCHCGkAmSAiTUlMRVMiO0Q7IiBGVUVMIjtGOyIgVkFOIjtIOyIgVFVSTlMiO04AqghuAIEgSrIxIKQgMzpSsjGqpVIoNik6mSAiRElFIjtSOwC9CHMAjSA5MzA6iyBRVCCnII4A5gh4AIsgSySyIk0iIKcgiyBGsTAgpyBEskSrUjpGskarMTqJIDEzNQAKCX0AiyBLJLIiRiIgpyBGskaqtSgoUg=="],[338,"EQxJsjAgpCA4OlCyKFYoSSmqSUSqSaw1qlApryAxNQApEbATUFckslBXJKrKKEEkLFCqMSwxKTqCIEk6jgBBEXAXQkSyMTqLIMMoUSQps7E5IKcgjgBdEXoXQkSyMDpQsjA6gSBJsjAgpCA4OkOyqzEAjBGEF4EgSrIwIKQgMTU6iyDKKFEkLEmqMSwxKbLKKEEkLEqqMSwxKSCnIEOySgClEY4XgiBKOosgQ7MwIKcgQkSyMTpDsjAAxxGYF1YoSSmyKEOrSUSrSaw1q1ApryAxNTpQskM6giBJAP4RohdMVrJWKDAprDE2qlYoMSk6U0OyVigyKaw0MDk2qlYoMw=="],[340,"EQ4gNjAwOoIgRFo6jSAxMTAwOokgMjEwMAAvD8QJU0OyU0OqTFasMTA6iyBTQ7E2NTAwMCCnIFNDsjY1MDAwAGsPzgmZOpkgIkxFVkVMIENMRUFSISBQUkVTUyBBIEtFWSI6gSBEWrIxIKQgMzAwOoIgRFo6jSAxMTAwAIcP0wlMVrJMVqoxOosgTFazsjIwIKcgMjMxMAC+D9gJTFayMjA6jSA1MDAwOo0gMTAwMDqZICIqKiogWU9VIE1BU1RFUkVEIElUISAqKioiOpkA6A/iCZkgIkZJTkFMIFNDT1JFIjtTQzqZICJQQVNTV09SRDogIjtQVyQAHhDsCZk6mQ=="],[342,"ERA6lyAxOTgsMDqFICJQQVNTV09SRCI7USQ6jSA2MDAwAFANtgiLIEJEsjEgpyBNJLIiVEhBVCBQQVNTV09SRCBJUyBOT1QgVkFMSUQiOo0gMTIwMDqJIDIxMDAAYg38CExJsjM6WLK7KKtUSSkAhw0GCY0gNTAwMDqNIDEwMDA6mSAiUEFTU1dPUkQ6ICI7UFckAK4NEAmZOpkgIlBSRVNTIEEgS0VZIChRPVRJVExFKSI6jSAxMTAwAMINGgmLIEsksiJRIiCnIDIxMDAA7Q0kCVdOsjA6UVSyMDqNIDEwMDA6lyAxOTgsMDqNIDEwMDqXIDY0NiwxAP8NLgmLIA=="],[344,"ERL/CmAEjgAeC7AEmTqZIE0kOoEgRFqyMSCkIDkwMDqCIERaOo4AUQvQB5cgNTMyODAsMDqXIDUzMjgxLDA6lyA2NDYsMTqXIDY1MCwxMjg6WLK7KKtUSSkAhQvaB4YgVig4KTpBJLIiQkNERkdISktMTU5QUlNUWCI6VFQksiJDT1VSSUVSIERJQ0UiAJsL5AeWIKVSKE4psrUouygxKaxOKQCuCzQImSDHKDE0Nyk7VFQkOpkA2gs+CJkgIkVBQ0ggVFVSTiBZT1UgUk9MTCAzIERJQ0UuIEZPUiBFQUNIIgAEDEAImSAiT05FIFBSRVNTIE0gKE1PVkUpLCBGIA=="],[346,"ERSqMSmtMik6iSAxMzUAJgmCAIsgSySzsSJSIiCnIJkgIj8iOokgMTE1AD4JhABIskiqUjqLIEixMTAgpyBIsjEwAE8JhwCZICIgIjtLJDqCIEoAcgmMAIsgRLOyMCCnIFdOsjE6mSAiREVMSVZFUkVEISI6jgCvCZEASLJIqzGrpVIoMaq1KExWrTEwKSk6iyBIs7IwIKcgmSAiVEhFIFZBTiBGQUxMUyBBUEFSVC4iOo4AxQmWAE6yTqsxOosgTrEwIKcgMTA1ANkJmwCZICJUT08gTEFURS4iOo4A5AmEA1FUsjA6jgALCo4DUSSyIiI6lyAxOTgsMDqFIFEkOg=="],[348,"AHoprDI1NqpWKDQprDE2qlYoNSkAJxKsF0OyTFasN6pTQ6wzqklErDExOkOyQ6s0MDk2rLUoQ600MDk2KQBcErYXiyBDs7FWKDYprDI1NqpWKDcprDE2qlYoOCkgsCBMVrMxILAgTFaxMjAgpyBCRLIxAGISwBeOAAAAIKQgMTU6iyDKKFEkLEmqMSwxKbLKKEEkLEqqMSwxKSCnIEOySgClEY4XgiBKOosgQ7MwIKcgQkSyMTpDsjAAxxGYF1YoSSmyKEOrSUSrSaw1q1ApryAxNTpQskM6giBJAP4RohdMVrJWKDAprDE2qlYoMSk6U0OyVigyKaw0MDk2qlYoMw=="],[350,"EQIgIlBSRVNTIEEgS0VZIjqBIERasjEgpCA5MDA6giBEWjqNIDExMDA6iSAyMTAwAEUQiBNWKDApsrUoTFatMTYpOlYoMSmyTFarMTasVigwKTpUslNDAHgQkhOBIEmyNSCkIDIgqSCrMTpWKEkpslSrMTastShUrTE2KTpUsrUoVK0xNik6giBJALwQnBNDskxWrDeqU0OsM6pJRKwxMTpDskOrNDA5Nqy1KEOtNDA5Nik6Vig2KbK1KEOtMjU2KTpDskOrMjU2rFYoNikA3BChE1YoNymytShDrTE2KTpWKDgpskOrMTasVig3KQALEaYTUFcksiIiOlCyMDqBIA=="],[352,"EQRXTrIxIKcgMjUwMAAZDjgJTEmyTEmrMTqLIExJsjAgpyAyMzcwAF4OOgmZOpkgIk5PVCBUSElTIFRJTUUuIFBSRVNTIEEgS0VZIjqBIERasjEgpCAzMDA6giBEWjqNIDExMDA6iSAyMzEwAJgOQgmZOpkgIkdBTUUgT1ZFUi4gUFJFU1MgQSBLRVkiOoEgRFqyMSCkIDMwMDqCIERaOo0gMTEwMADTDkcJjSA1MDAwOo0gMTAwMDqZICJDT05USU5VRSBBTlkgVElNRSBXSVRIOiI6mTqZICIgICI7UFckAAkPVgmZOpkgIlBSRVNTIEEgS0VZIjqBIERasjEgpA=="],[354,"EQYoRlVFTCkgT1IgUiIAMwxCCJkgIihSRVBBSVIpLiBNT1ZJTkcgQlVSTlMgMSBGVUVMLiBUSEUgVkFOIgBfDEQImSAiTE9TRVMgSEVBTFRIIEVWRVJZIFRVUk4uIERFTElWRVIgSU4iAG0MRgiZICJUSU1FLiIAlgyECJk6mSAiTj1ORVcgR0FNRSAgUD1QQVNTV09SRCAgUT1RVUlUIgC9DI4IjSAxMTAwOosgSySyIk4iIKcgTFayMTpTQ7IwOokgMjMwMADXDJgIiyBLJLIiUSIgpyCZIMcoMTQ3KTqAAOwMogiLIEsks7EiUCIgpyAyMTkwABUNrAhRJLIiIg=="],[356,"EQiLIFEksiJRIiCnIFFUsjEAPAqPA4EgWlqyMSCkIMMoUSQpOosgWlqzMTAgryDKKFEkLFpaLDEps7EiRSIgpyCCAFAKkANBssUoyChRJCxaWqsxKSkAVgqYA44AYgqiA5cgMTk4LDAAeQqjA6EgSyQ6iyBLJLIiIiCnIDkzMQCNCqQDiyBLJLIiUSIgpyBRVLIxAJMKpQOOAKQK6AOZIMcoMTQ3KTtUVCQAzQryA5kgIkxFVkVMIjtMVjsiIExJVkVTIjtMSTsiIFNDT1JFIjtTQwDVCvwDmTqOAOEKTASXIDE5OCwwAPkKVgShIEskOosgSySyIiIgpyAxMTEwABIBQQAV//8fFf//HxX//x8V//8fFf//HxX//x8V//8fFf//HxX//x8V//8fFf//HxX//x8V//8fFf//HxX//x8V//8fCqqqChH8/wcT//8HE///BxP//wcT//8HE///BxP//wcS//8DEv//AxL//wMS//8DEv//AxL//wMR//8BEf//ARH//wER//8BEf//AUNPVVJJRVItRElDRaCgoKCgoDAxoDJBoKCgoAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/4IRAENPVVJJRVItRElDRaCgoKAAAAAAAAAAAAALAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"]]};</script>
+<script src="../_web/c64.js"></script>
+<script src="../_web/drive.js"></script>
+<script src="../_web/roms.js"></script>
+<script src="../_web/page.js"></script>
+</body>
+</html>

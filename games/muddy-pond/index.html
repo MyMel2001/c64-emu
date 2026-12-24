@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Muddy Pond</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../_web/style.css">
+</head>
+<body>
+<header>
+<a class="back" href="../index.html">All games</a>
+<h1>Muddy Pond</h1>
+<p class="lead">Two empty pads, and a move budget that is tight.</p>
+</header>
+<main>
+<div id="stage">
+<div id="view">
+<canvas id="screen" width="384" height="272" tabindex="0" aria-label="C64 screen"></canvas>
+<button id="play" type="button">Start</button>
+<div class="badge" id="loading" hidden>Loading</div>
+<div class="badge" id="paused" hidden>Paused</div>
+</div>
+<div id="keyboard" role="group" aria-label="C64 keyboard" hidden></div>
+</div>
+<div class="bar">
+<button id="pause" type="button" aria-pressed="false">Pause</button>
+<button id="fast" type="button" aria-pressed="false">Fast forward</button>
+<button id="reset" type="button">Restart</button>
+<button id="mute" type="button" aria-pressed="false">Sound is on</button>
+<button id="keys" type="button" aria-pressed="false">C64 keyboard</button>
+<button id="full" type="button">Full screen</button>
+<a class="button main" href="muddy-pond.d64" download>Download disk image (.d64)</a>
+</div>
+<p id="note" role="status"></p>
+<div class="bar" id="saves" hidden>
+<span>This game saved files in this browser.</span>
+<button id="get-saves" type="button">Disk with your files</button>
+<button id="drop-saves" type="button">Erase them</button>
+</div>
+<h2>How to play</h2>
+<pre>PRESS THE NUMBER UNDER A FROG (0=10).
+&gt; MOVES RIGHT ONLY, &lt; LEFT ONLY.
+Q GIVES UP.</pre>
+<h2>Levels and passwords</h2>
+<p>There are 20 levels, each harder than the last, and 3 lives per sitting. An 8-letter password is shown before every level and on game over. It stores your level and score, so no disk is needed.</p>
+<p>On the title screen press <strong>N</strong> for a new game, <strong>P</strong> to type a password, or <strong>Q</strong> to quit. Between levels, <strong>Q</strong> returns to the title.</p>
+<h2>Keyboard</h2>
+<p>Type as you would on a C64. The arrow keys are the cursor keys. <kbd>Esc</kbd> is RUN/STOP, <kbd>Backspace</kbd> is DEL, <kbd>Alt</kbd> is the Commodore key and <kbd>Page Up</kbd> is RESTORE.</p>
+<h2>Controller</h2>
+<p id="pad-state" role="status"></p>
+<p>Back (Select, Share) switches between playing and typing. When typing, the D-pad picks a key on the on-screen keyboard, A presses it, B is DEL, X is Space, Y is SHIFT and Start is RETURN. </p>
+<details>
+<summary>Buttons, and how to change them</summary>
+<table><tbody id="binds"></tbody></table>
+<p><button id="pad-reset" type="button" hidden>Back to the original buttons</button></p>
+</details>
+</main>
+<footer>Runs in a small C64 emulator inside this page.</footer>
+<script>window.PROGRAM = {"pad":{"a":"SPACE","b":"RETURN","start":"N","x":"0","lt":"Q","rt":"P"},"joystick":false,"chords":false,"typing":true,"first":"N","id":"games/muddy-pond","name":"muddy-pond","file":"MUDDY-POND","disk":[[336,"EQoBCCEIAQCPIE1VRERZIFBPTkQgLSBDNjQgQkFTSUMgVjIANwgCAElEsjM2Ok1EsjI6iSAyMDAwAFcIZABOsjGqtSgoTFaqMymtNCk6iyBOsTQgpyBOsjQAbAhpAEeyMTqLIE1EsjIgpyBHsjIAjQhuAEyyTqwyqkc6gSBJsjEgpCBMOkIoSSmyMDqCIEkAsQh4AIEgSbIxIKQgTjpCKEkpsjE6QihMqjGrSSmyMjqCIEkA6AiCAE2yKE6qMSmsKE6qMSmsMqoyMKtMVjqLIE1EsjIgpyBNsihOqjEprChOqjEpqjI0q0xWAPMIjACNIDEwMDAACQmWAFiyMjCrTA=="],[338,"EQwwIKQgNzpQsihWKEkpqklEqkmsNapQKa8gMTUAJxGwE1BXJLJQVySqyihBJCxQqjEsMSk6giBJOo4APxFwF0JEsjE6iyDDKFEkKbOxOCCnII4AWxF6F0JEsjA6ULIwOoEgSbIwIKQgNzpDsqsxAIoRhBeBIEqyMCCkIDE1OosgyihRJCxJqjEsMSmyyihBJCxKqjEsMSkgpyBDskoAoxGOF4IgSjqLIEOzMCCnIEJEsjE6Q7IwAMURmBdWKEkpsihDq0lEq0msNatQKa8gMTU6ULJDOoIgSQD8EaIXTFayVigwKawxNqpWKDEpOlNDslYoMimsNDA5NqpWKDMprA=="],[340,"EQ5OVElOVUUgQU5ZIFRJTUUgV0lUSDoiOpk6mSAiICAiO1BXJABLD1YJmTqZICJQUkVTUyBBIEtFWSI6gSBEWrIxIKQgNjAwOoIgRFo6jSAxMTAwOokgMjEwMABxD8QJU0OyU0OqTFasMTA6iyBTQ7E2NTAwMCCnIFNDsjY1MDAwAKYPzglNJLIiTEVWRUwgQ0xFQVIhIjqNIDEyMDA6TFayTFaqMTqLIExWs7IyMCCnIDIzMTAA3Q/YCUxWsjIwOo0gNTAwMDqNIDEwMDA6mSAiKioqIFlPVSBNQVNURVJFRCBJVCEgKioqIjqZAAcQ4gmZICJGSU5BTCBTQ09SRQ=="],[342,"ERANSAiZICJJUyBUSUdIVC4iAC8NhAiZOpkgIk49TkVXIEdBTUUgIFA9UEFTU1dPUkQgIFE9UVVJVCIAVg2OCI0gMTEwMDqLIEsksiJOIiCnIExWsjE6U0OyMDqJIDIzMDAAcA2YCIsgSySyIlEiIKcgmSDHKDE0Nyk6gACFDaIIiyBLJLOxIlAiIKcgMjE5MACuDawIUSSyIiI6lyAxOTgsMDqFICJQQVNTV09SRCI7USQ6jSA2MDAwAOkNtgiLIEJEsjEgpyBNJLIiVEhBVCBQQVNTV09SRCBJUyBOT1QgVkFMSUQiOo0gMTIwMDqJIDIxMDAA+w38CExJsjM6WA=="],[344,"ERIKC+gDmSDHKDE0Nyk7VFQkADML8gOZICJMRVZFTCI7TFY7IiBMSVZFUyI7TEk7IiBTQ09SRSI7U0MAOwv8A5k6jgBHC0wElyAxOTgsMABfC1YEoSBLJDqLIEsksiIiIKcgMTExMABlC2AEjgCEC7AEmTqZIE0kOoEgRFqyMSCkIDkwMDqCIERaOo4AqgsUBZcgNzgxLFk6lyA3ODIsWDqXIDc4MywwOp4gNjU1MjA6jgDdC9AHlyA1MzI4MCwwOpcgNTMyODEsMDqXIDY0NiwxOpcgNjUwLDEyODpYsrsoq1RJKQAFDNUHSbIwOkqyMDpQsjA6T7IwOliyMDpZsg=="],[346,"ERQ6WbI5Oo0gMTMwMAA0CaAAgSBJsjEgpCBMOpkgyigiLj48IixCKEkpqjEsMSk7IiAiOzqCIEkAagmqAFiyMjCrTDpZsjExOo0gMTMwMDqBIEmyMSCkIEw6mSDJKMQoSSksMSk7IiAiOzqCIEkAlAm0AFiyMDpZsjE0Oo0gMTMwMDqZICJNT1ZFUyBMRUZUIjtNOyIgICIAxAm+AEayMTqBIEmyMSCkIE46iyBCKEkps7EyILAgQihMqjGrSSmzsTEgpyBGsjAA6AnIAIIgSTqLIEYgpyBTQ7JTQ6pNrDOqTqwxMDpXTrIxOo4A9wnSAIsgTbOyMCCnII4ADwrcAA=="],[348,"AG0yNTaqVig0KawxNqpWKDUpACMSrBdDskxWrDeqU0OsM6pJRKwxMTpDskOrMjU2rLUoQ60yNTYpAE8StheLIEOzsVYoNimsMTaqVig3KSCwIExWszEgsCBMVrEyMCCnIEJEsjEAVRLAF44AAAAxAIoRhBeBIEqyMCCkIDE1OosgyihRJCxJqjEsMSmyyihBJCxKqjEsMSkgpyBDskoAoxGOF4IgSjqLIEOzMCCnIEJEsjE6Q7IwAMURmBdWKEkpsihDq0lEq0msNatQKa8gMTU6ULJDOoIgSQD8EaIXTFayVigwKawxNqpWKDEpOlNDslYoMimsNDA5NqpWKDMprA=="],[350,"EQIiO1NDOpkgIlBBU1NXT1JEOiAiO1BXJAA9EOwJmTqZICJQUkVTUyBBIEtFWSI6gSBEWrIxIKQgOTAwOoIgRFo6jSAxMTAwOokgMjEwMABkEIgTVigwKbK1KExWrTE2KTpWKDEpskxWqzE2rFYoMCk6VLJTQwCXEJITgSBJsjUgpCAyIKkgqzE6VihJKbJUqzE2rLUoVK0xNik6VLK1KFStMTYpOoIgSQDaEJwTQ7JMVqw3qlNDrDOqSUSsMTE6Q7JDqzI1Nqy1KEOtMjU2KTpWKDYpsrUoQ60xNik6Vig3KbJDqzE2rFYoNikACRGmE1BXJLIiIjpQsjA6gSBJsg=="],[352,"EQSyuyirVEkpACAOBgmNIDUwMDA6jSAxMDAwOpkgIlBBU1NXT1JEOiAiO1BXJABHDhAJmTqZICJQUkVTUyBBIEtFWSAoUT1USVRMRSkiOo0gMTEwMABbDhoJiyBLJLIiUSIgpyAyMTAwAIEOJAlXTrIwOo0gMTAwMDqXIDE5OCwwOo0gMTAwOpcgNjQ2LDEAkw4uCYsgV06yMSCnIDI1MDAAxg44CUxJskxJqzE6iyBMSbEwIKcgTSSyIlRSWSBBR0FJTiEiOo0gMTIwMDqJIDIzMTAA6A5CCY0gNTAwMDqNIDEwMDA6mSAiR0FNRSBPVkVSIjqZABUPTAmZICJDTw=="],[354,"EQYwOkOyMDpRsjA6S7IwADcM2geGIFYoNyk6QSSyIkJDREZHSEpLTE1OUFJTVFgiOlRUJLIiTVVERFkgUE9ORCIAQQzkB40gOTAwAFQMNAiZIMcoMTQ3KTtUVCQ6mQCCDD4ImSAiUFJFU1MgVEhFIE5VTUJFUiBVTkRFUiBBIEZST0cgKDA9MTApLiIAqwxACJkgIj4gTU9WRVMgUklHSFQgT05MWSwgPCBMRUZUIE9OTFkuIgC/DEIImSAiUSBHSVZFUyBVUC4iAMUMRAiZAPQMRgiZICJUV08gRU1QVFkgUEFEUywgQU5EIEEgTU9WRSBCVURHRVQgVEhBVCIABg=="],[356,"EQiNIDExMDA6iyBLJLIiUSIgpyCOACsK5gBQssUoSyQpOosgSySyIjAiIKcgULIxMABBCusAiyBQszEgsCBQsUwgpyAyMjAAVArwAIsgQihQKbIwIKcgMjIwAGwK+gBTsjE6iyBCKFApsjIgpyBTsqsxAIEKBAFSsjI6iyBNRLIxIKcgUrIzAKkKDgGBIEqyMSCkIFI6VLJQqlOsSjqLIFSzMSCwIFSxTCCnIDI5MADdChgBiyBCKFQpsjAgpyBCKFQpskIoUCk6QihQKbIwOk2yTasxOkqyUjqCIEo6iSAxNTAA6woiAYIgSjqJIDIyMAD5CoQDhiBCKDEyKTqOABIBQQAV//8fFf//HxX//x8V//8fFf//HxX//x8V//8fFf//HxX//x8V//8fFf//HxX//x8V//8fFf//HxX//x8V//8fCqqqChH8/wcT//8HE///BxP//wcT//8HE///BxP//wcS//8DEv//AxL//wMS//8DEv//AxL//wMR//8BEf//ARH//wER//8BEf//AU1VRERZLVBPTkSgoKCgoKCgoDAxoDJBoKCgoAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/4IRAE1VRERZLVBPTkSgoKCgoKAAAAAAAAAAAAALAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"]]};</script>
+<script src="../_web/c64.js"></script>
+<script src="../_web/drive.js"></script>
+<script src="../_web/roms.js"></script>
+<script src="../_web/page.js"></script>
+</body>
+</html>

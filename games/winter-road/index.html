@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Winter Road</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../_web/style.css">
+</head>
+<body>
+<header>
+<a class="back" href="../index.html">All games</a>
+<h1>Winter Road</h1>
+<p class="lead">Cold eats your food twice as fast.</p>
+</header>
+<main>
+<div id="stage">
+<div id="view">
+<canvas id="screen" width="384" height="272" tabindex="0" aria-label="C64 screen"></canvas>
+<button id="play" type="button">Start</button>
+<div class="badge" id="loading" hidden>Loading</div>
+<div class="badge" id="paused" hidden>Paused</div>
+</div>
+<div id="keyboard" role="group" aria-label="C64 keyboard" hidden></div>
+</div>
+<div class="bar">
+<button id="pause" type="button" aria-pressed="false">Pause</button>
+<button id="fast" type="button" aria-pressed="false">Fast forward</button>
+<button id="reset" type="button">Restart</button>
+<button id="mute" type="button" aria-pressed="false">Sound is on</button>
+<button id="keys" type="button" aria-pressed="false">C64 keyboard</button>
+<button id="full" type="button">Full screen</button>
+<a class="button main" href="winter-road.d64" download>Download disk image (.d64)</a>
+</div>
+<p id="note" role="status"></p>
+<div class="bar" id="saves" hidden>
+<span>This game saved files in this browser.</span>
+<button id="get-saves" type="button">Disk with your files</button>
+<button id="drop-saves" type="button">Erase them</button>
+</div>
+<h2>How to play</h2>
+<pre>1=PUSH ON  2=HUNT  3=REST  4=TRADE
+REACH THE FORT IN TIME.</pre>
+<h2>Levels and passwords</h2>
+<p>There are 20 levels, each harder than the last, and 3 lives per sitting. An 8-letter password is shown before every level and on game over. It stores your level and score, so no disk is needed.</p>
+<p>On the title screen press <strong>N</strong> for a new game, <strong>P</strong> to type a password, or <strong>Q</strong> to quit. Between levels, <strong>Q</strong> returns to the title.</p>
+<h2>Keyboard</h2>
+<p>Type as you would on a C64. The arrow keys are the cursor keys. <kbd>Esc</kbd> is RUN/STOP, <kbd>Backspace</kbd> is DEL, <kbd>Alt</kbd> is the Commodore key and <kbd>Page Up</kbd> is RESTORE.</p>
+<h2>Controller</h2>
+<p id="pad-state" role="status"></p>
+<p>Back (Select, Share) switches between playing and typing. When typing, the D-pad picks a key on the on-screen keyboard, A presses it, B is DEL, X is Space, Y is SHIFT and Start is RETURN. </p>
+<details>
+<summary>Buttons, and how to change them</summary>
+<table><tbody id="binds"></tbody></table>
+<p><button id="pad-reset" type="button" hidden>Back to the original buttons</button></p>
+</details>
+</main>
+<footer>Runs in a small C64 emulator inside this page.</footer>
+<script>window.PROGRAM = {"pad":{"a":"SPACE","b":"RETURN","start":"N","lt":"Q","rt":"P"},"joystick":false,"chords":false,"typing":true,"first":"N","id":"games/winter-road","name":"winter-road","file":"WINTER-ROAD","disk":[[336,"EQoBCCIIAQCPIFdJTlRFUiBST0FEIC0gQzY0IEJBU0lDIFYyADkIAgBJRLIyNDg6TUSyMTqJIDIwMDAAbwhkAEeyMzAwqkxWrDI1Ok2yMDpGsjgwOkiyMTAwOkKyMjA6T7I0OkSyR60yNao2OkOyNTAAeghpAESytShEKQCkCG4AjSAxMDAwOpkgIk1JTEVTIjtNOyJPRiI7RzsiIERBWVMiO0Q6mQDjCHgAmSAiRk9PRCI7RjsiIEhFQUxUSCI7SDqZICJCVUxMRVRTIjtCOyIgT1hFTiI7TzsiIENBU0giO0M6mQALCYIAmSAiMSBQVVNIICAyIEhVTlQgIDMgUgCRohdMVrJWKDAprDE2qlYoMSk6U0OyVigyKaw0MDk2qlYoMymsMjU2qlYoNCmsMTaqVig1KQBFE6wXQ7JMVqw3qlNDrDOqSUSsMTE6Q7JDqzI1Nqy1KEOtMjU2KQBxE7YXiyBDs7FWKDYprDE2qlYoNykgsCBMVrMxILAgTFaxMjAgpyBCRLIxAHcTwBeOAAAAMQCsEoQXgSBKsjAgpCAxNTqLIMooUSQsSaoxLDEpssooQSQsSqoxLDEpIKcgQ7JKAMUSjheCIEo6iyBDszAgpyBCRLIxOkOyMADnEpgXVihJKbIoQ6tJRKtJrDWrUCmvIDE1OlCyQzqCIEkAHhMRDFNURVJFRCBJVCEgKioqIjqZACkR4gmZICJGSU5BTCBTQ09SRSI7U0M6mSAiUEFTU1dPUkQ6ICI7UFckAF8R7AmZOpkgIlBSRVNTIEEgS0VZIjqBIERasjEgpCA5MDA6giBEWjqNIDExMDA6iSAyMTAwAIYRiBNWKDApsrUoTFatMTYpOlYoMSmyTFarMTasVigwKTpUslNDALkRkhOBIEmyNSCkIDIgqSCrMTpWKEkpslSrMTastShUrTE2KTpUsrUoVK0xNik6giBJAPwRnBNDskxWrDeqU0OsM6pJRKwxMTpDskOrMjU2rLUoQ60yNTYpOlYoNimytShDrTE2"],[340,"EQ4gTk9UIFZBTElEIjqNIDEyMDA6iSAyMTAwAB0P/AhMSbIzOliyuyirVEkpAEIPBgmNIDUwMDA6jSAxMDAwOpkgIlBBU1NXT1JEOiAiO1BXJABpDxAJmTqZICJQUkVTUyBBIEtFWSAoUT1USVRMRSkiOo0gMTEwMAB9DxoJiyBLJLIiUSIgpyAyMTAwAKMPJAlXTrIwOo0gMTAwMDqXIDE5OCwwOo0gMTAwOpcgNjQ2LDEAtQ8uCYsgV06yMSCnIDI1MDAA6A84CUxJskxJqzE6iyBMSbEwIKcgTSSyIlRSWSBBR0FJTiEiOo0gMTIwMDqJIDIzMTAAChBCCY0gNQ=="],[342,"ERAwOp4gNjU1MjA6jgA0DdAHlyA1MzI4MCwwOpcgNTMyODEsMDqXIDY0NiwxOpcgNjUwLDEyODpYsrsoq1RJKQBcDdUHSbIwOkqyMDpQsjA6T7IwOliyMDpZsjA6Q7IwOlGyMDpLsjAAjw3aB4YgVig3KTpBJLIiQkNERkdISktMTU5QUlNUWCI6VFQksiJXSU5URVIgUk9BRCIAmQ3kB40gOTAwAKwNNAiZIMcoMTQ3KTtUVCQ6mQDXDT4ImSAiMT1QVVNIIE9OICAyPUhVTlQgIDM9UkVTVCAgND1UUkFERSIA9w1ACJkgIlJFQUNIIFRIRSBGT1JUIElOIFRJTQ=="],[344,"ERI5M6tMVqwuMDA0IKcgSLJIqzE1OpkgIkZFVkVSIElOIFRIRSBDQU1QIgB0C/oATSSyIiI6jSAxMjAwOosgTbGyRyCnIFNDslNDqkSsMTCqtShIrTIpOldOsjE6TSSyIlRIRSBGT1JUIEFUIExBU1QhIjqNIDEyMDA6jgCnCwQBiyBIs7IwILAgT7OyMCCnIE0ksiJUSEUgSk9VUk5FWSBFTkRTIjqNIDEyMDA6jgDVCw4BiyBEs7IwIKcgTSSyIldJTlRFUiBDQVRDSEVTIFlPVSI6jSAxMjAwOo4A3wsYAYkgMTEwABgM9AGZICJCQU5ESVRTISI6iyBCsbI1IA=="],[346,"ERRFU1QgIDQgVFJBREUiACsJjACNIDExMDA6S7LFKEskKTqLIEsksiJRIiCnII4AQQmWAIsgS7MxILAgS7E0IKcgMTQwAIUJoACLIEuyMSCnIEWyMjCqT6w1qrUouygxKawxNSk6TbJNqkU6mSAiWU9VIENPVkVSIjtFOyJNSUxFUyI6SLJIqzQAywmqAIsgS7IyIKcgiyBCsbIzIKcgQrJCqzM6RbIxMKq1KLsoMSmsMzApOkayRqpFOpkgIllPVSBCQUciO0U7IkZPT0QiAO4JtACLIEuyMyCnIEiySKoxODqLIEixMTAwIKcgSLIxMDAAMAq+AIsgS7I0IKcgiw=="],[348,"EQEpOlYoNymyQ6sxNqxWKDYpACsSphNQVySyIiI6ULIwOoEgSbIwIKQgNzpQsihWKEkpqklEqkmsNapQKa8gMTUASRKwE1BXJLJQVySqyihBJCxQqjEsMSk6giBJOo4AYRJwF0JEsjE6iyDDKFEkKbOxOCCnII4AfRJ6F0JEsjA6ULIwOoEgSbIwIKQgNzpDsqsxAKwShBeBIEqyMCCkIDE1OosgyihRJCxJqjEsMSmyyihBJCxKqjEsMSkgpyBDskoAxRKOF4IgSjqLIEOzMCCnIEJEsjE6Q7IwAOcSmBdWKEkpsihDq0lEq0msNatQKa8gMTU6ULJDOoIgSQAeEw=="],[350,"EQIwMDA6jSAxMDAwOpkgIkdBTUUgT1ZFUiI6mQA3EEwJmSAiQ09OVElOVUUgQU5ZIFRJTUUgV0lUSDoiOpk6mSAiICAiO1BXJABtEFYJmTqZICJQUkVTUyBBIEtFWSI6gSBEWrIxIKQgNjAwOoIgRFo6jSAxMTAwOokgMjEwMACTEMQJU0OyU0OqTFasMTA6iyBTQ7E2NTAwMCCnIFNDsjY1MDAwAMgQzglNJLIiTEVWRUwgQ0xFQVIhIjqNIDEyMDA6TFayTFaqMTqLIExWs7IyMCCnIDIzMTAA/xDYCUxWsjIwOo0gNTAwMDqNIDEwMDA6mSAiKioqIFlPVSBNQQ=="],[352,"EQRFLiIA/Q1CCJkAKA5ECJkgIkNPTEQgRUFUUyBZT1VSIEZPT0QgVFdJQ0UgQVMgRkFTVC4iAFEOhAiZOpkgIk49TkVXIEdBTUUgIFA9UEFTU1dPUkQgIFE9UVVJVCIAeA6OCI0gMTEwMDqLIEsksiJOIiCnIExWsjE6U0OyMDqJIDIzMDAAkg6YCIsgSySyIlEiIKcgmSDHKDE0Nyk6gACnDqIIiyBLJLOxIlAiIKcgMjE5MADQDqwIUSSyIiI6lyAxOTgsMDqFICJQQVNTV09SRCI7USQ6jSA2MDAwAAsPtgiLIEJEsjEgpyBNJLIiVEhBVCBQQVNTV09SRCBJUw=="],[354,"EQanIEKyQqs1OpkgIllPVSBEUklWRSBUSEVNIE9GRiI6jgBKDP4BQ7K1KEOtMik6RrK1KEasLjYpOkiySKsxMDqZICJUSEVZIFJPQiBZT1UhIjqOAFAMhAOOAGEM6AOZIMcoMTQ3KTtUVCQAigzyA5kgIkxFVkVMIjtMVjsiIExJVkVTIjtMSTsiIFNDT1JFIjtTQwCSDPwDmTqOAJ4MTASXIDE5OCwwALYMVgShIEskOosgSySyIiIgpyAxMTEwALwMYASOANsMsASZOpkgTSQ6gSBEWrIxIKQgOTAwOoIgRFo6jgABDRQFlyA3ODEsWTqXIDc4MixYOpcgNzgzLA=="],[356,"EQggQ7GyMTAgpyBDskOrMTA6QrJCqjg6RrJGqjEwOpkgIis4IEJVTExFVFMgKzEwIEZPT0QiAE0KyABEskSrMTpFsjEwOosgTUSyMSCnIEWyMjAAgArSAEayRqtFOosgRrMwIKcgRrIwOkiySKsxODqZICJZT1UgQVJFIFNUQVJWSU5HISIAnwrcAFKyuygxKTpRsi4wODqLIE1EsjIgpyBRsi4zALcK5gCLIFKzUSCnII0gNTAwOokgMjUwAOcK8ACLIFKxLjkzq0xWrC4wMDQgpyBPsk+rMTqZICJBTiBPWCBHT0VTIExBTUUiACML9QCLIFKxLjg1IK8gUrOyLhIBQQAV//8fFf//HxX//x8V//8fFf//HxX//x8V//8fFf//HxX//x8V//8fFf//HxX//x8V//8fFf//HxX//x8V//8fCaiqChH8/wcT//8HE///BxP//wcT//8HE///BxP//wcS//8DEv//AxL//wMS//8DEv//AxL//wMR//8BEf//ARH//wER//8BEf//AVdJTlRFUi1ST0FEoKCgoKCgoDAxoDJBoKCgoAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/4IRAFdJTlRFUi1ST0FEoKCgoKAAAAAAAAAAAAAMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"]]};</script>
+<script src="../_web/c64.js"></script>
+<script src="../_web/drive.js"></script>
+<script src="../_web/roms.js"></script>
+<script src="../_web/page.js"></script>
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pebble Duel</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../_web/style.css">
+</head>
+<body>
+<header>
+<a class="back" href="../index.html">All games</a>
+<h1>Pebble Duel</h1>
+<p class="lead">Take pebbles in turn from a pile; the last one wins.</p>
+</header>
+<main>
+<div id="stage">
+<div id="view">
+<canvas id="screen" width="384" height="272" tabindex="0" aria-label="C64 screen"></canvas>
+<button id="play" type="button">Start</button>
+<div class="badge" id="loading" hidden>Loading</div>
+<div class="badge" id="paused" hidden>Paused</div>
+</div>
+<div id="keyboard" role="group" aria-label="C64 keyboard" hidden></div>
+</div>
+<div class="bar">
+<button id="pause" type="button" aria-pressed="false">Pause</button>
+<button id="fast" type="button" aria-pressed="false">Fast forward</button>
+<button id="reset" type="button">Restart</button>
+<button id="mute" type="button" aria-pressed="false">Sound is on</button>
+<button id="keys" type="button" aria-pressed="false">C64 keyboard</button>
+<button id="full" type="button">Full screen</button>
+<a class="button main" href="pebble-duel.d64" download>Download disk image (.d64)</a>
+</div>
+<p id="note" role="status"></p>
+<div class="bar" id="saves" hidden>
+<span>This game saved files in this browser.</span>
+<button id="get-saves" type="button">Disk with your files</button>
+<button id="drop-saves" type="button">Erase them</button>
+</div>
+<h2>How to play</h2>
+<pre>YOU AND A RIVAL TAKE TURNS TAKING 3
+KINDS OF HANDFULS (SHOWN). WHOEVER
+TAKES THE LAST PEBBLE WINS. THE RIVAL
+NEVER MAKES A MISTAKE IF IT CAN HELP
+IT.</pre>
+<h2>Levels and passwords</h2>
+<p>There are 20 levels, each harder than the last, and 3 lives per sitting. A 9-letter password is shown before every level and on game over. It stores your level and score, so no disk is needed.</p>
+<p>On the title screen press <strong>N</strong> for a new game, <strong>P</strong> to type a password, or <strong>Q</strong> to quit. During a level, <strong>Q</strong> gives up and returns to the title.</p>
+<h2>Keyboard</h2>
+<p>Type as you would on a C64. The arrow keys are the cursor keys. <kbd>Esc</kbd> is RUN/STOP, <kbd>Backspace</kbd> is DEL, <kbd>Alt</kbd> is the Commodore key and <kbd>Page Up</kbd> is RESTORE.</p>
+<h2>Controller</h2>
+<p id="pad-state" role="status"></p>
+<p>Back (Select, Share) switches between playing and typing. When typing, the D-pad picks a key on the on-screen keyboard, A presses it, B is DEL, X is Space, Y is SHIFT and Start is RETURN. </p>
+<details>
+<summary>Buttons, and how to change them</summary>
+<table><tbody id="binds"></tbody></table>
+<p><button id="pad-reset" type="button" hidden>Back to the original buttons</button></p>
+</details>
+</main>
+<footer>Runs in a small C64 emulator inside this page.</footer>
+<script>window.PROGRAM = {"pad":{"a":"SPACE","b":"RETURN","start":"N","lt":"Q","rt":"P"},"joystick":false,"chords":false,"typing":true,"first":"N","id":"games/pebble-duel","name":"pebble-duel","file":"PEBBLE-DUEL","disk":[[336,"EQoBCCIIAQCPIFBFQkJMRSBEVUVMIC0gQzY0IEJBU0lDIFYyADQIAgBJRLIyOTU6iSAyMDAwAF4IZABUKDEpsjE6VCgyKbIyqqVSKDMpOlQoMymyVCgyKaoxqqVSKDMpAKgIZgBXKDApsjA6gSBJsjEgpCA1MDpXKEkpsjA6gSBKsjEgpCAzOosgSbGyVChKKSCnIIsgVyhJq1QoSikpsjAgpyBXKEkpsjEAtAhoAIIgSjqCIEkAzQhqAE6yMTKqtShMVqwxLjIpqqVSKDQpAN4IawCLIE6xNTAgpyAxMDAA+QhsAIsgVyhOKbIwIKcgTrJOqjE6iSAxMDcAIQluAAAFjgAAACCkIDE1OosgyihRJCxJqjEsMSmyyihBJCxKqjEsMSkgpyBDskoALhKOF4IgSjqLIEOzMCCnIEJEsjE6Q7IwAFASmBdWKEkpsihDq0lEq0msNatQKa8gMTU6ULJDOoIgSQCHEqIXTFayVigwKawxNqpWKDEpOlNDslYoMimsNDA5NqpWKDMprDI1NqpWKDQprDE2qlYoNSkAsBKsF0OyTFasN6pTQ6wzqklErDExOkOyQ6s0MDk2rLUoQ600MDk2KQDlErYXiyBDs7FWKDYprDI1NqpWKDcprDE2qlYoOCkgsCBMVrMxILAgTFaxMjAgpyBCRLIxAOsSwBcRDFStMTYpOlSytShUrTE2KTqCIEkARRGcE0OyTFasN6pTQ6wzqklErDExOkOyQ6s0MDk2rLUoQ600MDk2KTpWKDYpsrUoQ60yNTYpOkOyQ6syNTasVig2KQBlEaETVig3KbK1KEOtMTYpOlYoOCmyQ6sxNqxWKDcpAJQRphNQVySyIiI6ULIwOoEgSbIwIKQgODpQsihWKEkpqklEqkmsNapQKa8gMTUAshGwE1BXJLJQVySqyihBJCxQqjEsMSk6giBJOo4AyhFwF0JEsjE6iyDDKFEkKbOxOSCnII4A5hF6F0JEsjA6ULIwOoEgSbIwIKQgODpDsqsxABUShBeB"],[340,"EQ5BTUUgT1ZFUi4gUFJFU1MgQSBLRVkiOoEgRFqyMSCkIDMwMDqCIERaOo0gMTEwMABcD0cJjSA1MDAwOo0gMTAwMDqZICJDT05USU5VRSBBTlkgVElNRSBXSVRIOiI6mTqZICIgICI7UFckAJIPVgmZOpkgIlBSRVNTIEEgS0VZIjqBIERasjEgpCA2MDA6giBEWjqNIDExMDA6iSAyMTAwALgPxAlTQ7JTQ6pMVqwxMDqLIFNDsTY1MDAwIKcgU0OyNjUwMDAA9A/OCZk6mSAiTEVWRUwgQ0xFQVIhIFBSRVNTIEEgS0VZIjqBIERasjEgpCAzMDA6giBEWjqNIA=="],[342,"ERAAHw2ECJk6mSAiTj1ORVcgR0FNRSAgUD1QQVNTV09SRCAgUT1RVUlUIgBGDY4IjSAxMTAwOosgSySyIk4iIKcgTFayMTpTQ7IwOokgMjMwMABgDZgIiyBLJLIiUSIgpyCZIMcoMTQ3KTqAAHUNogiLIEsks7EiUCIgpyAyMTkwAJ4NrAhRJLIiIjqXIDE5OCwwOoUgIlBBU1NXT1JEIjtRJDqNIDYwMDAA2Q22CIsgQkSyMSCnIE0ksiJUSEFUIFBBU1NXT1JEIElTIE5PVCBWQUxJRCI6jSAxMjAwOokgMjEwMADrDfwITEmyMzpYsrsoq1RJKQAQDgYJjSA1MA=="],[344,"ERJLJLIiUSIgpyBRVLIxAA0LpQOOAB4L6AOZIMcoMTQ3KTtUVCQARwvyA5kgIkxFVkVMIjtMVjsiIExJVkVTIjtMSTsiIFNDT1JFIjtTQwBPC/wDmTqOAFsLTASXIDE5OCwwAHMLVgShIEskOosgSySyIiIgpyAxMTEwAHkLYASOAJgLsASZOpkgTSQ6gSBEWrIxIKQgOTAwOoIgRFo6jgDLC9AHlyA1MzI4MCwwOpcgNTMyODEsMDqXIDY0NiwxOpcgNjUwLDEyODpYsrsoq1RJKQD+C9oHhiBWKDgpOkEksiJCQ0RGR0hKS0xNTlBSU1RYIjpUVCSyIlBFQkJMRQ=="],[346,"ERSZOpkgIlBJTEUiO047IiBUQUtFIjtUKDEpO1QoMik7VCgzKQBDCXAAmSAiWU9VUiBUQUtFIjs6jSA5MTA6iyBRVCCnII4AcglyAFiytShBKTqLIFizsVQoMSkgryBYs7FUKDIpIK8gWLOxVCgzKSCnIDExMgCCCXQAiyBYsU4gpyAxMTIAuQl2AE6yTqtYOosgTrIwIKcgV06yMTqZICJZT1UgVEFLRSBUSEUgTEFTVCBQRUJCTEUhIjqOAO4JeABZsjA6gSBKsjEgpCAzOosgVChKKbOyTiCnIIsgVyhOq1QoSikpsjAgpyBZslQoSikABQp6AIIgSjqLIFmyMA=="],[348,"EQEgSrIwIKQgMTU6iyDKKFEkLEmqMSwxKbLKKEEkLEqqMSwxKSCnIEOySgAuEo4XgiBKOosgQ7MwIKcgQkSyMTpDsjAAUBKYF1YoSSmyKEOrSUSrSaw1q1ApryAxNTpQskM6giBJAIcSohdMVrJWKDAprDE2qlYoMSk6U0OyVigyKaw0MDk2qlYoMymsMjU2qlYoNCmsMTaqVig1KQCwEqwXQ7JMVqw3qlNDrDOqSUSsMTE6Q7JDqzQwOTastShDrTQwOTYpAOUStheLIEOzsVYoNimsMjU2qlYoNymsMTaqVig4KSCwIExWszEgsCBMVrEyMCCnIEJEsjEA6xLAFw=="],[350,"EQIxMTAwABAQ0wlMVrJMVqoxOosgTFazsjIwIKcgMjMxMABHENgJTFayMjA6jSA1MDAwOo0gMTAwMDqZICIqKiogWU9VIE1BU1RFUkVEIElUISAqKioiOpkAcRDiCZkgIkZJTkFMIFNDT1JFIjtTQzqZICJQQVNTV09SRDogIjtQVyQApxDsCZk6mSAiUFJFU1MgQSBLRVkiOoEgRFqyMSCkIDkwMDqCIERaOo0gMTEwMDqJIDIxMDAAzhCIE1YoMCmytShMVq0xNik6VigxKbJMVqsxNqxWKDApOlSyU0MAARGSE4EgSbI1IKQgMiCpIKsxOlYoSSmyVKsxNqy1KA=="],[352,"EQQwMDqNIDEwMDA6mSAiUEFTU1dPUkQ6ICI7UFckADcOEAmZOpkgIlBSRVNTIEEgS0VZIChRPVRJVExFKSI6jSAxMTAwAEsOGgmLIEsksiJRIiCnIDIxMDAAdg4kCVdOsjA6UVSyMDqNIDEwMDA6lyAxOTgsMDqNIDEwMDqXIDY0NiwxAIgOLgmLIFdOsjEgpyAyNTAwAKIOOAlMSbJMSasxOosgTEmyMCCnIDIzNzAA5w46CZk6mSAiTk9UIFRISVMgVElNRS4gUFJFU1MgQSBLRVkiOoEgRFqyMSCkIDMwMDqCIERaOo0gMTEwMDqJIDIzMTAAIQ9CCZk6mSAiRw=="],[354,"EQYgRFVFTCIAFAzkB5YgpVIoTimytSi7KDEprE4pACUM7geGIFcoNjApLFQoMykAOAw0CJkgxygxNDcpO1RUJDqZAGQMPgiZICJZT1UgQU5EIEEgUklWQUwgVEFLRSBUVVJOUyBUQUtJTkcgMyIAjwxACJkgIktJTkRTIE9GIEhBTkRGVUxTIChTSE9XTikuIFdIT0VWRVIiAL0MQgiZICJUQUtFUyBUSEUgTEFTVCBQRUJCTEUgV0lOUy4gVEhFIFJJVkFMIgDqDEQImSAiTkVWRVIgTUFLRVMgQSBNSVNUQUtFIElGIElUIENBTiBIRUxQIgD2DEYImSAiSVQuIg=="],[356,"EQggpyBZslQoMSkASQp8AE6yTqtZOpkgIlJJVkFMIFRBS0VTIjtZOosgTrIwIKcgmSAiVEhFIFJJVkFMIFRBS0VTIFRIRSBMQVNULiI6jgBTCn4AiSAxMTAAXgqEA1FUsjA6jgCFCo4DUSSyIiI6lyAxOTgsMDqFIFEkOosgUSSyIlEiIKcgUVSyMQC2Co8DgSBaWrIxIKQgwyhRJCk6iyBaWrMxMCCvIMooUSQsWlosMSmzsSJFIiCnIIIAygqQA0GyxSjIKFEkLFpaqzEpKQDQCpgDjgDcCqIDlyAxOTgsMADzCqMDoSBLJDqLIEsksiIiIKcgOTMxAAcLpAOLIBIBQQAV//8fFf//HxX//x8V//8fFf//HxX//x8V//8fFf//HxX//x8V//8fFf//HxX//x8V//8fFf//HxX//x8V//8fCaiqChH8/wcT//8HE///BxP//wcT//8HE///BxP//wcS//8DEv//AxL//wMS//8DEv//AxL//wMR//8BEf//ARH//wER//8BEf//AVBFQkJMRS1EVUVMoKCgoKCgoDAxoDJBoKCgoAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/4IRAFBFQkJMRS1EVUVMoKCgoKAAAAAAAAAAAAAMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"]]};</script>
+<script src="../_web/c64.js"></script>
+<script src="../_web/drive.js"></script>
+<script src="../_web/roms.js"></script>
+<script src="../_web/page.js"></script>
+</body>
+</html>

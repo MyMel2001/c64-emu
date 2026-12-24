@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shrinking Bat</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../_web/style.css">
+</head>
+<body>
+<header>
+<a class="back" href="../index.html">All games</a>
+<h1>Shrinking Bat</h1>
+<p class="lead">Your bat shrinks as the rally goes on.</p>
+</header>
+<main>
+<div id="stage">
+<div id="view">
+<canvas id="screen" width="384" height="272" tabindex="0" aria-label="C64 screen"></canvas>
+<button id="play" type="button">Start</button>
+<div class="badge" id="loading" hidden>Loading</div>
+<div class="badge" id="paused" hidden>Paused</div>
+</div>
+<div id="keyboard" role="group" aria-label="C64 keyboard" hidden></div>
+</div>
+<div class="bar">
+<button id="pause" type="button" aria-pressed="false">Pause</button>
+<button id="fast" type="button" aria-pressed="false">Fast forward</button>
+<button id="reset" type="button">Restart</button>
+<button id="mute" type="button" aria-pressed="false">Sound is on</button>
+<button id="keys" type="button" aria-pressed="false">C64 keyboard</button>
+<button id="full" type="button">Full screen</button>
+<a class="button main" href="shrinking-bat.d64" download>Download disk image (.d64)</a>
+</div>
+<p id="note" role="status"></p>
+<div class="bar" id="saves" hidden>
+<span>This game saved files in this browser.</span>
+<button id="get-saves" type="button">Disk with your files</button>
+<button id="drop-saves" type="button">Erase them</button>
+</div>
+<h2>How to play</h2>
+<pre>W MOVES UP, S MOVES DOWN. Q QUITS.
+MAKE THE REQUIRED RETURNS TO ADVANCE.</pre>
+<h2>Levels and passwords</h2>
+<p>There are 20 levels, each harder than the last, and 3 lives per sitting. An 8-letter password is shown before every level and on game over. It stores your level and score, so no disk is needed.</p>
+<p>On the title screen press <strong>N</strong> for a new game, <strong>P</strong> to type a password, or <strong>Q</strong> to quit. Between levels, <strong>Q</strong> returns to the title.</p>
+<h2>Keyboard</h2>
+<p>Type as you would on a C64. The arrow keys are the cursor keys. <kbd>Esc</kbd> is RUN/STOP, <kbd>Backspace</kbd> is DEL, <kbd>Alt</kbd> is the Commodore key and <kbd>Page Up</kbd> is RESTORE.</p>
+<h2>Controller</h2>
+<p id="pad-state" role="status"></p>
+<p>Back (Select, Share) switches between playing and typing. When typing, the D-pad picks a key on the on-screen keyboard, A presses it, B is DEL, X is Space, Y is SHIFT and Start is RETURN. </p>
+<details>
+<summary>Buttons, and how to change them</summary>
+<table><tbody id="binds"></tbody></table>
+<p><button id="pad-reset" type="button" hidden>Back to the original buttons</button></p>
+</details>
+</main>
+<footer>Runs in a small C64 emulator inside this page.</footer>
+<script>window.PROGRAM = {"pad":{"up":"W","down":"S","a":"RETURN","b":"SPACE","start":"N","lt":"Q","rt":"P"},"joystick":false,"chords":false,"typing":false,"first":"N","id":"games/shrinking-bat","name":"shrinking-bat","file":"SHRINKING-BAT","disk":[[336,"EQoBCCQIAQCPIFNIUklOS0lORyBCQVQgLSBDNjQgQkFTSUMgVjIAOggCAElEsjU5Ok1EsjE6iSAyMDAwAHgIZACNIDEwMDA6gSBYsjEgpCAzODpQsjEwMjSqM6w0MKpYOo0gNTAwOlCyUKoyMKw0MDqNIDUwMDqCIFgAoAhuAIEgWbI0IKQgMjI6ULIxMDI0qlmsNDCqMzg6jSA1MDA6giBZANEIeABXsjertShMVq02KTpCsjExOk6yNKpMVjpIsjA6TbIwOosgTUSyMiCnIE2yMQAWCYIAWCgwKbIyMDpZKDApsjg6RFgoMCmyqzE6RFkoMCmyMTpYKDEpsjIwOgBKrDExOkOyQ6syNTastShDrTI1NikAKhO2F4sgQ7OxVig2KawxNqpWKDcpILAgTFazMSCwIExWsTIwIKcgQkSyMQAwE8AXjgAAADEAZRKEF4EgSrIwIKQgMTU6iyDKKFEkLEmqMSwxKbLKKEEkLEqqMSwxKSCnIEOySgB+Eo4XgiBKOosgQ7MwIKcgQkSyMTpDsjAAoBKYF1YoSSmyKEOrSUSrSaw1q1ApryAxNTpQskM6giBJANcSohdMVrJWKDAprDE2qlYoMSk6U0OyVigyKaw0MDk2qlYoMymsMjU2qlYoNCmsMTaqVig1KQD+EqwXQ7JMVqw3qlNDrDOqSUQRDEVTUyBBIEtFWSI6gSBEWrIxIKQgOTAwOoIgRFo6jSAxMTAwOokgMjEwMAA/EYgTVigwKbK1KExWrTE2KTpWKDEpskxWqzE2rFYoMCk6VLJTQwByEZITgSBJsjUgpCAyIKkgqzE6VihJKbJUqzE2rLUoVK0xNik6VLK1KFStMTYpOoIgSQC1EZwTQ7JMVqw3qlNDrDOqSUSsMTE6Q7JDqzI1Nqy1KEOtMjU2KTpWKDYpsrUoQ60xNik6Vig3KbJDqzE2rFYoNikA5BGmE1BXJLIiIjpQsjA6gSBJsjAgpCA3OlCyKFYoSSmqSUSqSaw1qlApryAxNQACErATUFck"],[340,"EQ5SRDogIjtQVyQAIg8QCZk6mSAiUFJFU1MgQSBLRVkgKFE9VElUTEUpIjqNIDExMDAANg8aCYsgSySyIlEiIKcgMjEwMABcDyQJV06yMDqNIDEwMDA6lyAxOTgsMDqNIDEwMDqXIDY0NiwxAG4PLgmLIFdOsjEgpyAyNTAwAKEPOAlMSbJMSasxOosgTEmxMCCnIE0ksiJUUlkgQUdBSU4hIjqNIDEyMDA6iSAyMzEwAMMPQgmNIDUwMDA6jSAxMDAwOpkgIkdBTUUgT1ZFUiI6mQDwD0wJmSAiQ09OVElOVUUgQU5ZIFRJTUUgV0lUSDoiOpk6mSAiICAiO1BXJA=="],[342,"ERBDsjA6UbIwOkuyMAA2DdoHhiBWKDcpOkEksiJCQ0RGR0hKS0xNTlBSU1RYIjpUVCSyIlNIUklOS0lORyBCQVQiAEAN5AeNIDkwMABTDTQImSDHKDE0Nyk7VFQkOpkAfg0+CJkgIlcgTU9WRVMgVVAsIFMgTU9WRVMgRE9XTi4gUSBRVUlUUy4iAKwNQAiZICJNQUtFIFRIRSBSRVFVSVJFRCBSRVRVUk5TIFRPIEFEVkFOQ0UuIgCyDUIImQDhDUQImSAiWU9VUiBCQVQgU0hSSU5LUyBBUyBUSEUgUkFMTFkgR09FUyBPTi4iAAoOhAiZOpkgIk49TkVXIEdBTQ=="],[344,"ERK7KDEpsy4zIKcgRFkoSSmyq0RZKEkpAE4L+gBYKEkpsk5YOlkoSSmyTlk6lyAxMDI0qk5ZrDQwqk5YLDgxOpcgNTUyOTaqTlmsNDCqTlgsNzqCIEkAcQsEAZkgxygxOSk6mTqZICJSRVRVUk5TIjtIOyJPRiI7TgCeCw4BiyBIsbJOIKcgV06yMTpNJLIiR1JFQVQgUkFMTFkhIjqNIDEyMDA6jgC9CxgBgSBRsjEgpCAxMDCrTFasNTqCIFE6iSAxNTAA1wv0AZcgUCwxNjA6lyBQqjU0MjcyLDM6jgD1C4QDhiBYKDEpLFkoMSksRFgoMSksRFkoMSk6jgAGDA=="],[346,"ERRZKDEpsjE4OkRYKDEpsjE6RFkoMSmyqzEAQAmMAIEgSbJCIKQgQqpXqzE6ULIxMDI0qkmsNDCqMjqNIDUwMDqCIEkAVgmWAKEgSyQ6iyBLJLIiUSIgpyCOAJoJoACLIEsksiJXIiCvIEKxNCCnIEKyQqsxOpcgMTAyNKooQqpXKaw0MKoyLDMyOlCyMTAyNKpCrDQwqjI6jSA1MDAA4wmqAIsgSySyIlMiIK8gQqpXszIzIKcglyAxMDI0qkKsNDCqMiwzMjpCskKqMTpQsjEwMjSqKEKqV6sxKaw0MKoyOo0gNTAwAAgKtACBIEmyMCCkIE06lyAxMDI0qlkoSQ=="],[348,"EQGyUFckqsooQSQsUKoxLDEpOoIgSTqOABoScBdCRLIxOosgwyhRJCmzsTggpyCOADYSehdCRLIwOlCyMDqBIEmyMCCkIDc6Q7KrMQBlEoQXgSBKsjAgpCAxNTqLIMooUSQsSaoxLDEpssooQSQsSqoxLDEpIKcgQ7JKAH4SjheCIEo6iyBDszAgpyBCRLIxOkOyMACgEpgXVihJKbIoQ6tJRKtJrDWrUCmvIDE1OlCyQzqCIEkA1xKiF0xWslYoMCmsMTaqVigxKTpTQ7JWKDIprDQwOTaqVigzKawyNTaqVig0KawxNqpWKDUpAP4SrBdDskxWrDeqU0OsM6pJRA=="],[350,"EQIAJhBWCZk6mSAiUFJFU1MgQSBLRVkiOoEgRFqyMSCkIDYwMDqCIERaOo0gMTEwMDqJIDIxMDAATBDECVNDslNDqkxWrDEwOosgU0OxNjUwMDAgpyBTQ7I2NTAwMACBEM4JTSSyIkxFVkVMIENMRUFSISI6jSAxMjAwOkxWskxWqjE6iyBMVrOyMjAgpyAyMzEwALgQ2AlMVrIyMDqNIDUwMDA6jSAxMDAwOpkgIioqKiBZT1UgTUFTVEVSRUQgSVQhICoqKiI6mQDiEOIJmSAiRklOQUwgU0NPUkUiO1NDOpkgIlBBU1NXT1JEOiAiO1BXJAAYEewJmTqZICJQUg=="],[352,"EQRFICBQPVBBU1NXT1JEICBRPVFVSVQiADEOjgiNIDExMDA6iyBLJLIiTiIgpyBMVrIxOlNDsjA6iSAyMzAwAEsOmAiLIEsksiJRIiCnIJkgxygxNDcpOoAAYA6iCIsgSySzsSJQIiCnIDIxOTAAiQ6sCFEksiIiOpcgMTk4LDA6hSAiUEFTU1dPUkQiO1EkOo0gNjAwMADEDrYIiyBCRLIxIKcgTSSyIlRIQVQgUEFTU1dPUkQgSVMgTk9UIFZBTElEIjqNIDEyMDA6iSAyMTAwANYO/AhMSbIzOliyuyirVEkpAPsOBgmNIDUwMDA6jSAxMDAwOpkgIlBBU1NXTw=="],[354,"EQboA5kgxygxNDcpO1RUJAAvDPIDmSAiTEVWRUwiO0xWOyIgTElWRVMiO0xJOyIgU0NPUkUiO1NDADcM/AOZOo4AQwxMBJcgMTk4LDAAWwxWBKEgSyQ6iyBLJLIiIiCnIDExMTAAYQxgBI4AgAywBJk6mSBNJDqBIERasjEgpCA5MDA6giBEWjqOAKYMFAWXIDc4MSxZOpcgNzgyLFg6lyA3ODMsMDqeIDY1NTIwOo4A2QzQB5cgNTMyODAsMDqXIDUzMjgxLDA6lyA2NDYsMTqXIDY1MCwxMjg6WLK7KKtUSSkAAQ3VB0myMDpKsjA6ULIwOk+yMDpYsjA6WbIwOg=="],[356,"EQgprDQwqlgoSSksMzIARgq+AE5ZslkoSSmqRFkoSSk6iyBOWbM0ILAgTlmxMjIgpyBEWShJKbKrRFkoSSk6TlmyWShJKapEWShJKQBxCsgATliyWChJKapEWChJKTqLIE5YsTM3IKcgRFgoSSmyqzE6TliyMzYAgwrSAIsgTlizsTIgpyAyNTAAnQrcAIsgTlmzQqsxILAgTlmxQqpXIKcgjgDzCuYARFgoSSmyMTpOWLIzOkiySKoxOlNDslNDqjI6iyBNRLIxIK8gSLIzrLUoSK0zKSCvIFexMiCnIFeyV6sxOpcgMTAyNKooQqpXKaw0MKoyLDMyABAL8ACLIBIBQQAV//8fFf//HxX//x8V//8fFf//HxX//x8V//8fFf//HxX//x8V//8fFf//HxX//x8V//8fFf//HxX//x8V//8fCaiqChH8/wcT//8HE///BxP//wcT//8HE///BxP//wcS//8DEv//AxL//wMS//8DEv//AxL//wMR//8BEf//ARH//wER//8BEf//AVNIUklOS0lORy1CQVSgoKCgoDAxoDJBoKCgoAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/4IRAFNIUklOS0lORy1CQVSgoKAAAAAAAAAAAAAMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"]]};</script>
+<script src="../_web/c64.js"></script>
+<script src="../_web/drive.js"></script>
+<script src="../_web/roms.js"></script>
+<script src="../_web/page.js"></script>
+</body>
+</html>

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sky Stacker</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../_web/style.css">
+</head>
+<body>
+<header>
+<a class="back" href="../index.html">All games</a>
+<h1>Sky Stacker</h1>
+<p class="lead">Drop each floor on the one below.</p>
+</header>
+<main>
+<div id="stage">
+<div id="view">
+<canvas id="screen" width="384" height="272" tabindex="0" aria-label="C64 screen"></canvas>
+<button id="play" type="button">Start</button>
+<div class="badge" id="loading" hidden>Loading</div>
+<div class="badge" id="paused" hidden>Paused</div>
+</div>
+<div id="keyboard" role="group" aria-label="C64 keyboard" hidden></div>
+</div>
+<div class="bar">
+<button id="pause" type="button" aria-pressed="false">Pause</button>
+<button id="fast" type="button" aria-pressed="false">Fast forward</button>
+<button id="reset" type="button">Restart</button>
+<button id="mute" type="button" aria-pressed="false">Sound is on</button>
+<button id="keys" type="button" aria-pressed="false">C64 keyboard</button>
+<button id="full" type="button">Full screen</button>
+<a class="button main" href="sky-stacker.d64" download>Download disk image (.d64)</a>
+</div>
+<p id="note" role="status"></p>
+<div class="bar" id="saves" hidden>
+<span>This game saved files in this browser.</span>
+<button id="get-saves" type="button">Disk with your files</button>
+<button id="drop-saves" type="button">Erase them</button>
+</div>
+<h2>How to play</h2>
+<pre>PRESS SPACE TO DROP THE BLOCK.
+BUILD TO THE TARGET HEIGHT. Q QUITS.</pre>
+<h2>Levels and passwords</h2>
+<p>There are 20 levels, each harder than the last, and 3 lives per sitting. An 8-letter password is shown before every level and on game over. It stores your level and score, so no disk is needed.</p>
+<p>On the title screen press <strong>N</strong> for a new game, <strong>P</strong> to type a password, or <strong>Q</strong> to quit. Between levels, <strong>Q</strong> returns to the title.</p>
+<h2>Keyboard</h2>
+<p>Type as you would on a C64. The arrow keys are the cursor keys. <kbd>Esc</kbd> is RUN/STOP, <kbd>Backspace</kbd> is DEL, <kbd>Alt</kbd> is the Commodore key and <kbd>Page Up</kbd> is RESTORE.</p>
+<h2>Controller</h2>
+<p id="pad-state" role="status"></p>
+<p>Back (Select, Share) switches between playing and typing. When typing, the D-pad picks a key on the on-screen keyboard, A presses it, B is DEL, X is Space, Y is SHIFT and Start is RETURN. </p>
+<details>
+<summary>Buttons, and how to change them</summary>
+<table><tbody id="binds"></tbody></table>
+<p><button id="pad-reset" type="button" hidden>Back to the original buttons</button></p>
+</details>
+</main>
+<footer>Runs in a small C64 emulator inside this page.</footer>
+<script>window.PROGRAM = {"pad":{"a":"SPACE","b":"RETURN","start":"N","lt":"Q","rt":"P"},"joystick":false,"chords":false,"typing":true,"first":"N","id":"games/sky-stacker","name":"sky-stacker","file":"SKY-STACKER","disk":[[336,"EQoBCCIIAQCPIFNLWSBTVEFDS0VSIC0gQzY0IEJBU0lDIFYyADkIAgBJRLIxMDA6TUSyMDqJIDIwMDAAaghkAI0gMTAwMDpXsjertShMVq02KTpOsjeqtShMVq0yKTqLIE6xMTcgpyBOsjE3AKQIbgBBsjE2OkKyVzqBIFiyQSCkIEGqV6sxOpcgMTAyNKoyM6w0MKpYLDE2MDqCIFg6RrIxOk2yVwC3CHgAWbIyM6tGOliyNDpEsjEA+giCAIEgSbIwIKQgV6sxOpcgMTAyNKpZrDQwqliqSSwxNjA6lyA1NTI5NqpZrDQwqliqSSwyqihGIK8gMyk6giBJABkJjA=="],[338,"EQxUqzE2rLUoVK0xNik6VLK1KFStMTYpOoIgSQBLEZwTQ7JMVqw3qlNDrDOqSUSsMTE6Q7JDqzI1Nqy1KEOtMjU2KTpWKDYpsrUoQ60xNik6Vig3KbJDqzE2rFYoNikAehGmE1BXJLIiIjpQsjA6gSBJsjAgpCA3OlCyKFYoSSmqSUSqSaw1qlApryAxNQCYEbATUFckslBXJKrKKEEkLFCqMSwxKTqCIEk6jgCwEXAXQkSyMTqLIMMoUSQps7E4IKcgjgDMEXoXQkSyMDpQsjA6gSBJsjAgpCA3OkOyqzEA+xGEF4EgSrIwIKQgMTU6iyDKKFEkLEmqMSwxKbLKKA=="],[340,"EQ4ABA8uCYsgV06yMSCnIDI1MDAANw84CUxJskxJqzE6iyBMSbEwIKcgTSSyIlRSWSBBR0FJTiEiOo0gMTIwMDqJIDIzMTAAWQ9CCY0gNTAwMDqNIDEwMDA6mSAiR0FNRSBPVkVSIjqZAIYPTAmZICJDT05USU5VRSBBTlkgVElNRSBXSVRIOiI6mTqZICIgICI7UFckALwPVgmZOpkgIlBSRVNTIEEgS0VZIjqBIERasjEgpCA2MDA6giBEWjqNIDExMDA6iSAyMTAwAOIPxAlTQ7JTQ6pMVqwxMDqLIFNDsTY1MDAwIKcgU0OyNjUwMDAAFxDOCU0ksiJMRVZFTA=="],[342,"ERAgVEhFIEJMT0NLLiIALw1ACJkgIkJVSUxEIFRPIFRIRSBUQVJHRVQgSEVJR0hULiBRIFFVSVRTLiIANQ1CCJkAXw1ECJkgIkRST1AgRUFDSCBGTE9PUiBPTiBUSEUgT05FIEJFTE9XLiIAdw1GCJkgIk9WRVJIQU5HIEZBTExTLiIAoA2ECJk6mSAiTj1ORVcgR0FNRSAgUD1QQVNTV09SRCAgUT1RVUlUIgDHDY4IjSAxMTAwOosgSySyIk4iIKcgTFayMTpTQ7IwOokgMjMwMADhDZgIiyBLJLIiUSIgpyCZIMcoMTQ3KTqAAPYNogiLIEsks7EiUCIgpyAyMQ=="],[344,"ERKqMTA6ULJZrDQwqkyqV6sxOpcgMTAyNKpQLDE2MDqXIDU1Mjk2qlAsMqooRiCvIDMpADMLBAFBskwAbwsOAUayRqoxOosgRrFOIKcgU0OyU0OqV6wxMDpXTrIxOk0ksiJTS1lTQ1JBUEVSISI6jSAxMjAwOo4AeQsYAYkgMTIwAH8LhAOOAJAL6AOZIMcoMTQ3KTtUVCQAuQvyA5kgIkxFVkVMIjtMVjsiIExJVkVTIjtMSTsiIFNDT1JFIjtTQwDBC/wDmTqOAM0LTASXIDE5OCwwAOULVgShIEskOosgSySyIiIgpyAxMTEwAOsLYASOAAoMsASZOpkgTSQ6gQ=="],[346,"ERQAU7I2MKtMVqwzOosgTUSyMSCnIFOyU6tGrDMAPwmWAIEgUbIxIKQgUzqCIFE6oSBLJDqLIEsksiIgIiCnIDIwMABQCaAAiyBLJLIiUSIgpyCOAKYJqgCLIESyMSCnIJcgMTAyNKpZrDQwqlgsMzI6WLJYqjE6lyAxMDI0qlmsNDCqWKpXqzEsMTYwOpcgNTUyOTaqWaw0MKpYqlerMSwyqihGIK8gMykA+Qm0AIsgRLKrMSCnIJcgMTAyNKpZrDQwqliqV6sxLDMyOliyWKsxOpcgMTAyNKpZrDQwqlgsMTYwOpcgNTUyOTaqWaw0MKpYLDKqKEYgryAzKQAKCg=="],[348,"AN5BJCxKqjEsMSkgpyBDskoAFBKOF4IgSjqLIEOzMCCnIEJEsjE6Q7IwADYSmBdWKEkpsihDq0lEq0msNatQKa8gMTU6ULJDOoIgSQBtEqIXTFayVigwKawxNqpWKDEpOlNDslYoMimsNDA5NqpWKDMprDI1NqpWKDQprDE2qlYoNSkAlBKsF0OyTFasN6pTQ6wzqklErDExOkOyQ6syNTastShDrTI1NikAwBK2F4sgQ7OxVig2KawxNqpWKDcpILAgTFazMSCwIExWsTIwIKcgQkSyMQDGEsAXjgAAADEA+xGEF4EgSrIwIKQgMTU6iyDKKFEkLEmqMSwxKbLKKA=="],[350,"EQIgQ0xFQVIhIjqNIDEyMDA6TFayTFaqMTqLIExWs7IyMCCnIDIzMTAAThDYCUxWsjIwOo0gNTAwMDqNIDEwMDA6mSAiKioqIFlPVSBNQVNURVJFRCBJVCEgKioqIjqZAHgQ4gmZICJGSU5BTCBTQ09SRSI7U0M6mSAiUEFTU1dPUkQ6ICI7UFckAK4Q7AmZOpkgIlBSRVNTIEEgS0VZIjqBIERasjEgpCA5MDA6giBEWjqNIDExMDA6iSAyMTAwANUQiBNWKDApsrUoTFatMTYpOlYoMSmyTFarMTasVigwKTpUslNDAAgRkhOBIEmyNSCkIDIgqSCrMTpWKEkpsg=="],[352,"EQQ5MAAfDqwIUSSyIiI6lyAxOTgsMDqFICJQQVNTV09SRCI7USQ6jSA2MDAwAFoOtgiLIEJEsjEgpyBNJLIiVEhBVCBQQVNTV09SRCBJUyBOT1QgVkFMSUQiOo0gMTIwMDqJIDIxMDAAbA78CExJsjM6WLK7KKtUSSkAkQ4GCY0gNTAwMDqNIDEwMDA6mSAiUEFTU1dPUkQ6ICI7UFckALgOEAmZOpkgIlBSRVNTIEEgS0VZIChRPVRJVExFKSI6jSAxMTAwAMwOGgmLIEsksiJRIiCnIDIxMDAA8g4kCVdOsjA6jSAxMDAwOpcgMTk4LDA6jSAxMDA6lyA2NDYsMQ=="],[354,"EQYgRFqyMSCkIDkwMDqCIERaOo4AMAwUBZcgNzgxLFk6lyA3ODIsWDqXIDc4MywwOp4gNjU1MjA6jgBjDNAHlyA1MzI4MCwwOpcgNTMyODEsMDqXIDY0NiwxOpcgNjUwLDEyODpYsrsoq1RJKQCLDNUHSbIwOkqyMDpQsjA6T7IwOliyMDpZsjA6Q7IwOlGyMDpLsjAAvgzaB4YgVig3KTpBJLIiQkNERkdISktMTU5QUlNUWCI6VFQksiJTS1kgU1RBQ0tFUiIAyAzkB40gOTAwANsMNAiZIMcoMTQ3KTtUVCQ6mQACDT4ImSAiUFJFU1MgU1BBQ0UgVE8gRFJPUA=="],[356,"EQi+AIsgWLOyMiCnIESyMQAfCsMAiyBYqlexsjM4IKcgRLKrMQApCsUAiSAxNTAAPQrIAEyyWDqLIEGxTCCnIEyyQQBXCtIAUrJYqlc6iyBBqkKzUiCnIFKyQapCAIkK3ACBIEmyWCCkIFiqV6sxOosgSbNMILAgSbGyUiCnIJcgMTAyNKpZrDQwqkksMzIAsQrmAIIgSTqLIFKzskwgpyBNJLIiVE9QUExFRCEiOo0gMTIwMDqOANcK8ABTQ7JTQ6pSq0w6QrJSq0w6iyBCs1cgpyBXskI6iSAyNjAAKwv6AIsgTUSyMiCvIFezTSCnIFeyV6oxOkKyVzpTQ7JTQxIBQQAV//8fFf//HxX//x8V//8fFf//HxX//x8V//8fFf//HxX//x8V//8fFf//HxX//x8V//8fFf//HxX//x8V//8fCqqqChH8/wcT//8HE///BxP//wcT//8HE///BxP//wcS//8DEv//AxL//wMS//8DEv//AxL//wMR//8BEf//ARH//wER//8BEf//AVNLWS1TVEFDS0VSoKCgoKCgoDAxoDJBoKCgoAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/4IRAFNLWS1TVEFDS0VSoKCgoKAAAAAAAAAAAAALAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"]]};</script>
+<script src="../_web/c64.js"></script>
+<script src="../_web/drive.js"></script>
+<script src="../_web/roms.js"></script>
+<script src="../_web/page.js"></script>
+</body>
+</html>

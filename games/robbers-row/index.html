@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Robbers Row</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../_web/style.css">
+</head>
+<body>
+<header>
+<a class="back" href="../index.html">All games</a>
+<h1>Robbers Row</h1>
+<p class="lead">Rob houses without touching two neighbours.</p>
+</header>
+<main>
+<div id="stage">
+<div id="view">
+<canvas id="screen" width="384" height="272" tabindex="0" aria-label="C64 screen"></canvas>
+<button id="play" type="button">Start</button>
+<div class="badge" id="loading" hidden>Loading</div>
+<div class="badge" id="paused" hidden>Paused</div>
+</div>
+<div id="keyboard" role="group" aria-label="C64 keyboard" hidden></div>
+</div>
+<div class="bar">
+<button id="pause" type="button" aria-pressed="false">Pause</button>
+<button id="fast" type="button" aria-pressed="false">Fast forward</button>
+<button id="reset" type="button">Restart</button>
+<button id="mute" type="button" aria-pressed="false">Sound is on</button>
+<button id="keys" type="button" aria-pressed="false">C64 keyboard</button>
+<button id="full" type="button">Full screen</button>
+<a class="button main" href="robbers-row.d64" download>Download disk image (.d64)</a>
+</div>
+<p id="note" role="status"></p>
+<div class="bar" id="saves" hidden>
+<span>This game saved files in this browser.</span>
+<button id="get-saves" type="button">Disk with your files</button>
+<button id="drop-saves" type="button">Erase them</button>
+</div>
+<h2>How to play</h2>
+<pre>A STREET OF HOUSES, EACH WITH LOOT.
+ROB A HOUSE (TYPE ITS NUMBER): ITS TWO
+NEIGHBOURS BECOME ALERT AND CANNOT BE
+ROBBED. TAKE EXACTLY THE TARGET LOOT.
+TYPE 0 TO START OVER.</pre>
+<h2>Levels and passwords</h2>
+<p>There are 20 levels, each harder than the last, and 3 lives per sitting. A 9-letter password is shown before every level and on game over. It stores your level and score, so no disk is needed.</p>
+<p>On the title screen press <strong>N</strong> for a new game, <strong>P</strong> to type a password, or <strong>Q</strong> to quit. During a level, <strong>Q</strong> gives up and returns to the title.</p>
+<h2>Keyboard</h2>
+<p>Type as you would on a C64. The arrow keys are the cursor keys. <kbd>Esc</kbd> is RUN/STOP, <kbd>Backspace</kbd> is DEL, <kbd>Alt</kbd> is the Commodore key and <kbd>Page Up</kbd> is RESTORE.</p>
+<h2>Controller</h2>
+<p id="pad-state" role="status"></p>
+<p>Back (Select, Share) switches between playing and typing. When typing, the D-pad picks a key on the on-screen keyboard, A presses it, B is DEL, X is Space, Y is SHIFT and Start is RETURN. </p>
+<details>
+<summary>Buttons, and how to change them</summary>
+<table><tbody id="binds"></tbody></table>
+<p><button id="pad-reset" type="button" hidden>Back to the original buttons</button></p>
+</details>
+</main>
+<footer>Runs in a small C64 emulator inside this page.</footer>
+<script>window.PROGRAM = {"pad":{"a":"SPACE","b":"RETURN","start":"N","lt":"Q","rt":"P"},"joystick":false,"chords":false,"typing":true,"first":"N","id":"games/robbers-row","name":"robbers-row","file":"ROBBERS-ROW","disk":[[336,"EQoBCCIIAQCPIFJPQkJFUlMgUk9XIC0gQzY0IEJBU0lDIFYyADQIAgBJRLI0MDE6iSAyMDAwAFIIZABOsjaqtShMVq0zKTqLIE6xMTIgpyBOsjEyAHwIaQCBIEmyMSCkIE46TChJKbIxqqVSKDkpOlgoSSmyMDqCIEk6VLIwAMEIbgCBIEmyMSCkIE46iyC7KDEpsy40IK8gWChJKbIwIKcgVLJUqkwoSSk6WChJKbIxOlgoSasxKbIyOlgoSaoxKbIyANUIcwCCIEk6iyBUsjAgpyAxMDUA9wh4AIEgSbIwIKQgMTM6WChJKbIwOoIgSTpHsjA6TbJOABUJfQCZOgBTMTpDskOrNDA5Nqy1KEOtNDA5NikAMxO2F4sgQ7OxVig2KawyNTaqVig3KawxNqpWKDgpILAgTFazMSCwIExWsTIwIKcgQkSyMQA5E8AXjgAAACCkIDE1OosgyihRJCxJqjEsMSmyyihBJCxKqjEsMSkgpyBDskoAfBKOF4IgSjqLIEOzMCCnIEJEsjE6Q7IwAJ4SmBdWKEkpsihDq0lEq0msNatQKa8gMTU6ULJDOoIgSQDVEqIXTFayVigwKawxNqpWKDEpOlNDslYoMimsNDA5NqpWKDMprDI1NqpWKDQprDE2qlYoNSkA/hKsF0OyTFasN6pTQ6wzqklErDERDDqJIDIxMDAAHBGIE1YoMCmytShMVq0xNik6VigxKbJMVqsxNqxWKDApOlSyU0MATxGSE4EgSbI1IKQgMiCpIKsxOlYoSSmyVKsxNqy1KFStMTYpOlSytShUrTE2KTqCIEkAkxGcE0OyTFasN6pTQ6wzqklErDExOkOyQ6s0MDk2rLUoQ600MDk2KTpWKDYpsrUoQ60yNTYpOkOyQ6syNTasVig2KQCzEaETVig3KbK1KEOtMTYpOlYoOCmyQ6sxNqxWKDcpAOIRphNQVySyIiI6ULIwOoEgSbIwIKQgODpQsihWKEkpqklEqkmsNapQKa8gMTUAABKwE1BXJLJQ"],[340,"EQ4POgmZOpkgIk5PVCBUSElTIFRJTUUuIFBSRVNTIEEgS0VZIjqBIERasjEgpCAzMDA6giBEWjqNIDExMDA6iSAyMzEwAG8PQgmZOpkgIkdBTUUgT1ZFUi4gUFJFU1MgQSBLRVkiOoEgRFqyMSCkIDMwMDqCIERaOo0gMTEwMACqD0cJjSA1MDAwOo0gMTAwMDqZICJDT05USU5VRSBBTlkgVElNRSBXSVRIOiI6mTqZICIgICI7UFckAOAPVgmZOpkgIlBSRVNTIEEgS0VZIjqBIERasjEgpCA2MDA6giBEWjqNIDExMDA6iSAyMTAwAAYQxAlTQ7JTQ6pMVqwxMA=="],[342,"ERBFIgAmDUQImSAiUk9CQkVELiBUQUtFIEVYQUNUTFkgVEhFIFRBUkdFVCBMT09ULiIARA1GCJkgIlRZUEUgMCBUTyBTVEFSVCBPVkVSLiIAbQ2ECJk6mSAiTj1ORVcgR0FNRSAgUD1QQVNTV09SRCAgUT1RVUlUIgCUDY4IjSAxMTAwOosgSySyIk4iIKcgTFayMTpTQ7IwOokgMjMwMACuDZgIiyBLJLIiUSIgpyCZIMcoMTQ3KTqAAMMNogiLIEsks7EiUCIgpyAyMTkwAOwNrAhRJLIiIjqXIDE5OCwwOoUgIlBBU1NXT1JEIjtRJDqNIDYwMDAAJw62CIsgQg=="],[344,"ERJaWqsxKSkABguYA44AEguiA5cgMTk4LDAAKQujA6EgSyQ6iyBLJLIiIiCnIDkzMQA9C6QDiyBLJLIiUSIgpyBRVLIxAEMLpQOOAFQL6AOZIMcoMTQ3KTtUVCQAfQvyA5kgIkxFVkVMIjtMVjsiIExJVkVTIjtMSTsiIFNDT1JFIjtTQwCFC/wDmTqOAJELTASXIDE5OCwwAKkLVgShIEskOosgSySyIiIgpyAxMTEwAK8LYASOAM4LsASZOpkgTSQ6gSBEWrIxIKQgOTAwOoIgRFo6jgABDNAHlyA1MzI4MCwwOpcgNTMyODEsMDqXIDY0NiwxOpcgNjUwLDEyOA=="],[346,"ERSBIEmyMSCkIE46mSBMKEkpOzqCIEk6mQBACX8AgSBJsjEgpCBOOkMksiIgICAiOosgWChJKbIxIKcgQySyIiBYICIAWAmAAIsgWChJKbIyIKcgQySyIiAhICIAeQmBAJkgQyQ7OoIgSTqZOpkgIkxPT1QiO0c7Ii8iO1QAjAmCAI0gOTEwOosgUVQgpyCOAJwJhwCLIEGyMCCnIDEyMAC5CYwAS7K1KEEpOosgS7MxILAgS7FOIKcgMTMwAN4JkQCLIFgoSykgpyCZICJOT1QgVEhBVCBPTkUuIjqJIDEzMAAVCpYAWChLKbIxOkeyR6pMKEspOosgS7ExIKcgWA=="],[348,"EQFXJKrKKEEkLFCqMSwxKTqCIEk6jgAYEnAXQkSyMTqLIMMoUSQps7E5IKcgjgA0EnoXQkSyMDpQsjA6gSBJsjAgpCA4OkOyqzEAYxKEF4EgSrIwIKQgMTU6iyDKKFEkLEmqMSwxKbLKKEEkLEqqMSwxKSCnIEOySgB8Eo4XgiBKOosgQ7MwIKcgQkSyMTpDsjAAnhKYF1YoSSmyKEOrSUSrSaw1q1ApryAxNTpQskM6giBJANUSohdMVrJWKDAprDE2qlYoMSk6U0OyVigyKaw0MDk2qlYoMymsMjU2qlYoNCmsMTaqVig1KQD+EqwXQ7JMVqw3qlNDrDOqSUSsMQ=="],[350,"EQI6iyBTQ7E2NTAwMCCnIFNDsjY1MDAwAEIQzgmZOpkgIkxFVkVMIENMRUFSISBQUkVTUyBBIEtFWSI6gSBEWrIxIKQgMzAwOoIgRFo6jSAxMTAwAF4Q0wlMVrJMVqoxOosgTFazsjIwIKcgMjMxMACVENgJTFayMjA6jSA1MDAwOo0gMTAwMDqZICIqKiogWU9VIE1BU1RFUkVEIElUISAqKioiOpkAvxDiCZkgIkZJTkFMIFNDT1JFIjtTQzqZICJQQVNTV09SRDogIjtQVyQA9RDsCZk6mSAiUFJFU1MgQSBLRVkiOoEgRFqyMSCkIDkwMDqCIERaOo0gMTEwMA=="],[352,"EQREsjEgpyBNJLIiVEhBVCBQQVNTV09SRCBJUyBOT1QgVkFMSUQiOo0gMTIwMDqJIDIxMDAAOQ78CExJsjM6WLK7KKtUSSkAXg4GCY0gNTAwMDqNIDEwMDA6mSAiUEFTU1dPUkQ6ICI7UFckAIUOEAmZOpkgIlBSRVNTIEEgS0VZIChRPVRJVExFKSI6jSAxMTAwAJkOGgmLIEsksiJRIiCnIDIxMDAAxA4kCVdOsjA6UVSyMDqNIDEwMDA6lyAxOTgsMDqNIDEwMDqXIDY0NiwxANYOLgmLIFdOsjEgpyAyNTAwAPAOOAlMSbJMSasxOosgTEmyMCCnIDIzNzAANQ=="],[354,"EQY6WLK7KKtUSSkANAzaB4YgVig4KTpBJLIiQkNERkdISktMTU5QUlNUWCI6VFQksiJST0JCRVJTIFJPVyIASgzkB5YgpVIoTimytSi7KDEprE4pAFwM7geGIEwoMTMpLFgoMTMpAG8MNAiZIMcoMTQ3KTtUVCQ6mQCbDD4ImSAiQSBTVFJFRVQgT0YgSE9VU0VTLCBFQUNIIFdJVEggTE9PVC4iAMoMQAiZICJST0IgQSBIT1VTRSAoVFlQRSBJVFMgTlVNQkVSKTogSVRTIFRXTyIA+AxCCJkgIk5FSUdIQk9VUlMgQkVDT01FIEFMRVJUIEFORCBDQU5OT1QgQg=="],[356,"EQgoS6sxKbJYKEurMSmrMqwoWChLqzEpsjApADwKmwCLIEuzTiCnIFgoS6oxKbJYKEuqMSmrMqwoWChLqjEpsjApAGEKoACLIEeyVCCnIFdOsjE6mSAiQSBDTEVBTiBIQVVMISI6jgB/CqUAiyBHsVQgpyCZICJUT08gR1JFRURZLiI6jgCJCqoAiSAxMjUAlAqEA1FUsjA6jgC7Co4DUSSyIiI6lyAxOTgsMDqFIFEkOosgUSSyIlEiIKcgUVSyMQDsCo8DgSBaWrIxIKQgwyhRJCk6iyBaWrMxMCCvIMooUSQsWlosMSmzsSJFIiCnIIIAAAuQA0GyxSjIKFEkLBIBQQAV//8fFf//HxX//x8V//8fFf//HxX//x8V//8fFf//HxX//x8V//8fFf//HxX//x8V//8fFf//HxX//x8V//8fCaiqChH8/wcT//8HE///BxP//wcT//8HE///BxP//wcS//8DEv//AxL//wMS//8DEv//AxL//wMR//8BEf//ARH//wER//8BEf//AVJPQkJFUlMtUk9XoKCgoKCgoDAxoDJBoKCgoAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/4IRAFJPQkJFUlMtUk9XoKCgoKAAAAAAAAAAAAAMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"]]};</script>
+<script src="../_web/c64.js"></script>
+<script src="../_web/drive.js"></script>
+<script src="../_web/roms.js"></script>
+<script src="../_web/page.js"></script>
+</body>
+</html>

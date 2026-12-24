@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Backpack Picnic</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../_web/style.css">
+</head>
+<body>
+<header>
+<a class="back" href="../index.html">All games</a>
+<h1>Backpack Picnic</h1>
+<p class="lead">Pack the tastiest picnic your basket can carry.</p>
+</header>
+<main>
+<div id="stage">
+<div id="view">
+<canvas id="screen" width="384" height="272" tabindex="0" aria-label="C64 screen"></canvas>
+<button id="play" type="button">Start</button>
+<div class="badge" id="loading" hidden>Loading</div>
+<div class="badge" id="paused" hidden>Paused</div>
+</div>
+<div id="keyboard" role="group" aria-label="C64 keyboard" hidden></div>
+</div>
+<div class="bar">
+<button id="pause" type="button" aria-pressed="false">Pause</button>
+<button id="fast" type="button" aria-pressed="false">Fast forward</button>
+<button id="reset" type="button">Restart</button>
+<button id="mute" type="button" aria-pressed="false">Sound is on</button>
+<button id="keys" type="button" aria-pressed="false">C64 keyboard</button>
+<button id="full" type="button">Full screen</button>
+<a class="button main" href="backpack-picnic.d64" download>Download disk image (.d64)</a>
+</div>
+<p id="note" role="status"></p>
+<div class="bar" id="saves" hidden>
+<span>This game saved files in this browser.</span>
+<button id="get-saves" type="button">Disk with your files</button>
+<button id="drop-saves" type="button">Erase them</button>
+</div>
+<h2>How to play</h2>
+<pre>EACH FOOD HAS A WEIGHT AND A TASTE
+VALUE. TOGGLE FOODS IN OR OUT OF THE
+BASKET (TYPE ITS NUMBER). STAY WITHIN
+THE WEIGHT LIMIT AND REACH THE TASTE
+GOAL BEFORE YOU RUN OUT OF TOGGLES.</pre>
+<h2>Levels and passwords</h2>
+<p>There are 20 levels, each harder than the last, and 3 lives per sitting. A 9-letter password is shown before every level and on game over. It stores your level and score, so no disk is needed.</p>
+<p>On the title screen press <strong>N</strong> for a new game, <strong>P</strong> to type a password, or <strong>Q</strong> to quit. During a level, <strong>Q</strong> gives up and returns to the title.</p>
+<h2>Keyboard</h2>
+<p>Type as you would on a C64. The arrow keys are the cursor keys. <kbd>Esc</kbd> is RUN/STOP, <kbd>Backspace</kbd> is DEL, <kbd>Alt</kbd> is the Commodore key and <kbd>Page Up</kbd> is RESTORE.</p>
+<h2>Controller</h2>
+<p id="pad-state" role="status"></p>
+<p>Back (Select, Share) switches between playing and typing. When typing, the D-pad picks a key on the on-screen keyboard, A presses it, B is DEL, X is Space, Y is SHIFT and Start is RETURN. </p>
+<details>
+<summary>Buttons, and how to change them</summary>
+<table><tbody id="binds"></tbody></table>
+<p><button id="pad-reset" type="button" hidden>Back to the original buttons</button></p>
+</details>
+</main>
+<footer>Runs in a small C64 emulator inside this page.</footer>
+<script>window.PROGRAM = {"pad":{"a":"SPACE","b":"RETURN","start":"N","lt":"Q","rt":"P"},"joystick":false,"chords":false,"typing":true,"first":"N","id":"games/backpack-picnic","name":"backpack-picnic","file":"BACKPACK-PICNIC","disk":[[336,"EQoBCCYIAQCPIEJBQ0tQQUNLIFBJQ05JQyAtIEM2NCBCQVNJQyBWMgA4CAIASUSyMzA1OokgMjAwMACICGQATrI1qrUoTFatNCk6VFeyMDqBIEmyMSCkIE46VyhJKbIxqqVSKDkpOlpWKEkpsjGqpVIoOSk6VChJKbIwOlRXslRXqlcoSSk6giBJAK8IZgBDULK1KFRXrC40NSk6gSBJsjAgpCBDUDpCKEkpsjA6giBJAM0IaACBIEmyMSCkIE46iyBDULNXKEkpIKcgMTA4AAgJaQCBIEqyQ1AgpCBXKEkpIKkgqzE6WLJCKEqrVyhJKSmqWlYoSSk6iyBYsUIoSgCIslYoMimsNDA5NqpWKDMprDI1NqpWKDQprDE2qlYoNSkAMxOsF0OyTFasN6pTQ6wzqklErDExOkOyQ6s0MDk2rLUoQ600MDk2KQBoE7YXiyBDs7FWKDYprDI1NqpWKDcprDE2qlYoOCkgsCBMVrMxILAgTFaxMjAgpyBCRLIxAG4TwBeOAAAAIKQgMTU6iyDKKFEkLEmqMSwxKbLKKEEkLEqqMSwxKSCnIEOySgCxEo4XgiBKOosgQ7MwIKcgQkSyMTpDsjAA0xKYF1YoSSmyKEOrSUSrSaw1q1ApryAxNTpQskM6giBJAAoTohdMVrJWKDAprDE2qlYoMSk6U0MRDCAiO1BXJAAqEewJmTqZICJQUkVTUyBBIEtFWSI6gSBEWrIxIKQgOTAwOoIgRFo6jSAxMTAwOokgMjEwMABREYgTVigwKbK1KExWrTE2KTpWKDEpskxWqzE2rFYoMCk6VLJTQwCEEZITgSBJsjUgpCAyIKkgqzE6VihJKbJUqzE2rLUoVK0xNik6VLK1KFStMTYpOoIgSQDIEZwTQ7JMVqw3qlNDrDOqSUSsMTE6Q7JDqzQwOTastShDrTQwOTYpOlYoNimytShDrTI1Nik6Q7JDqzI1NqxWKDYpAOgRoRNWKDcpsrUoQ60xNik6Vig4KbJDqzE2rFYoNykAFxKm"],[340,"EQ6XIDY0NiwxAAsPLgmLIFdOsjEgpyAyNTAwACUPOAlMSbJMSasxOosgTEmyMCCnIDIzNzAAag86CZk6mSAiTk9UIFRISVMgVElNRS4gUFJFU1MgQSBLRVkiOoEgRFqyMSCkIDMwMDqCIERaOo0gMTEwMDqJIDIzMTAApA9CCZk6mSAiR0FNRSBPVkVSLiBQUkVTUyBBIEtFWSI6gSBEWrIxIKQgMzAwOoIgRFo6jSAxMTAwAN8PRwmNIDUwMDA6jSAxMDAwOpkgIkNPTlRJTlVFIEFOWSBUSU1FIFdJVEg6IjqZOpkgIiAgIjtQVyQAFRBWCZk6mSAiUFJFU1MgQQ=="],[342,"ERAImSAiQkFTS0VUIChUWVBFIElUUyBOVU1CRVIpLiBTVEFZIFdJVEhJTiIATQ1ECJkgIlRIRSBXRUlHSFQgTElNSVQgQU5EIFJFQUNIIFRIRSBUQVNURSIAeQ1GCJkgIkdPQUwgQkVGT1JFIFlPVSBSVU4gT1VUIE9GIFRPR0dMRVMuIgCiDYQImTqZICJOPU5FVyBHQU1FICBQPVBBU1NXT1JEICBRPVFVSVQiAMkNjgiNIDExMDA6iyBLJLIiTiIgpyBMVrIxOlNDsjA6iSAyMzAwAOMNmAiLIEsksiJRIiCnIJkgxygxNDcpOoAA+A2iCIsgSySzsSJQIiCnIA=="],[344,"ERIsMSmzsSJFIiCnIIIAGguQA0GyxSjIKFEkLFpaqzEpKQAgC5gDjgAsC6IDlyAxOTgsMABDC6MDoSBLJDqLIEsksiIiIKcgOTMxAFcLpAOLIEsksiJRIiCnIFFUsjEAXQulA44AbgvoA5kgxygxNDcpO1RUJACXC/IDmSAiTEVWRUwiO0xWOyIgTElWRVMiO0xJOyIgU0NPUkUiO1NDAJ8L/AOZOo4AqwtMBJcgMTk4LDAAwwtWBKEgSyQ6iyBLJLIiIiCnIDExMTAAyQtgBI4A6AuwBJk6mSBNJDqBIERasjEgpCA5MDA6giBEWjqOABsM0AeXIDUzMjgwLDA6lw=="],[346,"ERQpIKcgQihKKbJYABAJagCCIEoAGAlsAIIgSQA7CW4AR7JCKENQKau1KDKrTFatMTApOosgR7MxIKcgMTAwAEcJcABNsjKsTqoyAI4JcgCZOoEgSbIxIKQgTjqZIEk7yigiICoiLFQoSSmqMSwxKTsiIFdFSUdIVCI7VyhJKTsiIFRBU1RFIjtaVihJKTqCIEkAxgl0AFRUsjA6VFayMDqBIEmyMSCkIE46iyBUKEkpIKcgVFSyVFSqVyhJKTpUVrJUVqpaVihJKQDOCXUAgiBJAAgKdgCZICJXRUlHSFQiO1RUOyIvIjtDUDsiICBUQVNURSI7VFY7Ii8iO0c7Ig=="],[348,"EQETUFcksiIiOlCyMDqBIEmyMCCkIDg6ULIoVihJKapJRKpJrDWqUCmvIDE1ADUSsBNQVySyUFckqsooQSQsUKoxLDEpOoIgSTqOAE0ScBdCRLIxOosgwyhRJCmzsTkgpyCOAGkSehdCRLIwOlCyMDqBIEmyMCCkIDg6Q7KrMQCYEoQXgSBKsjAgpCAxNTqLIMooUSQsSaoxLDEpssooQSQsSqoxLDEpIKcgQ7JKALESjheCIEo6iyBDszAgpyBCRLIxOkOyMADTEpgXVihJKbIoQ6tJRKtJrDWrUCmvIDE1OlCyQzqCIEkAChOiF0xWslYoMCmsMTaqVigxKTpTQw=="],[350,"EQIgS0VZIjqBIERasjEgpCA2MDA6giBEWjqNIDExMDA6iSAyMTAwADsQxAlTQ7JTQ6pMVqwxMDqLIFNDsTY1MDAwIKcgU0OyNjUwMDAAdxDOCZk6mSAiTEVWRUwgQ0xFQVIhIFBSRVNTIEEgS0VZIjqBIERasjEgpCAzMDA6giBEWjqNIDExMDAAkxDTCUxWskxWqjE6iyBMVrOyMjAgpyAyMzEwAMoQ2AlMVrIyMDqNIDUwMDA6jSAxMDAwOpkgIioqKiBZT1UgTUFTVEVSRUQgSVQhICoqKiI6mQD0EOIJmSAiRklOQUwgU0NPUkUiO1NDOpkgIlBBU1NXT1JEOg=="],[352,"EQQyMTkwACEOrAhRJLIiIjqXIDE5OCwwOoUgIlBBU1NXT1JEIjtRJDqNIDYwMDAAXA62CIsgQkSyMSCnIE0ksiJUSEFUIFBBU1NXT1JEIElTIE5PVCBWQUxJRCI6jSAxMjAwOokgMjEwMABuDvwITEmyMzpYsrsoq1RJKQCTDgYJjSA1MDAwOo0gMTAwMDqZICJQQVNTV09SRDogIjtQVyQAug4QCZk6mSAiUFJFU1MgQSBLRVkgKFE9VElUTEUpIjqNIDExMDAAzg4aCYsgSySyIlEiIKcgMjEwMAD5DiQJV06yMDpRVLIwOo0gMTAwMDqXIDE5OCwwOo0gMTAwOg=="],[354,"EQYgNTMyODEsMDqXIDY0NiwxOpcgNjUwLDEyODpYsrsoq1RJKQBSDNoHhiBWKDgpOkEksiJCQ0RGR0hKS0xNTlBSU1RYIjpUVCSyIkJBQ0tQQUNLIFBJQ05JQyIAaAzkB5YgpVIoTimytSi7KDEprE4pAIcM7geGIFcoMTApLFpWKDEwKSxCKDYwKSxUKDEwKQCaDDQImSDHKDE0Nyk7VFQkOpkAxQw+CJkgIkVBQ0ggRk9PRCBIQVMgQSBXRUlHSFQgQU5EIEEgVEFTVEUiAPIMQAiZICJWQUxVRS4gVE9HR0xFIEZPT0RTIElOIE9SIE9VVCBPRiBUSEUiACANQg=="],[356,"EQggIFRPR0dMRVMiO00AMwp4AIsgVFSzskNQIK8gVFaxskcgpyBXTrIxOpkgIkEgRkVBU1QhIjqOAFcKegCLIE2zsjAgpyCZICJOTyBUT0dHTEVTIExFRlQuIjqOAGoKfACNIDkxMDqLIFFUIKcgjgCHCn4AWLK1KEEpOosgWLMxILAgWLFOIKcgMTI0AKMKgABUKFgpsjGrVChYKTpNsk2rMTqJIDExNACuCoQDUVSyMDqOANUKjgNRJLIiIjqXIDE5OCwwOoUgUSQ6iyBRJLIiUSIgpyBRVLIxAAYLjwOBIFpasjEgpCDDKFEkKTqLIFpaszEwIK8gyihRJCxaWhIBQQAV//8fFf//HxX//x8V//8fFf//HxX//x8V//8fFf//HxX//x8V//8fFf//HxX//x8V//8fFf//HxX//x8V//8fCaiqChH8/wcT//8HE///BxP//wcT//8HE///BxP//wcS//8DEv//AxL//wMS//8DEv//AxL//wMR//8BEf//ARH//wER//8BEf//AUJBQ0tQQUNLLVBJQ05JQ6CgoDAxoDJBoKCgoAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/4IRAEJBQ0tQQUNLLVBJQ05JQ6AAAAAAAAAAAAAMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"]]};</script>
+<script src="../_web/c64.js"></script>
+<script src="../_web/drive.js"></script>
+<script src="../_web/roms.js"></script>
+<script src="../_web/page.js"></script>
+</body>
+</html>

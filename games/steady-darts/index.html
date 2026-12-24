@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Steady Darts</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../_web/style.css">
+</head>
+<body>
+<header>
+<a class="back" href="../index.html">All games</a>
+<h1>Steady Darts</h1>
+<p class="lead">Time your throw as the sights sweep the board.</p>
+</header>
+<main>
+<div id="stage">
+<div id="view">
+<canvas id="screen" width="384" height="272" tabindex="0" aria-label="C64 screen"></canvas>
+<button id="play" type="button">Start</button>
+<div class="badge" id="loading" hidden>Loading</div>
+<div class="badge" id="paused" hidden>Paused</div>
+</div>
+<div id="keyboard" role="group" aria-label="C64 keyboard" hidden></div>
+</div>
+<div class="bar">
+<button id="pause" type="button" aria-pressed="false">Pause</button>
+<button id="fast" type="button" aria-pressed="false">Fast forward</button>
+<button id="reset" type="button">Restart</button>
+<button id="mute" type="button" aria-pressed="false">Sound is on</button>
+<button id="keys" type="button" aria-pressed="false">C64 keyboard</button>
+<button id="full" type="button">Full screen</button>
+<a class="button main" href="steady-darts.d64" download>Download disk image (.d64)</a>
+</div>
+<p id="note" role="status"></p>
+<div class="bar" id="saves" hidden>
+<span>This game saved files in this browser.</span>
+<button id="get-saves" type="button">Disk with your files</button>
+<button id="drop-saves" type="button">Erase them</button>
+</div>
+<h2>How to play</h2>
+<pre>SPACE LOCKS ACROSS, THEN DOWN.
+RINGS SCORE 50 25 10 5.</pre>
+<h2>Levels and passwords</h2>
+<p>There are 20 levels, each harder than the last, and 3 lives per sitting. An 8-letter password is shown before every level and on game over. It stores your level and score, so no disk is needed.</p>
+<p>On the title screen press <strong>N</strong> for a new game, <strong>P</strong> to type a password, or <strong>Q</strong> to quit. Between levels, <strong>Q</strong> returns to the title.</p>
+<h2>Keyboard</h2>
+<p>Type as you would on a C64. The arrow keys are the cursor keys. <kbd>Esc</kbd> is RUN/STOP, <kbd>Backspace</kbd> is DEL, <kbd>Alt</kbd> is the Commodore key and <kbd>Page Up</kbd> is RESTORE.</p>
+<h2>Controller</h2>
+<p id="pad-state" role="status"></p>
+<p>Back (Select, Share) switches between playing and typing. When typing, the D-pad picks a key on the on-screen keyboard, A presses it, B is DEL, X is Space, Y is SHIFT and Start is RETURN. </p>
+<details>
+<summary>Buttons, and how to change them</summary>
+<table><tbody id="binds"></tbody></table>
+<p><button id="pad-reset" type="button" hidden>Back to the original buttons</button></p>
+</details>
+</main>
+<footer>Runs in a small C64 emulator inside this page.</footer>
+<script>window.PROGRAM = {"pad":{"a":"SPACE","b":"RETURN","start":"N","lt":"Q","rt":"P"},"joystick":false,"chords":false,"typing":true,"first":"N","id":"games/steady-darts","name":"steady-darts","file":"STEADY-DARTS","disk":[[336,"EQoBCCMIAQCPIFNURUFEWSBEQVJUUyAtIEM2NCBCQVNJQyBWMgA6CAIASUSyMTIxOk1EsjA6iSAyMDAwAFgIZABHsjgwqkxWrDg6iyBHsTIxMCCnIEeyMjEwAI8IbgBOsjOqtShHrTMyKTpTsjA6iyBNRLIxIKcgR7I1MKq1KExWrTIprDEwOlOyRzpOsk6qMwCXCHgARLIxAMQIggCNIDEwMDA6WLIwOlmyNjqNIDEzMDA6gSBZsqs3IKQgNzqZIKMxMik7AP8IjACBIFiyMSCkIDE1OpkgQyQoxSjKKFIkKLYoWSkpLFgsMSkpKTs6giBYOpk6giBZOpcgNjQ2LBELNikAGxOmE1BXJLIiIjpQsjA6gSBJsjAgpCA3OlCyKFYoSSmqSUSqSaw1qlApryAxNQA5E7ATUFckslBXJKrKKEEkLFCqMSwxKTqCIEk6jgBRE3AXQkSyMTqLIMMoUSQps7E4IKcgjgBtE3oXQkSyMDpQsjA6gSBJsjAgpCA3OkOyqzEAnBOEF4EgSrIwIKQgMTU6iyDKKFEkLEmqMSwxKbLKKEEkLEqqMSwxKSCnIEOySgC1E44XgiBKOosgQ7MwIKcgQkSyMTpDsjAA1xOYF1YoSSmyKEOrSUSrSaw1q1ApryAxNTpQskM6giBJAA4UohdMVrJWKDAprDE2qlYRDEdBTUUgT1ZFUiI6mQAnEUwJmSAiQ09OVElOVUUgQU5ZIFRJTUUgV0lUSDoiOpk6mSAiICAiO1BXJABdEVYJmTqZICJQUkVTUyBBIEtFWSI6gSBEWrIxIKQgNjAwOoIgRFo6jSAxMTAwOokgMjEwMACDEcQJU0OyU0OqTFasMTA6iyBTQ7E2NTAwMCCnIFNDsjY1MDAwALgRzglNJLIiTEVWRUwgQ0xFQVIhIjqNIDEyMDA6TFayTFaqMTqLIExWs7IyMCCnIDIzMTAA7xHYCUxWsjIwOo0gNTAwMDqNIDEwMDA6mSAiKioqIFlPVSBNQVNURVJFRCBJVCEgKioq"],[340,"EQ5TIFRIRSBTSUdIVFMgU1dFRVAiABgPRgiZICJUSEUgQk9BUkQuIgBBD4QImTqZICJOPU5FVyBHQU1FICBQPVBBU1NXT1JEICBRPVFVSVQiAGgPjgiNIDExMDA6iyBLJLIiTiIgpyBMVrIxOlNDsjA6iSAyMzAwAIIPmAiLIEsksiJRIiCnIJkgxygxNDcpOoAAlw+iCIsgSySzsSJQIiCnIDIxOTAAwA+sCFEksiIiOpcgMTk4LDA6hSAiUEFTU1dPUkQiO1EkOo0gNjAwMAD7D7YIiyBCRLIxIKcgTSSyIlRIQVQgUEFTU1dPUkQgSVMgTk9UIFZBTElEIjqNIA=="],[342,"ERAyMjIyMjExMTAsMDAxMTEyMjIyMjExMTAwLDAwMDExMTExMTExMTAwMCwwMDAwMDExMTExMDAwMDAAQA3oA5kgxygxNDcpO1RUJABpDfIDmSAiTEVWRUwiO0xWOyIgTElWRVMiO0xJOyIgU0NPUkUiO1NDAHEN/AOZOo4AfQ1MBJcgMTk4LDAAlQ1WBKEgSyQ6iyBLJLIiIiCnIDExMTAAmw1gBI4Aug2wBJk6mSBNJDqBIERasjEgpCA5MDA6giBEWjqOAOANFAWXIDc4MSxZOpcgNzgyLFg6lyA3ODMsMDqeIDY1NTIwOo4AEw7QB5cgNTMyODAsMDqXIDUzMg=="],[344,"ERIoQSmzsjkgryC2KEIps7I5IKcglyAxMDI0qigxM6pCKaw0MKoxOapBLDI0OpcgNTUyOTaqKDEzqkIprDQwqjE5qkEsMQBYC0ABiyBNRLOxMSCnIFOyU6pQOokgMzQwAGsLSgGLIFCzslMgpyBTslOrUACYC1QBmSDHKDE5KTqZOpk6mSAiU0NPUkVEIjtQOoEgUbIxIKQgOTAwOoIgUQDFC14BiyBNRLOxMSCvIFOxskcgpyBTQ7JTQ6ooTqtEKawyMKpTOldOsjE6jgDwC2gBiyBNRLIxIK8gU7IwIKcgU0OyU0OqKE6rRCmsMjCqRzpXTrIxOo4ABwxyAUSyRA=="],[346,"ERQxADgJvgCZIMcoMTkpOpk6mSAiREFSVCI7RDsiT0YiO047IiAiOzqLIE1EsjEgpyCZICJMRUZUIjtTAFsJwwCLIE1Es7ExIKcgmSAiU0NPUkUiO1M7Ik5FRUQiO0cAcAnIAFiyqzk6VrIxOpcgMTk4LDAAnwnSAJcgMTAyNKo1rDQwqjE5qlgsMzI6WLJYqlY6iyC2KFgpsbI5IKcgVrKrVgDgCdwAlyAxMDI0qjWsNDCqMTmqWCwyMjqBIFGyMSCkIDQwq0xWrDI6giBROqEgSyQ6iyBLJLOxIiAiIKcgMjEwAO0J5gBZsqs5OlayMQAeCvAAlyAxMDI0qigxMwCDKDEpOlNDslYoMimsNDA5NqpWKDMprDI1NqpWKDQprDE2qlYoNSkANRSsF0OyTFasN6pTQ6wzqklErDExOkOyQ6syNTastShDrTI1NikAYRS2F4sgQ7OxVig2KawxNqpWKDcpILAgTFazMSCwIExWsTIwIKcgQkSyMQBnFMAXjgAAADEAnBOEF4EgSrIwIKQgMTU6iyDKKFEkLEmqMSwxKbLKKEEkLEqqMSwxKSCnIEOySgC1E44XgiBKOosgQ7MwIKcgQkSyMTpDsjAA1xOYF1YoSSmyKEOrSUSrSaw1q1ApryAxNTpQskM6giBJAA4UohdMVrJWKDAprDE2qlYRASI6mQAZEuIJmSAiRklOQUwgU0NPUkUiO1NDOpkgIlBBU1NXT1JEOiAiO1BXJABPEuwJmTqZICJQUkVTUyBBIEtFWSI6gSBEWrIxIKQgOTAwOoIgRFo6jSAxMTAwOokgMjEwMAB2EogTVigwKbK1KExWrTE2KTpWKDEpskxWqzE2rFYoMCk6VLJTQwCpEpITgSBJsjUgpCAyIKkgqzE6VihJKbJUqzE2rLUoVK0xNik6VLK1KFStMTYpOoIgSQDsEpwTQ7JMVqw3qlNDrDOqSUSsMTE6Q7JDqzI1Nqy1KEOtMjU2KTpWKDYpsrUoQ60xNik6Vig3KbJDqzE2rFYo"],[350,"EQIxMjAwOokgMjEwMAANEPwITEmyMzpYsrsoq1RJKQAyEAYJjSA1MDAwOo0gMTAwMDqZICJQQVNTV09SRDogIjtQVyQAWRAQCZk6mSAiUFJFU1MgQSBLRVkgKFE9VElUTEUpIjqNIDExMDAAbRAaCYsgSySyIlEiIKcgMjEwMACTECQJV06yMDqNIDEwMDA6lyAxOTgsMDqNIDEwMDqXIDY0NiwxAKUQLgmLIFdOsjEgpyAyNTAwANgQOAlMSbJMSasxOosgTEmxMCCnIE0ksiJUUlkgQUdBSU4hIjqNIDEyMDA6iSAyMzEwAPoQQgmNIDUwMDA6jSAxMDAwOpkgIg=="],[352,"EQQ4MSwwOpcgNjQ2LDE6lyA2NTAsMTI4OliyuyirVEkpADsO1QdJsjA6SrIwOlCyMDpPsjA6WLIwOlmyMDpDsjA6UbIwOkuyMABvDtoHhiBWKDcpOkEksiJCQ0RGR0hKS0xNTlBSU1RYIjpUVCSyIlNURUFEWSBEQVJUUyIAeQ7kB40gOTAwAIwONAiZIMcoMTQ3KTtUVCQ6mQCzDj4ImSAiU1BBQ0UgTE9DS1MgQUNST1NTLCBUSEVOIERPV04uIgDTDkAImSAiUklOR1MgU0NPUkUgNTAgMjUgMTAgNS4iANkOQgiZAAUPRAiZICJUSU1FIFlPVVIgVEhST1cgQQ=="],[354,"EQaqMTqLIESzsk4gpyAxMzAAJgx8AU0ksiJPVVQgT0YgREFSVFMiOo0gMTIwMDqOAHQMhAOGIEMkKDQpLFIkKDcpOkMkKDApsiIgIjpDJCgxKbLHKDE1MSmqIi4iOkMkKDIpsscoMzApqiIrIjpDJCgzKbLHKDE1OCmqIioiAKMMhQNDJCg0KbLHKDI4KarHKDIwOSk6gSBJsjAgpCA3OocgUiQoSSk6giBJOo4A6Qy2A4MgMTEyMjMzNDQ0MzMyMjExLDExMjIzMzM0MzMzMjIxMSwxMTIyMjMzMzMzMjIyMTEsMDExMjIyMzMzMjIyMTEwAC8NtwODIDAxMTEyMg=="],[356,"EQiqWSmsNDCqOSwzMjpZslmqVjqLILYoWSmxsjkgpyBWsqtWAGEK+gCXIDEwMjSqKDEzqlkprDQwqjksNjI6gSBRsjEgpCA0MKtMVqwyOoIgUTqhIEskOosgSySzsSIgIiCnIDI0MACWCgQBQbJYOkKyWTqLIE1EsjIgpyBBskGqtSi7KDEprDMpqzE6QrJCqrUouygxKawzKasxALkKDgFSsrooQaxBqkKsQik6ULIwOosgUrM3LjUgpyBQsjUAzAoYAYsgUrM1LjUgpyBQsjEwAN8KIgGLIFKzMy41IKcgULIyNQDyCiwBiyBSszEuMiCnIFCyNTAAPgs2AYsgthIBQQAV//8fFf//HxX//x8V//8fFf//HxX//x8V//8fFf//HxX//x8V//8fFf//HxX//x8V//8fFf//HxX//x8V//8fCKiiChH8/wcT//8HE///BxP//wcT//8HE///BxP//wcS//8DEv//AxL//wMS//8DEv//AxL//wMR//8BEf//ARH//wER//8BEf//AVNURUFEWS1EQVJUU6CgoKCgoDAxoDJBoKCgoAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/4IRAFNURUFEWS1EQVJUU6CgoKAAAAAAAAAAAAANAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"]]};</script>
+<script src="../_web/c64.js"></script>
+<script src="../_web/drive.js"></script>
+<script src="../_web/roms.js"></script>
+<script src="../_web/page.js"></script>
+</body>
+</html>

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pillar Cave</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../_web/style.css">
+</head>
+<body>
+<header>
+<a class="back" href="../index.html">All games</a>
+<h1>Pillar Cave</h1>
+<p class="lead">Rock pillars hang in the middle of the cave.</p>
+</header>
+<main>
+<div id="stage">
+<div id="view">
+<canvas id="screen" width="384" height="272" tabindex="0" aria-label="C64 screen"></canvas>
+<button id="play" type="button">Start</button>
+<div class="badge" id="loading" hidden>Loading</div>
+<div class="badge" id="paused" hidden>Paused</div>
+</div>
+<div id="keyboard" role="group" aria-label="C64 keyboard" hidden></div>
+</div>
+<div class="bar">
+<button id="pause" type="button" aria-pressed="false">Pause</button>
+<button id="fast" type="button" aria-pressed="false">Fast forward</button>
+<button id="reset" type="button">Restart</button>
+<button id="mute" type="button" aria-pressed="false">Sound is on</button>
+<button id="keys" type="button" aria-pressed="false">C64 keyboard</button>
+<button id="full" type="button">Full screen</button>
+<a class="button main" href="pillar-cave.d64" download>Download disk image (.d64)</a>
+</div>
+<p id="note" role="status"></p>
+<div class="bar" id="saves" hidden>
+<span>This game saved files in this browser.</span>
+<button id="get-saves" type="button">Disk with your files</button>
+<button id="drop-saves" type="button">Erase them</button>
+</div>
+<h2>How to play</h2>
+<pre>SPACE GIVES LIFT. GRAVITY PULLS.
+CROSS EVERY CAVERN TO ADVANCE. Q QUITS.</pre>
+<h2>Levels and passwords</h2>
+<p>There are 20 levels, each harder than the last, and 3 lives per sitting. An 8-letter password is shown before every level and on game over. It stores your level and score, so no disk is needed.</p>
+<p>On the title screen press <strong>N</strong> for a new game, <strong>P</strong> to type a password, or <strong>Q</strong> to quit. Between levels, <strong>Q</strong> returns to the title.</p>
+<h2>Keyboard</h2>
+<p>Type as you would on a C64. The arrow keys are the cursor keys. <kbd>Esc</kbd> is RUN/STOP, <kbd>Backspace</kbd> is DEL, <kbd>Alt</kbd> is the Commodore key and <kbd>Page Up</kbd> is RESTORE.</p>
+<h2>Controller</h2>
+<p id="pad-state" role="status"></p>
+<p>Back (Select, Share) switches between playing and typing. When typing, the D-pad picks a key on the on-screen keyboard, A presses it, B is DEL, X is Space, Y is SHIFT and Start is RETURN. </p>
+<details>
+<summary>Buttons, and how to change them</summary>
+<table><tbody id="binds"></tbody></table>
+<p><button id="pad-reset" type="button" hidden>Back to the original buttons</button></p>
+</details>
+</main>
+<footer>Runs in a small C64 emulator inside this page.</footer>
+<script>window.PROGRAM = {"pad":{"a":"SPACE","b":"RETURN","start":"N","lt":"Q","rt":"P"},"joystick":false,"chords":false,"typing":true,"first":"N","id":"games/pillar-cave","name":"pillar-cave","file":"PILLAR-CAVE","disk":[[336,"EQoBCCIIAQCPIFBJTExBUiBDQVZFIC0gQzY0IEJBU0lDIFYyADgIAgBJRLI4NjpNRLIxOokgMjAwMABdCGQASLIxM6u1KExWrTMpOk6yMqq1KExWrTUpOlOyMDpFsjAAfwhuAI0gMTAwMDpVsjEyq7UoSK0yKTqBIFiyMCCkIDM5AKYIcwCLILsoMSmzLjM1IK8gWLEzIKcgVbJVqrUouygxKawzKasxALYIeACLIFWzMyCnIFWyMwDMCH0AiyBVqkixMjMgpyBVsjIzq0gA+giCAEMoWCmyVTpQsjEwMjSqVaw0MKpYOo0gNTAwOlCyUKpIrDQwOo0gNTAwACAJjABZF0OyTFasN6pTQ6wzqklErDExOkOyQ6syNTastShDrTI1NikAORO2F4sgQ7OxVig2KawxNqpWKDcpILAgTFazMSCwIExWsTIwIKcgQkSyMQA/E8AXjgAAADEAdBKEF4EgSrIwIKQgMTU6iyDKKFEkLEmqMSwxKbLKKEEkLEqqMSwxKSCnIEOySgCNEo4XgiBKOosgQ7MwIKcgQkSyMTpDsjAArxKYF1YoSSmyKEOrSUSrSaw1q1ApryAxNTpQskM6giBJAOYSohdMVrJWKDAprDE2qlYoMSk6U0OyVigyKaw0MDk2qlYoMymsMjU2qlYoNCmsMTaqVig1KQANE6wRDFBXJAAnEewJmTqZICJQUkVTUyBBIEtFWSI6gSBEWrIxIKQgOTAwOoIgRFo6jSAxMTAwOokgMjEwMABOEYgTVigwKbK1KExWrTE2KTpWKDEpskxWqzE2rFYoMCk6VLJTQwCBEZITgSBJsjUgpCAyIKkgqzE6VihJKbJUqzE2rLUoVK0xNik6VLK1KFStMTYpOoIgSQDEEZwTQ7JMVqw3qlNDrDOqSUSsMTE6Q7JDqzI1Nqy1KEOtMjU2KTpWKDYpsrUoQ60xNik6Vig3KbJDqzE2rFYoNikA8xGmE1BXJLIiIjpQsjA6gSBJsjAgpCA3OlCyKFYoSSmqSUSqSaw1"],[340,"EQ4gMTAwMDqZICJQQVNTV09SRDogIjtQVyQAMQ8QCZk6mSAiUFJFU1MgQSBLRVkgKFE9VElUTEUpIjqNIDExMDAARQ8aCYsgSySyIlEiIKcgMjEwMABrDyQJV06yMDqNIDEwMDA6lyAxOTgsMDqNIDEwMDqXIDY0NiwxAH0PLgmLIFdOsjEgpyAyNTAwALAPOAlMSbJMSasxOosgTEmxMCCnIE0ksiJUUlkgQUdBSU4hIjqNIDEyMDA6iSAyMzEwANIPQgmNIDUwMDA6jSAxMDAwOpkgIkdBTUUgT1ZFUiI6mQD/D0wJmSAiQ09OVElOVUUgQU5ZIFRJTUUgV0lUSA=="],[342,"ERCyMDpDsjA6UbIwOkuyMAA3DdoHhiBWKDcpOkEksiJCQ0RGR0hKS0xNTlBSU1RYIjpUVCSyIlBJTExBUiBDQVZFIgBBDeQHjSA5MDAAVA00CJkgxygxNDcpO1RUJDqZAH0NPgiZICJTUEFDRSBHSVZFUyBMSUZULiBHUkFWSVRZIFBVTExTLiIArQ1ACJkgIkNST1NTIEVWRVJZIENBVkVSTiBUTyBBRFZBTkNFLiBRIFFVSVRTLiIAsw1CCJkA4g1ECJkgIlJPQ0sgUElMTEFSUyBIQU5HIElOIFRIRSBNSURETEUgT0YgVEhFIgDwDUYImSAiQ0FWRS4iABkOhA=="],[344,"ERIBlyAxMDI0qlKsNDCqWCw2MjqXIDU1Mjk2qlKsNDCqWCw3AF4LGAGZIMcoMTkpOpkgIkNBVkUiO1OqMTsiT0YiO047IiAiOzqLIE1EsjIgpyCZICJHRU1TIjtFOyIvIjtOrDM7AHwLIgGBIESyMSCkIDkwq0xWrDM6giBEOokgMTgwAK8LLAGLIE1EsjIgryBFs06sMyCnIE0ksiJOT1QgRU5PVUdIIEdFTVMiOo0gMTIwMDqOANALNgFXTrIxOk0ksiJEQVlMSUdIVCEiOo0gMTIwMDqOAOoL9AGXIFAsMTYwOpcgUKo1NDI3Miw5Oo4A+AuEA4YgQygzOSk6jg=="],[346,"ERQAiyBNRLOxMSCwIFizNyCwIFizsTestShYrTcpIKcgMTYwADgJkQBSslWqMaq1KLsoMSmsKEirNSkpAGIJlgCBIEuyMCCkIDI6ULIxMDI0qihSqksprDQwqlg6jSA1MDA6giBLALUJoACLIE1EsjIgryBYsTQgryBYsjSstShYrTQpIKcgULIxMDI0qihVqjOqtSi7KDEprChIqzUpKSmsNDCqWDqXIFAsOTA6lyBQqjU0MjcyLDMA0wmqAIIgWDpYsjA6WbJDKDApqrUoSK0yKTpWsjAA6Qm0AKEgSyQ6iyBLJLIiUSIgpyCOAAYKvgBWslaqLjI1OosgSySyIg=="],[348,"EQGqUCmvIDE1ABESsBNQVySyUFckqsooQSQsUKoxLDEpOoIgSTqOACkScBdCRLIxOosgwyhRJCmzsTggpyCOAEUSehdCRLIwOlCyMDqBIEmyMCCkIDc6Q7KrMQB0EoQXgSBKsjAgpCAxNTqLIMooUSQsSaoxLDEpssooQSQsSqoxLDEpIKcgQ7JKAI0SjheCIEo6iyBDszAgpyBCRLIxOkOyMACvEpgXVihJKbIoQ6tJRKtJrDWrUCmvIDE1OlCyQzqCIEkA5hKiF0xWslYoMCmsMTaqVigxKTpTQ7JWKDIprDQwOTaqVigzKawyNTaqVig0KawxNqpWKDUpAA0TrA=="],[350,"EQI6IjqZOpkgIiAgIjtQVyQANRBWCZk6mSAiUFJFU1MgQSBLRVkiOoEgRFqyMSCkIDYwMDqCIERaOo0gMTEwMDqJIDIxMDAAWxDECVNDslNDqkxWrDEwOosgU0OxNjUwMDAgpyBTQ7I2NTAwMACQEM4JTSSyIkxFVkVMIENMRUFSISI6jSAxMjAwOkxWskxWqjE6iyBMVrOyMjAgpyAyMzEwAMcQ2AlMVrIyMDqNIDUwMDA6jSAxMDAwOpkgIioqKiBZT1UgTUFTVEVSRUQgSVQhICoqKiI6mQDxEOIJmSAiRklOQUwgU0NPUkUiO1NDOpkgIlBBU1NXT1JEOiAiOw=="],[352,"EQQImTqZICJOPU5FVyBHQU1FICBQPVBBU1NXT1JEICBRPVFVSVQiAEAOjgiNIDExMDA6iyBLJLIiTiIgpyBMVrIxOlNDsjA6iSAyMzAwAFoOmAiLIEsksiJRIiCnIJkgxygxNDcpOoAAbw6iCIsgSySzsSJQIiCnIDIxOTAAmA6sCFEksiIiOpcgMTk4LDA6hSAiUEFTU1dPUkQiO1EkOo0gNjAwMADTDrYIiyBCRLIxIKcgTSSyIlRIQVQgUEFTU1dPUkQgSVMgTk9UIFZBTElEIjqNIDEyMDA6iSAyMTAwAOUO/AhMSbIzOliyuyirVEkpAAoPBgmNIDUwMDA6jQ=="],[354,"EQYACQzoA5kgxygxNDcpO1RUJAAyDPIDmSAiTEVWRUwiO0xWOyIgTElWRVMiO0xJOyIgU0NPUkUiO1NDADoM/AOZOo4ARgxMBJcgMTk4LDAAXgxWBKEgSyQ6iyBLJLIiIiCnIDExMTAAZAxgBI4AgwywBJk6mSBNJDqBIERasjEgpCA5MDA6giBEWjqOAKkMFAWXIDc4MSxZOpcgNzgyLFg6lyA3ODMsMDqeIDY1NTIwOo4A3AzQB5cgNTMyODAsMDqXIDUzMjgxLDA6lyA2NDYsMTqXIDY1MCwxMjg6WLK7KKtUSSkABA3VB0myMDpKsjA6ULIwOk+yMDpYsjA6WQ=="],[356,"EQggIiCnIFayqy43ABYKyACLIFaxMSCnIFayMQBHCtIAlyAxMDI0qrUoWSmsNDCqWCwzMjpZslmqVjpYsliqMTqLIFizNDAgpyAyNDAAZgrcAFOyU6oxOlNDslNDqjIwOosgU7NOIKcgMTEwAHAK5gCJIDMwMACnCvAAUrK1KFkpOosgUrOyQyhYKSCwIFKxskMoWCmqSCCnIE0ksiJCT05LISI6jSAxMjAwOo4A2gr6AEOywigxMDI0qlKsNDCqWCk6iyBDsjE2MCCnIE0ksiJCT05LISI6jSAxMjAwOo4A9goEAYsgQ7I5MCCnIEWyRaoxOlNDslNDqjEwABwLDhIBQQAV//8fFf//HxX//x8V//8fFf//HxX//x8V//8fFf//HxX//x8V//8fFf//HxX//x8V//8fFf//HxX//x8V//8fCaiqChH8/wcT//8HE///BxP//wcT//8HE///BxP//wcS//8DEv//AxL//wMS//8DEv//AxL//wMR//8BEf//ARH//wER//8BEf//AVBJTExBUi1DQVZFoKCgoKCgoDAxoDJBoKCgoAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/4IRAFBJTExBUi1DQVZFoKCgoKAAAAAAAAAAAAAMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"]]};</script>
+<script src="../_web/c64.js"></script>
+<script src="../_web/drive.js"></script>
+<script src="../_web/roms.js"></script>
+<script src="../_web/page.js"></script>
+</body>
+</html>

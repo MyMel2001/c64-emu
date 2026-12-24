@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lying Oracle</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../_web/style.css">
+</head>
+<body>
+<header>
+<a class="back" href="../index.html">All games</a>
+<h1>Lying Oracle</h1>
+<p class="lead">One of the oracle answers each round is a lie.</p>
+</header>
+<main>
+<div id="stage">
+<div id="view">
+<canvas id="screen" width="384" height="272" tabindex="0" aria-label="C64 screen"></canvas>
+<button id="play" type="button">Start</button>
+<div class="badge" id="loading" hidden>Loading</div>
+<div class="badge" id="paused" hidden>Paused</div>
+</div>
+<div id="keyboard" role="group" aria-label="C64 keyboard" hidden></div>
+</div>
+<div class="bar">
+<button id="pause" type="button" aria-pressed="false">Pause</button>
+<button id="fast" type="button" aria-pressed="false">Fast forward</button>
+<button id="reset" type="button">Restart</button>
+<button id="mute" type="button" aria-pressed="false">Sound is on</button>
+<button id="keys" type="button" aria-pressed="false">C64 keyboard</button>
+<button id="full" type="button">Full screen</button>
+<a class="button main" href="lying-oracle.d64" download>Download disk image (.d64)</a>
+</div>
+<p id="note" role="status"></p>
+<div class="bar" id="saves" hidden>
+<span>This game saved files in this browser.</span>
+<button id="get-saves" type="button">Disk with your files</button>
+<button id="drop-saves" type="button">Erase them</button>
+</div>
+<h2>How to play</h2>
+<pre>TYPE A NUMBER AND PRESS RETURN.
+THE ORACLE SAYS HIGHER OR LOWER.
+SPARE TRIES ARE WORTH POINTS.</pre>
+<h2>Levels and passwords</h2>
+<p>There are 20 levels, each harder than the last, and 3 lives per sitting. An 8-letter password is shown before every level and on game over. It stores your level and score, so no disk is needed.</p>
+<p>On the title screen press <strong>N</strong> for a new game, <strong>P</strong> to type a password, or <strong>Q</strong> to quit. Between levels, <strong>Q</strong> returns to the title.</p>
+<h2>Keyboard</h2>
+<p>Type as you would on a C64. The arrow keys are the cursor keys. <kbd>Esc</kbd> is RUN/STOP, <kbd>Backspace</kbd> is DEL, <kbd>Alt</kbd> is the Commodore key and <kbd>Page Up</kbd> is RESTORE.</p>
+<h2>Controller</h2>
+<p id="pad-state" role="status"></p>
+<p>Back (Select, Share) switches between playing and typing. When typing, the D-pad picks a key on the on-screen keyboard, A presses it, B is DEL, X is Space, Y is SHIFT and Start is RETURN. </p>
+<details>
+<summary>Buttons, and how to change them</summary>
+<table><tbody id="binds"></tbody></table>
+<p><button id="pad-reset" type="button" hidden>Back to the original buttons</button></p>
+</details>
+</main>
+<footer>Runs in a small C64 emulator inside this page.</footer>
+<script>window.PROGRAM = {"pad":{"a":"SPACE","b":"RETURN","start":"N","lt":"Q","rt":"P"},"joystick":false,"chords":false,"typing":true,"first":"N","id":"games/lying-oracle","name":"lying-oracle","file":"LYING-ORACLE","disk":[[336,"EQoBCCMIAQCPIExZSU5HIE9SQUNMRSAtIEM2NCBCQVNJQyBWMgA4CAIASUSyMjpNRLIxOokgMjAwMABgCGQATrJMVqwyNaoyNTpUsrUovChOKa28KDIpKaoyq7UoTFatOCkAcwhpAIsgTUSyMiCnIFSyVKoyAJMIagCLIE1EsjEgpyBUsrUovChOKa28KDIpKawyqjIAswhuAFOytSi7KDEprE4pqjE6TLK1KLsoMSmsMymqMgDUCHgAmSAiTlVNQkVSIDEgVE8iO047IiBUUklFUyI7VADiCIIAgSBSsjEgpCBUAAQJjABCJLIiIjqFIEIkOo0gOTYwOkeyxSjIKA=="],[338,"AKtDq0lEq0msNatQKa8gMTU6ULJDOoIgSQA8EaIXTFayVigwKawxNqpWKDEpOlNDslYoMimsNDA5NqpWKDMprDI1NqpWKDQprDE2qlYoNSkAYxGsF0OyTFasN6pTQ6wzqklErDExOkOyQ6syNTastShDrTI1NikAjxG2F4sgQ7OxVig2KawxNqpWKDcpILAgTFazMSCwIExWsTIwIKcgQkSyMQCVEcAXjgAAADEAyhCEF4EgSrIwIKQgMTU6iyDKKFEkLEmqMSwxKbLKKEEkLEqqMSwxKSCnIEOySgDjEI4XgiBKOosgQ7MwIKcgQkSyMTpDsjAABRGYF1YoSSmyKA=="],[340,"EQ4gNTAwMDqNIDEwMDA6mSAiKioqIFlPVSBNQVNURVJFRCBJVCEgKioqIjqZAEcP4gmZICJGSU5BTCBTQ09SRSI7U0M6mSAiUEFTU1dPUkQ6ICI7UFckAH0P7AmZOpkgIlBSRVNTIEEgS0VZIjqBIERasjEgpCA5MDA6giBEWjqNIDExMDA6iSAyMTAwAKQPiBNWKDApsrUoTFatMTYpOlYoMSmyTFarMTasVigwKTpUslNDANcPkhOBIEmyNSCkIDIgqSCrMTpWKEkpslSrMTastShUrTE2KTpUsrUoVK0xNik6giBJABoQnBNDskxWrDeqU0OsM6pJRKwxMTpDsg=="],[342,"ERBEsjEgpyBNJLIiVEhBVCBQQVNTV09SRCBJUyBOT1QgVkFMSUQiOo0gMTIwMDqJIDIxMDAAOw38CExJsjM6WLK7KKtUSSkAYA0GCY0gNTAwMDqNIDEwMDA6mSAiUEFTU1dPUkQ6ICI7UFckAIcNEAmZOpkgIlBSRVNTIEEgS0VZIChRPVRJVExFKSI6jSAxMTAwAJsNGgmLIEsksiJRIiCnIDIxMDAAwQ0kCVdOsjA6jSAxMDAwOpcgMTk4LDA6jSAxMDA6lyA2NDYsMQDTDS4JiyBXTrIxIKcgMjUwMAAGDjgJTEmyTEmrMTqLIExJsTAgpyBNJLIiVFJZIEFHQQ=="],[344,"ERI0NiwxOpcgNjUwLDEyODpYsrsoq1RJKQA5C9UHSbIwOkqyMDpQsjA6T7IwOliyMDpZsjA6Q7IwOlGyMDpLsjAAbQvaB4YgVig3KTpBJLIiQkNERkdISktMTU5QUlNUWCI6VFQksiJMWUlORyBPUkFDTEUiAHcL5AeNIDkwMACKCzQImSDHKDE0Nyk7VFQkOpkAsgs+CJkgIlRZUEUgQSBOVU1CRVIgQU5EIFBSRVNTIFJFVFVSTi4iANsLQAiZICJUSEUgT1JBQ0xFIFNBWVMgSElHSEVSIE9SIExPV0VSLiIAAQxCCJkgIlNQQVJFIFRSSUVTIEFSRSBXT1JUSA=="],[346,"ERRCJCw2KSkAOwmWAIsgR7JTIKcgU0OyU0OqKFSrUqoxKaw1OldOsjE6UrJUOoIgUjqZICJHT1QgSVQhIjqOAFoJoABIskezUzqLIE1EsjEgryBSskwgpyBIsqggSABwCaoAiyBIIKcgmSAiVE9PIExPVyIAiQmvAIsgqCBIIKcgmSAiVE9PIEhJR0giALIJtACLIE1EsjIgpyBTslOqtSi7KDEprDUpqzI6iyBTszEgpyBTsjEAwgm5AIsgU7FOIKcgU7JOAMoJvgCCIFIA6gnDAJkgIklUIFdBUyI7UzpNJLIiIjqNIDEyMDA6jgDwCYQDjgAZCsADgSBaWrIxIA=="],[350,"EQJDqzI1Nqy1KEOtMjU2KTpWKDYpsrUoQ60xNik6Vig3KbJDqzE2rFYoNikASRCmE1BXJLIiIjpQsjA6gSBJsjAgpCA3OlCyKFYoSSmqSUSqSaw1qlApryAxNQBnELATUFckslBXJKrKKEEkLFCqMSwxKTqCIEk6jgB/EHAXQkSyMTqLIMMoUSQps7E4IKcgjgCbEHoXQkSyMDpQsjA6gSBJsjAgpCA3OkOyqzEAyhCEF4EgSrIwIKQgMTU6iyDKKFEkLEmqMSwxKbLKKEEkLEqqMSwxKSCnIEOySgDjEI4XgiBKOosgQ7MwIKcgQkSyMTpDsjAABRGYF1YoSSmyKA=="],[352,"EQRJTiEiOo0gMTIwMDqJIDIzMTAAKA5CCY0gNTAwMDqNIDEwMDA6mSAiR0FNRSBPVkVSIjqZAFUOTAmZICJDT05USU5VRSBBTlkgVElNRSBXSVRIOiI6mTqZICIgICI7UFckAIsOVgmZOpkgIlBSRVNTIEEgS0VZIjqBIERasjEgpCA2MDA6giBEWjqNIDExMDA6iSAyMTAwALEOxAlTQ7JTQ6pMVqwxMDqLIFNDsTY1MDAwIKcgU0OyNjUwMDAA5g7OCU0ksiJMRVZFTCBDTEVBUiEiOo0gMTIwMDpMVrJMVqoxOosgTFazsjIwIKcgMjMxMAAdD9gJTFayMjA6jQ=="],[354,"EQYgUE9JTlRTLiIABwxECJkANAxGCJkgIk9ORSBPRiBUSEUgT1JBQ0xFIEFOU1dFUlMgRUFDSCBST1VORCIARgxICJkgIklTIEEgTElFLiIAbwyECJk6mSAiTj1ORVcgR0FNRSAgUD1QQVNTV09SRCAgUT1RVUlUIgCWDI4IjSAxMTAwOosgSySyIk4iIKcgTFayMTpTQ7IwOokgMjMwMACwDJgIiyBLJLIiUSIgpyCZIMcoMTQ3KTqAAMUMogiLIEsks7EiUCIgpyAyMTkwAO4MrAhRJLIiIjqXIDE5OCwwOoUgIlBBU1NXT1JEIjtRJDqNIDYwMDAAKQ22CIsgQg=="],[356,"EQikIMMoQiQpOosgyihCJCxaWiwxKbOxIkUiIKcgggAtCsEDQiSyyChCJCxaWqsxKTqOAD4K6AOZIMcoMTQ3KTtUVCQAZwryA5kgIkxFVkVMIjtMVjsiIExJVkVTIjtMSTsiIFNDT1JFIjtTQwBvCvwDmTqOAHsKTASXIDE5OCwwAJMKVgShIEskOosgSySyIiIgpyAxMTEwAJkKYASOALgKsASZOpkgTSQ6gSBEWrIxIKQgOTAwOoIgRFo6jgDeChQFlyA3ODEsWTqXIDc4MixYOpcgNzgzLDA6niA2NTUyMDqOABEL0AeXIDUzMjgwLDA6lyA1MzI4MSwwOpcgNhIBQQAV//8fFf//HxX//x8V//8fFf//HxX//x8V//8fFf//HxX//x8V//8fFf//HxX//x8V//8fFf//HxX//x8V//8fC6q6ChH8/wcT//8HE///BxP//wcT//8HE///BxP//wcS//8DEv//AxL//wMS//8DEv//AxL//wMR//8BEf//ARH//wER//8BEf//AUxZSU5HLU9SQUNMRaCgoKCgoDAxoDJBoKCgoAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/4IRAExZSU5HLU9SQUNMRaCgoKAAAAAAAAAAAAAKAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"]]};</script>
+<script src="../_web/c64.js"></script>
+<script src="../_web/drive.js"></script>
+<script src="../_web/roms.js"></script>
+<script src="../_web/page.js"></script>
+</body>
+</html>

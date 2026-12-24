@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Black Ice</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../_web/style.css">
+</head>
+<body>
+<header>
+<a class="back" href="../index.html">All games</a>
+<h1>Black Ice</h1>
+<p class="lead">Your car keeps sliding the way you steer.</p>
+</header>
+<main>
+<div id="stage">
+<div id="view">
+<canvas id="screen" width="384" height="272" tabindex="0" aria-label="C64 screen"></canvas>
+<button id="play" type="button">Start</button>
+<div class="badge" id="loading" hidden>Loading</div>
+<div class="badge" id="paused" hidden>Paused</div>
+</div>
+<div id="keyboard" role="group" aria-label="C64 keyboard" hidden></div>
+</div>
+<div class="bar">
+<button id="pause" type="button" aria-pressed="false">Pause</button>
+<button id="fast" type="button" aria-pressed="false">Fast forward</button>
+<button id="reset" type="button">Restart</button>
+<button id="mute" type="button" aria-pressed="false">Sound is on</button>
+<button id="keys" type="button" aria-pressed="false">C64 keyboard</button>
+<button id="full" type="button">Full screen</button>
+<a class="button main" href="black-ice.d64" download>Download disk image (.d64)</a>
+</div>
+<p id="note" role="status"></p>
+<div class="bar" id="saves" hidden>
+<span>This game saved files in this browser.</span>
+<button id="get-saves" type="button">Disk with your files</button>
+<button id="drop-saves" type="button">Erase them</button>
+</div>
+<h2>How to play</h2>
+<pre>A AND D STEER. Q QUITS.
+DRIVE THE WHOLE DISTANCE.</pre>
+<h2>Levels and passwords</h2>
+<p>There are 20 levels, each harder than the last, and 3 lives per sitting. An 8-letter password is shown before every level and on game over. It stores your level and score, so no disk is needed.</p>
+<p>On the title screen press <strong>N</strong> for a new game, <strong>P</strong> to type a password, or <strong>Q</strong> to quit. Between levels, <strong>Q</strong> returns to the title.</p>
+<h2>Keyboard</h2>
+<p>Type as you would on a C64. The arrow keys are the cursor keys. <kbd>Esc</kbd> is RUN/STOP, <kbd>Backspace</kbd> is DEL, <kbd>Alt</kbd> is the Commodore key and <kbd>Page Up</kbd> is RESTORE.</p>
+<h2>Controller</h2>
+<p id="pad-state" role="status"></p>
+<p>Back (Select, Share) switches between playing and typing. When typing, the D-pad picks a key on the on-screen keyboard, A presses it, B is DEL, X is Space, Y is SHIFT and Start is RETURN. </p>
+<details>
+<summary>Buttons, and how to change them</summary>
+<table><tbody id="binds"></tbody></table>
+<p><button id="pad-reset" type="button" hidden>Back to the original buttons</button></p>
+</details>
+</main>
+<footer>Runs in a small C64 emulator inside this page.</footer>
+<script>window.PROGRAM = {"pad":{"left":"A","right":"D","a":"RETURN","b":"SPACE","start":"N","lt":"Q","rt":"P"},"joystick":false,"chords":false,"typing":false,"first":"N","id":"games/black-ice","name":"black-ice","file":"BLACK-ICE","disk":[[336,"EQoBCCAIAQCPIEJMQUNLIElDRSAtIEM2NCBCQVNJQyBWMgA2CAIASUSyODQ6TUSyMjqJIDIwMDAAZAhkAI0gMTAwMDpXsjE0q7UoTFatMyk6iyBNRLIxIKcgV7IxOKu1KExWrTMpAI8IbgBMsjEzOkKyTKq1KFetMik6VLI4MKpMVqwxMDpWsjA6U7IwOkayMACsCHgAmSDHKDE5KTqBIEmyMSCkIDIzOpk6giBJAMIIggChIEskOosgSySyIlEiIKcgjgDaCIwAQbIwOosgSySyIkEiIKcgQbKrMQDtCJYAiyBLJLIiRCIgpyBBsjEAAQmgAIsgTUSzsTIgpyBCsgBVVqw3qlNDrDOqSUSsMTE6Q7JDqzI1Nqy1KEOtMjU2KQA1E7YXiyBDs7FWKDYprDE2qlYoNykgsCBMVrMxILAgTFaxMjAgpyBCRLIxADsTwBeOAAAAMQBwEoQXgSBKsjAgpCAxNTqLIMooUSQsSaoxLDEpssooQSQsSqoxLDEpIKcgQ7JKAIkSjheCIEo6iyBDszAgpyBCRLIxOkOyMACrEpgXVihJKbIoQ6tJRKtJrDWrUCmvIDE1OlCyQzqCIEkA4hKiF0xWslYoMCmsMTaqVigxKTpTQ7JWKDIprDQwOTaqVigzKawyNTaqVig0KawxNqpWKDUpAAkTrBdDskwRDCMR7AmZOpkgIlBSRVNTIEEgS0VZIjqBIERasjEgpCA5MDA6giBEWjqNIDExMDA6iSAyMTAwAEoRiBNWKDApsrUoTFatMTYpOlYoMSmyTFarMTasVigwKTpUslNDAH0RkhOBIEmyNSCkIDIgqSCrMTpWKEkpslSrMTastShUrTE2KTpUsrUoVK0xNik6giBJAMARnBNDskxWrDeqU0OsM6pJRKwxMTpDskOrMjU2rLUoQ60yNTYpOlYoNimytShDrTE2KTpWKDcpskOrMTasVig2KQDvEaYTUFcksiIiOlCyMDqBIEmyMCCkIDc6ULIoVihJKapJRKpJrDWqUCmv"],[340,"EQ4wOpkgIlBBU1NXT1JEOiAiO1BXJAAtDxAJmTqZICJQUkVTUyBBIEtFWSAoUT1USVRMRSkiOo0gMTEwMABBDxoJiyBLJLIiUSIgpyAyMTAwAGcPJAlXTrIwOo0gMTAwMDqXIDE5OCwwOo0gMTAwOpcgNjQ2LDEAeQ8uCYsgV06yMSCnIDI1MDAArA84CUxJskxJqzE6iyBMSbEwIKcgTSSyIlRSWSBBR0FJTiEiOo0gMTIwMDqJIDIzMTAAzg9CCY0gNTAwMDqNIDEwMDA6mSAiR0FNRSBPVkVSIjqZAPsPTAmZICJDT05USU5VRSBBTlkgVElNRSBXSVRIOiI6mQ=="],[342,"ERAN1QdJsjA6SrIwOlCyMDpPsjA6WLIwOlmyMDpDsjA6UbIwOkuyMABNDdoHhiBWKDcpOkEksiJCQ0RGR0hKS0xNTlBSU1RYIjpUVCSyIkJMQUNLIElDRSIAVw3kB40gOTAwAGoNNAiZIMcoMTQ3KTtUVCQ6mQCKDT4ImSAiQSBBTkQgRCBTVEVFUi4gUSBRVUlUUy4iAKwNQAiZICJEUklWRSBUSEUgV0hPTEUgRElTVEFOQ0UuIgCyDUIImQDdDUQImSAiWU9VUiBDQVIgS0VFUFMgU0xJRElORyBUSEUgV0FZIFlPVSIA7A1GCJkgIlNURUVSLiIAFQ6ECJk6mQ=="],[344,"ERI3IKcgTSSyIkNSQVNIISI6jSAxMjAwOo4AWQsEAYsgRrExNCCnIFGySCgoRqsxNCmvIDMxKTqLIEKzslEgsCBCsbJRqlcgpyBNJLIiT0ZGIFJPQUQhIjqNIDEyMDA6jgCBCw4BlyAxMDI0qjEwrDQwqkIsNjU6lyA1NTI5NqoxMKw0MKpCLDEAtwsYAVSyVKsxOlNDslNDqjE6mSDHKDE5KTqZICJMRVZFTCI7TFY7IlRPIEdPIjtUOyIgICIA5AsiAYsgVLOyMCCnIFdOsjE6TSSyIkZJTklTSCBMSU5FISI6jSAxMjAwOo4AAgwsAYEgRLIxIKQgNjCrTFasMw=="],[346,"ERRCqkEAGAmqAIsgTUSyMiCnIIsgQSCnIFayQQArCa8AiyBNRLIyIKcgQrJCqlYAUAm0AIsguygxKbMuM6pMVqwuMDIgpyBTsrUouygxKawzKasxAGoJvgBMskyqUzqLIEyzMSCnIEyyMTpTsjEAhQnIAIsgTKpXsTM3IKcgTLIzN6tXOlOyqzEArAnSAJcgNzgxLDI0OpcgNzgyLDA6lyA3ODMsMDqeIDY1NTIwOpkAPArcAJkgxygxOSk6mSAiICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIjqZICIgICAgICAgICAgICAgICAgICAgIA=="],[348,"EQEgMTUADRKwE1BXJLJQVySqyihBJCxQqjEsMSk6giBJOo4AJRJwF0JEsjE6iyDDKFEkKbOxOCCnII4AQRJ6F0JEsjA6ULIwOoEgSbIwIKQgNzpDsqsxAHAShBeBIEqyMCCkIDE1OosgyihRJCxJqjEsMSmyyihBJCxKqjEsMSkgpyBDskoAiRKOF4IgSjqLIEOzMCCnIEJEsjE6Q7IwAKsSmBdWKEkpsihDq0lEq0msNatQKa8gMTU6ULJDOoIgSQDiEqIXTFayVigwKawxNqpWKDEpOlNDslYoMimsNDA5NqpWKDMprDI1NqpWKDQprDE2qlYoNSkACROsF0OyTA=="],[350,"EQI6mSAiICAiO1BXJAAxEFYJmTqZICJQUkVTUyBBIEtFWSI6gSBEWrIxIKQgNjAwOoIgRFo6jSAxMTAwOokgMjEwMABXEMQJU0OyU0OqTFasMTA6iyBTQ7E2NTAwMCCnIFNDsjY1MDAwAIwQzglNJLIiTEVWRUwgQ0xFQVIhIjqNIDEyMDA6TFayTFaqMTqLIExWs7IyMCCnIDIzMTAAwxDYCUxWsjIwOo0gNTAwMDqNIDEwMDA6mSAiKioqIFlPVSBNQVNURVJFRCBJVCEgKioqIjqZAO0Q4gmZICJGSU5BTCBTQ09SRSI7U0M6mSAiUEFTU1dPUkQ6ICI7UFckAA=="],[352,"EQQgIk49TkVXIEdBTUUgIFA9UEFTU1dPUkQgIFE9UVVJVCIAPA6OCI0gMTEwMDqLIEsksiJOIiCnIExWsjE6U0OyMDqJIDIzMDAAVg6YCIsgSySyIlEiIKcgmSDHKDE0Nyk6gABrDqIIiyBLJLOxIlAiIKcgMjE5MACUDqwIUSSyIiI6lyAxOTgsMDqFICJQQVNTV09SRCI7USQ6jSA2MDAwAM8OtgiLIEJEsjEgpyBNJLIiVEhBVCBQQVNTV09SRCBJUyBOT1QgVkFMSUQiOo0gMTIwMDqJIDIxMDAA4Q78CExJsjM6WLK7KKtUSSkABg8GCY0gNTAwMDqNIDEwMA=="],[354,"EQY6giBEOokgMTMwABAMhAOGIEgoMzEpOo4AIQzoA5kgxygxNDcpO1RUJABKDPIDmSAiTEVWRUwiO0xWOyIgTElWRVMiO0xJOyIgU0NPUkUiO1NDAFIM/AOZOo4AXgxMBJcgMTk4LDAAdgxWBKEgSyQ6iyBLJLIiIiCnIDExMTAAfAxgBI4AmwywBJk6mSBNJDqBIERasjEgpCA5MDA6giBEWjqOAMEMFAWXIDc4MSxZOpcgNzgyLFg6lyA3ODMsMDqeIDY1NTIwOo4A9AzQB5cgNTMyODAsMDqXIDUzMjgxLDA6lyA2NDYsMTqXIDY1MCwxMjg6WLK7KKtUSSkAHA=="],[356,"EQggICAgICAgICAgICAgICAgICAgIjqZICIgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAiAFIK4QBGskaqMTpIKEYgryAzMSmyTACMCuYAlyAxOTg0qkwsMTYwOpcgNTYyNTaqTCw1OpcgMTk4NKpMqlcsMTYwOpcgNTYyNTaqTKpXLDUA1grwAIsgTUSyMSCvILsoMSmzLjKqTFasLjAxIKcgWLJMqjGqtSi7KDEprChXqzEpKTqXIDE5ODSqWCw4NzqXIDU2MjU2qlgsNwASC/oAQ7LCKDEwMjSqMTCsNDCqQik6iyBDsjE2MCCwIEOyOBIBQQAV//8fFf//HxX//x8V//8fFf//HxX//x8V//8fFf//HxX//x8V//8fFf//HxX//x8V//8fFf//HxX//x8V//8fCaiqChH8/wcT//8HE///BxP//wcT//8HE///BxP//wcS//8DEv//AxL//wMS//8DEv//AxL//wMR//8BEf//ARH//wER//8BEf//AUJMQUNLLUlDRaCgoKCgoKCgoDAxoDJBoKCgoAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/4IRAEJMQUNLLUlDRaCgoKCgoKAAAAAAAAAAAAAMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"]]};</script>
+<script src="../_web/c64.js"></script>
+<script src="../_web/drive.js"></script>
+<script src="../_web/roms.js"></script>
+<script src="../_web/page.js"></script>
+</body>
+</html>

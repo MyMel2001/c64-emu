@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rolling Pin Rush</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../_web/style.css">
+</head>
+<body>
+<header>
+<a class="back" href="../index.html">All games</a>
+<h1>Rolling Pin Rush</h1>
+<p class="lead">Serve customers in the order that keeps every one of them waiting politely.</p>
+</header>
+<main>
+<div id="stage">
+<div id="view">
+<canvas id="screen" width="384" height="272" tabindex="0" aria-label="C64 screen"></canvas>
+<button id="play" type="button">Start</button>
+<div class="badge" id="loading" hidden>Loading</div>
+<div class="badge" id="paused" hidden>Paused</div>
+</div>
+<div id="keyboard" role="group" aria-label="C64 keyboard" hidden></div>
+</div>
+<div class="bar">
+<button id="pause" type="button" aria-pressed="false">Pause</button>
+<button id="fast" type="button" aria-pressed="false">Fast forward</button>
+<button id="reset" type="button">Restart</button>
+<button id="mute" type="button" aria-pressed="false">Sound is on</button>
+<button id="keys" type="button" aria-pressed="false">C64 keyboard</button>
+<button id="full" type="button">Full screen</button>
+<a class="button main" href="rolling-pin-rush.d64" download>Download disk image (.d64)</a>
+</div>
+<p id="note" role="status"></p>
+<div class="bar" id="saves" hidden>
+<span>This game saved files in this browser.</span>
+<button id="get-saves" type="button">Disk with your files</button>
+<button id="drop-saves" type="button">Erase them</button>
+</div>
+<h2>How to play</h2>
+<pre>CUSTOMERS WAIT AT THE BAKERY COUNTER.
+EACH ORDER TAKES SOME MINUTES, AND
+EACH CUSTOMER LEAVES AT A SET TIME.
+PICK WHO TO SERVE NEXT (1-N). SERVE
+ALL BEFORE ANYONE WALKS OUT.</pre>
+<h2>Levels and passwords</h2>
+<p>There are 20 levels, each harder than the last, and 3 lives per sitting. A 9-letter password is shown before every level and on game over. It stores your level and score, so no disk is needed.</p>
+<p>On the title screen press <strong>N</strong> for a new game, <strong>P</strong> to type a password, or <strong>Q</strong> to quit. During a level, <strong>Q</strong> gives up and returns to the title.</p>
+<h2>Keyboard</h2>
+<p>Type as you would on a C64. The arrow keys are the cursor keys. <kbd>Esc</kbd> is RUN/STOP, <kbd>Backspace</kbd> is DEL, <kbd>Alt</kbd> is the Commodore key and <kbd>Page Up</kbd> is RESTORE.</p>
+<h2>Controller</h2>
+<p id="pad-state" role="status"></p>
+<p>Back (Select, Share) switches between playing and typing. When typing, the D-pad picks a key on the on-screen keyboard, A presses it, B is DEL, X is Space, Y is SHIFT and Start is RETURN. </p>
+<details>
+<summary>Buttons, and how to change them</summary>
+<table><tbody id="binds"></tbody></table>
+<p><button id="pad-reset" type="button" hidden>Back to the original buttons</button></p>
+</details>
+</main>
+<footer>Runs in a small C64 emulator inside this page.</footer>
+<script>window.PROGRAM = {"pad":{"a":"SPACE","b":"RETURN","start":"N","lt":"Q","rt":"P"},"joystick":false,"chords":false,"typing":true,"first":"N","id":"games/rolling-pin-rush","name":"rolling-pin-rush","file":"ROLLING-PIN-RUSH","disk":[[336,"EQoBCCcIAQCPIFJPTExJTkcgUElOIFJVU0ggLSBDNjQgQkFTSUMgVjIAOQgCAElEsjM4NjqJIDIwMDAAVQhkAE6yM6q1KExWrTUpOosgTrE2IKcgTrI2AIIIaQCBIEmyMSCkIE46VChJKbIxqqVSKDUpOk8oSSmySTpTKEkpsjA6giBJALsIbgCBIEmyTiCkIDIgqSCrMTpKsjGqpVIoSSk6WLJPKEkpOk8oSSmyTyhKKTpPKEopslg6giBJAPYIcwBDsjA6gSBJsjEgpCBOOkOyQ6pUKE8oSSkpOkQoTyhJKSmyQ6qlUigzq7UoTFatMTApKTqCIEkA/gh4AEOyMA=="],[338,"EQytMTYpOoIgSQA6EZwTQ7JMVqw3qlNDrDOqSUSsMTE6Q7JDqzQwOTastShDrTQwOTYpOlYoNimytShDrTI1Nik6Q7JDqzI1NqxWKDYpAFoRoRNWKDcpsrUoQ60xNik6Vig4KbJDqzE2rFYoNykAiRGmE1BXJLIiIjpQsjA6gSBJsjAgpCA4OlCyKFYoSSmqSUSqSaw1qlApryAxNQCnEbATUFckslBXJKrKKEEkLFCqMSwxKTqCIEk6jgC/EXAXQkSyMTqLIMMoUSQps7E5IKcgjgDbEXoXQkSyMDpQsjA6gSBJsjAgpCA4OkOyqzEAChKEF4EgSrIwIKQgMTU6iw=="],[340,"EQ5SRVNTIEEgS0VZIjqBIERasjEgpCAzMDA6giBEWjqNIDExMDAAUQ9HCY0gNTAwMDqNIDEwMDA6mSAiQ09OVElOVUUgQU5ZIFRJTUUgV0lUSDoiOpk6mSAiICAiO1BXJACHD1YJmTqZICJQUkVTUyBBIEtFWSI6gSBEWrIxIKQgNjAwOoIgRFo6jSAxMTAwOokgMjEwMACtD8QJU0OyU0OqTFasMTA6iyBTQ7E2NTAwMCCnIFNDsjY1MDAwAOkPzgmZOpkgIkxFVkVMIENMRUFSISBQUkVTUyBBIEtFWSI6gSBEWrIxIKQgMzAwOoIgRFo6jSAxMTAwAAUQ0wlMVg=="],[342,"ERA9TkVXIEdBTUUgIFA9UEFTU1dPUkQgIFE9UVVJVCIAOw2OCI0gMTEwMDqLIEsksiJOIiCnIExWsjE6U0OyMDqJIDIzMDAAVQ2YCIsgSySyIlEiIKcgmSDHKDE0Nyk6gABqDaIIiyBLJLOxIlAiIKcgMjE5MACTDawIUSSyIiI6lyAxOTgsMDqFICJQQVNTV09SRCI7USQ6jSA2MDAwAM4NtgiLIEJEsjEgpyBNJLIiVEhBVCBQQVNTV09SRCBJUyBOT1QgVkFMSUQiOo0gMTIwMDqJIDIxMDAA4A38CExJsjM6WLK7KKtUSSkABQ4GCY0gNTAwMDqNIDEwMDA6mQ=="],[344,"ERIiO0xWOyIgTElWRVMiO0xJOyIgU0NPUkUiO1NDAB4L/AOZOo4AKgtMBJcgMTk4LDAAQgtWBKEgSyQ6iyBLJLIiIiCnIDExMTAASAtgBI4AZwuwBJk6mSBNJDqBIERasjEgpCA5MDA6giBEWjqOAJoL0AeXIDUzMjgwLDA6lyA1MzI4MSwwOpcgNjQ2LDE6lyA2NTAsMTI4OliyuyirVEkpANIL2geGIFYoOCk6QSSyIkJDREZHSEpLTE1OUFJTVFgiOlRUJLIiUk9MTElORyBQSU4gUlVTSCIA6AvkB5YgpVIoTimytSi7KDEprE4pAAIM7geGIFQoNiksRCg2KQ=="],[346,"ERQASAl9AJkgIkNMT0NLIjtDOoEgSbIxIKQgTjqLIFMoSSmyMCCnIJkgSTsiOiBUQUtFUyI7VChJKTsiIExFQVZFUyBBVCI7RChJKQBQCYIAgiBJAGMJhACNIDkzMDqLIFFUIKcgjgCBCYcAS7LFKEskKTqLIEuzMSCwIEuxTiCnIDEzMgCSCYkAiyBTKEspIKcgMTMyAMcJjABDskOqVChLKTpTKEspsjE6iyBDsUQoSykgpyCZICJUT08gU0xPVyBGT1IgIjtLOo4A6AmRAEayMTqBIEmyMSCkIE46iyBTKEkpsjAgpyBGsjAAGAqWAIIgSTqLIEYgpyBXTrIxOg=="],[348,"APggyihRJCxJqjEsMSmyyihBJCxKqjEsMSkgpyBDskoAIxKOF4IgSjqLIEOzMCCnIEJEsjE6Q7IwAEUSmBdWKEkpsihDq0lEq0msNatQKa8gMTU6ULJDOoIgSQB8EqIXTFayVigwKawxNqpWKDEpOlNDslYoMimsNDA5NqpWKDMprDI1NqpWKDQprDE2qlYoNSkApRKsF0OyTFasN6pTQ6wzqklErDExOkOyQ6s0MDk2rLUoQ600MDk2KQDaErYXiyBDs7FWKDYprDI1NqpWKDcprDE2qlYoOCkgsCBMVrMxILAgTFaxMjAgpyBCRLIxAOASwBeOAAAAIKQgMTU6iw=="],[350,"EQKyTFaqMTqLIExWs7IyMCCnIDIzMTAAPBDYCUxWsjIwOo0gNTAwMDqNIDEwMDA6mSAiKioqIFlPVSBNQVNURVJFRCBJVCEgKioqIjqZAGYQ4gmZICJGSU5BTCBTQ09SRSI7U0M6mSAiUEFTU1dPUkQ6ICI7UFckAJwQ7AmZOpkgIlBSRVNTIEEgS0VZIjqBIERasjEgpCA5MDA6giBEWjqNIDExMDA6iSAyMTAwAMMQiBNWKDApsrUoTFatMTYpOlYoMSmyTFarMTasVigwKTpUslNDAPYQkhOBIEmyNSCkIDIgqSCrMTpWKEkpslSrMTastShUrTE2KTpUsrUoVA=="],[352,"EQQgIlBBU1NXT1JEOiAiO1BXJAAsDhAJmTqZICJQUkVTUyBBIEtFWSAoUT1USVRMRSkiOo0gMTEwMABADhoJiyBLJLIiUSIgpyAyMTAwAGsOJAlXTrIwOlFUsjA6jSAxMDAwOpcgMTk4LDA6jSAxMDA6lyA2NDYsMQB9Di4JiyBXTrIxIKcgMjUwMACXDjgJTEmyTEmrMTqLIExJsjAgpyAyMzcwANwOOgmZOpkgIk5PVCBUSElTIFRJTUUuIFBSRVNTIEEgS0VZIjqBIERasjEgpCAzMDA6giBEWjqNIDExMDA6iSAyMzEwABYPQgmZOpkgIkdBTUUgT1ZFUi4gUA=="],[354,"EQYsTyg2KSxTKDYpABUMNAiZIMcoMTQ3KTtUVCQ6mQBDDD4ImSAiQ1VTVE9NRVJTIFdBSVQgQVQgVEhFIEJBS0VSWSBDT1VOVEVSLiIAbgxACJkgIkVBQ0ggT1JERVIgVEFLRVMgU09NRSBNSU5VVEVTLCBBTkQiAJoMQgiZICJFQUNIIENVU1RPTUVSIExFQVZFUyBBVCBBIFNFVCBUSU1FLiIAxgxECJkgIlBJQ0sgV0hPIFRPIFNFUlZFIE5FWFQgKDEtTikuIFNFUlZFIgDrDEYImSAiQUxMIEJFRk9SRSBBTllPTkUgV0FMS1MgT1VULiIAFA2ECJk6mSAiTg=="],[356,"EQiZICJFVkVSWU9ORSBMRUFWRVMgSEFQUFkhIjqOACIKmwCJIDEyNQAtCoQDUVSyMDqOAFQKjgNRJLIiIjqXIDE5OCwwOoUgUSQ6iyBRJLIiUSIgpyBRVLIxAIUKjwOBIFpasjEgpCDDKFEkKTqLIFpaszEwIK8gyihRJCxaWiwxKbOxIkUiIKcgggCZCpADQbLFKMgoUSQsWlqrMSkpAJ8KmAOOAKsKogOXIDE5OCwwAMIKowOhIEskOosgSySyIiIgpyA5MzEA1gqkA4sgSySyIlEiIKcgUVSyMQDcCqUDjgDtCugDmSDHKDE0Nyk7VFQkABYL8gOZICJMRVZFTBIBQQAV//8fFf//HxX//x8V//8fFf//HxX//x8V//8fFf//HxX//x8V//8fFf//HxX//x8V//8fFf//HxX//x8V//8fCqqqChH8/wcT//8HE///BxP//wcT//8HE///BxP//wcS//8DEv//AxL//wMS//8DEv//AxL//wMR//8BEf//ARH//wER//8BEf//AVJPTExJTkctUElOLVJVU0igoDAxoDJBoKCgoAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/4IRAFJPTExJTkctUElOLVJVU0gAAAAAAAAAAAALAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"]]};</script>
+<script src="../_web/c64.js"></script>
+<script src="../_web/drive.js"></script>
+<script src="../_web/roms.js"></script>
+<script src="../_web/page.js"></script>
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Frog Leap</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../_web/style.css">
+</head>
+<body>
+<header>
+<a class="back" href="../index.html">All games</a>
+<h1>Frog Leap</h1>
+<p class="lead">Frogs jump over each other and the jumped frog vanishes.</p>
+</header>
+<main>
+<div id="stage">
+<div id="view">
+<canvas id="screen" width="384" height="272" tabindex="0" aria-label="C64 screen"></canvas>
+<button id="play" type="button">Start</button>
+<div class="badge" id="loading" hidden>Loading</div>
+<div class="badge" id="paused" hidden>Paused</div>
+</div>
+<div id="keyboard" role="group" aria-label="C64 keyboard" hidden></div>
+</div>
+<div class="bar">
+<button id="pause" type="button" aria-pressed="false">Pause</button>
+<button id="fast" type="button" aria-pressed="false">Fast forward</button>
+<button id="reset" type="button">Restart</button>
+<button id="mute" type="button" aria-pressed="false">Sound is on</button>
+<button id="keys" type="button" aria-pressed="false">C64 keyboard</button>
+<button id="full" type="button">Full screen</button>
+<a class="button main" href="frog-leap.d64" download>Download disk image (.d64)</a>
+</div>
+<p id="note" role="status"></p>
+<div class="bar" id="saves" hidden>
+<span>This game saved files in this browser.</span>
+<button id="get-saves" type="button">Disk with your files</button>
+<button id="drop-saves" type="button">Erase them</button>
+</div>
+<h2>How to play</h2>
+<pre>FROGS (O) SIT ON LILY PADS. A FROG MAY
+JUMP OVER A NEIGHBOUR INTO AN EMPTY
+PAD TWO AWAY, REMOVING THE ONE JUMPED.
+TYPE THE PAD, THEN L OR R. LEAVE ONE.</pre>
+<h2>Levels and passwords</h2>
+<p>There are 20 levels, each harder than the last, and 3 lives per sitting. A 9-letter password is shown before every level and on game over. It stores your level and score, so no disk is needed.</p>
+<p>On the title screen press <strong>N</strong> for a new game, <strong>P</strong> to type a password, or <strong>Q</strong> to quit. During a level, <strong>Q</strong> gives up and returns to the title.</p>
+<h2>Keyboard</h2>
+<p>Type as you would on a C64. The arrow keys are the cursor keys. <kbd>Esc</kbd> is RUN/STOP, <kbd>Backspace</kbd> is DEL, <kbd>Alt</kbd> is the Commodore key and <kbd>Page Up</kbd> is RESTORE.</p>
+<h2>Controller</h2>
+<p id="pad-state" role="status"></p>
+<p>Back (Select, Share) switches between playing and typing. When typing, the D-pad picks a key on the on-screen keyboard, A presses it, B is DEL, X is Space, Y is SHIFT and Start is RETURN. </p>
+<details>
+<summary>Buttons, and how to change them</summary>
+<table><tbody id="binds"></tbody></table>
+<p><button id="pad-reset" type="button" hidden>Back to the original buttons</button></p>
+</details>
+</main>
+<footer>Runs in a small C64 emulator inside this page.</footer>
+<script>window.PROGRAM = {"pad":{"left":"L","right":"R","a":"RETURN","b":"SPACE","start":"N","lt":"Q","rt":"P"},"joystick":false,"chords":false,"typing":false,"first":"N","id":"games/frog-leap","name":"frog-leap","file":"FROG-LEAP","disk":[[336,"EQoBCCAIAQCPIEZST0cgTEVBUCAtIEM2NCBCQVNJQyBWMgAyCAIASUSyMjgyOokgMjAwMAB1CGQATrIxMKq1KExWrTMpOoEgSbIxIKQgTjpGKEkpsjA6giBJOkOyMaqlUihOKTpGKEMpsjE6S7IzqrUoTFatMikAsghmAIEgSrIxIKQgSzqBIFmyMSCkIDQwOlCyMaqlUihOKTpEsjGrMqylUigyKTpRslCqRDpXslCqMqxEAMgIaACLIFezMSCwIFexTiCnIDEwOADbCGkAiyBGKFApsjAgpyAxMDgADQlqAIsgRihRKbIwIK8gRihXKbIwIKcgRihQKbIwOkYoURELQkSyMTqLIMMoUSQps7E5IKcgjgAZE3oXQkSyMDpQsjA6gSBJsjAgpCA4OkOyqzEASBOEF4EgSrIwIKQgMTU6iyDKKFEkLEmqMSwxKbLKKEEkLEqqMSwxKSCnIEOySgBhE44XgiBKOosgQ7MwIKcgQkSyMTpDsjAAgxOYF1YoSSmyKEOrSUSrSaw1q1ApryAxNTpQskM6giBJALoTohdMVrJWKDAprDE2qlYoMSk6U0OyVigyKaw0MDk2qlYoMymsMjU2qlYoNCmsMTaqVig1KQDjE6wXQ7JMVqw3qlNDrDOqSUSsMTE6Q7JDqzQwOTastShDrTQwOTYpABgUthcRDM4JmTqZICJMRVZFTCBDTEVBUiEgUFJFU1MgQSBLRVkiOoEgRFqyMSCkIDMwMDqCIERaOo0gMTEwMABDEdMJTFayTFaqMTqLIExWs7IyMCCnIDIzMTAAehHYCUxWsjIwOo0gNTAwMDqNIDEwMDA6mSAiKioqIFlPVSBNQVNURVJFRCBJVCEgKioqIjqZAKQR4gmZICJGSU5BTCBTQ09SRSI7U0M6mSAiUEFTU1dPUkQ6ICI7UFckANoR7AmZOpkgIlBSRVNTIEEgS0VZIjqBIERasjEgpCA5MDA6giBEWjqNIDExMDA6iSAyMTAwAAESiBNWKDApsrUoTFatMTYp"],[340,"EQ4wOokgMjEwMAAMD/wITEmyMzpYsrsoq1RJKQAxDwYJjSA1MDAwOo0gMTAwMDqZICJQQVNTV09SRDogIjtQVyQAWA8QCZk6mSAiUFJFU1MgQSBLRVkgKFE9VElUTEUpIjqNIDExMDAAbA8aCYsgSySyIlEiIKcgMjEwMACpDyQJV06yMDpRVLIwOo0gMTAwMDqZICJTRVRUSU5HIFVQLi4uIjqXIDE5OCwwOo0gMTAwOpcgNjQ2LDEAuw8uCYsgV06yMSCnIDI1MDAA1Q84CUxJskxJqzE6iyBMSbIwIKcgMjM3MAAaEDoJmTqZICJOT1QgVEhJUyBUSU1FLiBQUg=="],[342,"ERBUSSkAKg3aB4YgVig4KTpBJLIiQkNERkdISktMTU5QUlNUWCI6VFQksiJGUk9HIExFQVAiAEAN5AeWIKVSKE4psrUouygxKaxOKQBMDe4HhiBGKDIwKQBfDTQImSDHKDE0Nyk7VFQkOpkAjg0+CJkgIkZST0dTIChPKSBTSVQgT04gTElMWSBQQURTLiBBIEZST0cgTUFZIgC6DUAImSAiSlVNUCBPVkVSIEEgTkVJR0hCT1VSIElOVE8gQU4gRU1QVFkiAOkNQgiZICJQQUQgVFdPIEFXQVksIFJFTU9WSU5HIFRIRSBPTkUgSlVNUEVELiIAFw5ECJkgIlRZUA=="],[344,"ERKyMSCkIE6rMjqLIEYoSSmyMSCvIEYoSaoxKbIxIK8gRihJqjIpsjAgpyBIsjEAUAuKAIsgRihJqjIpsjEgryBGKEmqMSmyMSCvIEYoSSmyMCCnIEiyMQBiC4wAgiBJOosgSCCnIDExMgCBC44AmSAiVEhFIEZST0dTIEFSRSBTVFVDSy4iOo4AjAuEA1FUsjA6jgCzC44DUSSyIiI6lyAxOTgsMDqFIFEkOosgUSSyIlEiIKcgUVSyMQDkC48DgSBaWrIxIKQgwyhRJCk6iyBaWrMxMCCvIMooUSQsWlosMSmzsSJFIiCnIIIA+AuQA0GyxSjIKFEkLFpaqzEpKQ=="],[346,"ERQpsjE6RihXKbIxOlmyNDAAGQlsAIIgWTqCIEoARAluAEeyMDqBIEmyMSCkIE46R7JHqkYoSSk6giBJOosgR7MyIKcgMTAwAG4JcACZOoEgSbIxIKQgTjqZIMooIi5PIixGKEkpqjEsMSk7OoIgSTqZAJsJcgCBIEmyMSCkIE46mSDJKMQoSSksMSk7OoIgSTqZICIgIEZST0dTIjtHAMEJdACZICJKVU1QIEZST00gUEFEIjs6jSA5MTA6iyBRVCCnII4A3gl2AFCytShBKTqLIFCzMSCwIFCxTiCnIDExNgD9CXgAmSAiTCBPUiBSIjs6jSA5MzA6iyBRVCCnIAA6iyBDs7FWKDYprDI1NqpWKDcprDE2qlYoOCkgsCBMVrMxILAgTFaxMjAgpyBCRLIxAB4UwBeOAAAAIKQgMTU6iyDKKFEkLEmqMSwxKbLKKEEkLEqqMSwxKSCnIEOySgBhE44XgiBKOosgQ7MwIKcgQkSyMTpDsjAAgxOYF1YoSSmyKEOrSUSrSaw1q1ApryAxNTpQskM6giBJALoTohdMVrJWKDAprDE2qlYoMSk6U0OyVigyKaw0MDk2qlYoMymsMjU2qlYoNCmsMTaqVig1KQDjE6wXQ7JMVqw3qlNDrDOqSUSsMTE6Q7JDqzQwOTastShDrTQwOTYpABgUthcRATpWKDEpskxWqzE2rFYoMCk6VLJTQwA0EpITgSBJsjUgpCAyIKkgqzE6VihJKbJUqzE2rLUoVK0xNik6VLK1KFStMTYpOoIgSQB4EpwTQ7JMVqw3qlNDrDOqSUSsMTE6Q7JDqzQwOTastShDrTQwOTYpOlYoNimytShDrTI1Nik6Q7JDqzI1NqxWKDYpAJgSoRNWKDcpsrUoQ60xNik6Vig4KbJDqzE2rFYoNykAxxKmE1BXJLIiIjpQsjA6gSBJsjAgpCA4OlCyKFYoSSmqSUSqSaw1qlApryAxNQDlErATUFckslBXJKrKKEEkLFCqMSwxKTqCIEk6jgD9EnAX"],[350,"EQJFU1MgQSBLRVkiOoEgRFqyMSCkIDMwMDqCIERaOo0gMTEwMDqJIDIzMTAAVBBCCZk6mSAiR0FNRSBPVkVSLiBQUkVTUyBBIEtFWSI6gSBEWrIxIKQgMzAwOoIgRFo6jSAxMTAwAI8QRwmNIDUwMDA6jSAxMDAwOpkgIkNPTlRJTlVFIEFOWSBUSU1FIFdJVEg6IjqZOpkgIiAgIjtQVyQAxRBWCZk6mSAiUFJFU1MgQSBLRVkiOoEgRFqyMSCkIDYwMDqCIERaOo0gMTEwMDqJIDIxMDAA6xDECVNDslNDqkxWrDEwOosgU0OxNjUwMDAgpyBTQ7I2NTAwMAAnEQ=="],[352,"EQRFIFRIRSBQQUQsIFRIRU4gTCBPUiBSLiBMRUFWRSBPTkUuIgBADoQImTqZICJOPU5FVyBHQU1FICBQPVBBU1NXT1JEICBRPVFVSVQiAGcOjgiNIDExMDA6iyBLJLIiTiIgpyBMVrIxOlNDsjA6iSAyMzAwAIEOmAiLIEsksiJRIiCnIJkgxygxNDcpOoAAlg6iCIsgSySzsSJQIiCnIDIxOTAAvw6sCFEksiIiOpcgMTk4LDA6hSAiUEFTU1dPUkQiO1EkOo0gNjAwMAD6DrYIiyBCRLIxIKcgTSSyIlRIQVQgUEFTU1dPUkQgSVMgTk9UIFZBTElEIjqNIDEyMA=="],[354,"EQYA/guYA44ACgyiA5cgMTk4LDAAIQyjA6EgSyQ6iyBLJLIiIiCnIDkzMQA1DKQDiyBLJLIiUSIgpyBRVLIxADsMpQOOAEwM6AOZIMcoMTQ3KTtUVCQAdQzyA5kgIkxFVkVMIjtMVjsiIExJVkVTIjtMSTsiIFNDT1JFIjtTQwB9DPwDmTqOAIkMTASXIDE5OCwwAKEMVgShIEskOosgSySyIiIgpyAxMTEwAKcMYASOAMYMsASZOpkgTSQ6gSBEWrIxIKQgOTAwOoIgRFo6jgD5DNAHlyA1MzI4MCwwOpcgNTMyODEsMDqXIDY0NiwxOpcgNjUwLDEyODpYsrsoqw=="],[356,"EQiOABUKegBEsjA6iyBLJLIiTCIgpyBEsqsxACgKfACLIEsksiJSIiCnIESyMQA4Cn4AiyBEsjAgpyAxMjAAbwqAAFGyUKpEOleyUKoyrEQ6iyBXszEgsCBXsU4gpyCZICJPRkYgVEhFIFJPVy4iOokgMTEyALEKggCLIEYoUCmyMSCvIEYoUSmyMSCvIEYoVymyMCCnIEYoUCmyMDpGKFEpsjA6RihXKbIxOkeyR6sxOokgMTM0AMgKhACZICJJTExFR0FMLiI6iSAxMTIA7gqGAIsgR7IxIKcgV06yMTqZICJPTkUgRlJPRyBMRUZUISI6jgAnC4gASLIwOoEgSRIBQQAV//8fFf//HxX//x8V//8fFf//HxX//x8V//8fFf//HxX//x8V//8fFf//HxX//x8V//8fFf//HxX//x8V//8fCKiiChH8/wcT//8HE///BxP//wcT//8HE///BxP//wcS//8DEv//AxL//wMS//8DEv//AxL//wMR//8BEf//ARH//wER//8BEf//AUZST0ctTEVBUKCgoKCgoKCgoDAxoDJBoKCgoAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/4IRAEZST0ctTEVBUKCgoKCgoKAAAAAAAAAAAAANAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"]]};</script>
+<script src="../_web/c64.js"></script>
+<script src="../_web/drive.js"></script>
+<script src="../_web/roms.js"></script>
+<script src="../_web/page.js"></script>
+</body>
+</html>

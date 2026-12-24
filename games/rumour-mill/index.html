@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rumour Mill</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../_web/style.css">
+</head>
+<body>
+<header>
+<a class="back" href="../index.html">All games</a>
+<h1>Rumour Mill</h1>
+<p class="lead">Spread good news through a village of gossips.</p>
+</header>
+<main>
+<div id="stage">
+<div id="view">
+<canvas id="screen" width="384" height="272" tabindex="0" aria-label="C64 screen"></canvas>
+<button id="play" type="button">Start</button>
+<div class="badge" id="loading" hidden>Loading</div>
+<div class="badge" id="paused" hidden>Paused</div>
+</div>
+<div id="keyboard" role="group" aria-label="C64 keyboard" hidden></div>
+</div>
+<div class="bar">
+<button id="pause" type="button" aria-pressed="false">Pause</button>
+<button id="fast" type="button" aria-pressed="false">Fast forward</button>
+<button id="reset" type="button">Restart</button>
+<button id="mute" type="button" aria-pressed="false">Sound is on</button>
+<button id="keys" type="button" aria-pressed="false">C64 keyboard</button>
+<button id="full" type="button">Full screen</button>
+<a class="button main" href="rumour-mill.d64" download>Download disk image (.d64)</a>
+</div>
+<p id="note" role="status"></p>
+<div class="bar" id="saves" hidden>
+<span>This game saved files in this browser.</span>
+<button id="get-saves" type="button">Disk with your files</button>
+<button id="drop-saves" type="button">Erase them</button>
+</div>
+<h2>How to play</h2>
+<pre>TEN VILLAGERS IN A CIRCLE, 0 TO 9.
+TELL ONE: THE NEWS HOPS ON BY THAT
+VILLAGER'S HABIT NUMBER, AGAIN AND
+AGAIN, UNTIL IT REACHES SOMEONE WHO
+KNOWS. INFORM EVERYONE.</pre>
+<h2>Levels and passwords</h2>
+<p>There are 20 levels, each harder than the last, and 3 lives per sitting. A 9-letter password is shown before every level and on game over. It stores your level and score, so no disk is needed.</p>
+<p>On the title screen press <strong>N</strong> for a new game, <strong>P</strong> to type a password, or <strong>Q</strong> to quit. During a level, <strong>Q</strong> gives up and returns to the title.</p>
+<h2>Keyboard</h2>
+<p>Type as you would on a C64. The arrow keys are the cursor keys. <kbd>Esc</kbd> is RUN/STOP, <kbd>Backspace</kbd> is DEL, <kbd>Alt</kbd> is the Commodore key and <kbd>Page Up</kbd> is RESTORE.</p>
+<h2>Controller</h2>
+<p id="pad-state" role="status"></p>
+<p>Back (Select, Share) switches between playing and typing. When typing, the D-pad picks a key on the on-screen keyboard, A presses it, B is DEL, X is Space, Y is SHIFT and Start is RETURN. </p>
+<details>
+<summary>Buttons, and how to change them</summary>
+<table><tbody id="binds"></tbody></table>
+<p><button id="pad-reset" type="button" hidden>Back to the original buttons</button></p>
+</details>
+</main>
+<footer>Runs in a small C64 emulator inside this page.</footer>
+<script>window.PROGRAM = {"pad":{"a":"SPACE","b":"RETURN","start":"N","lt":"Q","rt":"P"},"joystick":false,"chords":false,"typing":true,"first":"N","id":"games/rumour-mill","name":"rumour-mill","file":"RUMOUR-MILL","disk":[[336,"EQoBCCIIAQCPIFJVTU9VUiBNSUxMIC0gQzY0IEJBU0lDIFYyADQIAgBJRLIzNTg6iSAyMDAwAF8IZABOsjEwOoEgSbIwIKQgOTpIKEkpsjGqpVIoOSk6SyhJKbIwOoIgSQCTCGkAR7IwOoEgSbIwIKQgOTqLIEsoSSmyMCCnIEeyR6oxOksoSSmyMTpYskk6jSAyMDAAtQhuAIIgSTpUskeqNKu1KExWrTUpOosgVLNHIKcgVLJHANIIcwCBIEmyMCCkIDk6SyhJKbIwOoIgSTpDsjAAAAl4AJk6gSBJsjAgpCA5OpkgSTsiLSI7SChJKTs6iyBLKEkpIKcgmSAiKgAUsTIwIKcgQkSyMQD6EsAXjgAAACCkIDE1OosgyihRJCxJqjEsMSmyyihBJCxKqjEsMSkgpyBDskoAPRKOF4IgSjqLIEOzMCCnIEJEsjE6Q7IwAF8SmBdWKEkpsihDq0lEq0msNatQKa8gMTU6ULJDOoIgSQCWEqIXTFayVigwKawxNqpWKDEpOlNDslYoMimsNDA5NqpWKDMprDI1NqpWKDQprDE2qlYoNSkAvxKsF0OyTFasN6pTQ6wzqklErDExOkOyQ6s0MDk2rLUoQ600MDk2KQD0ErYXiyBDs7FWKDYprDI1NqpWKDcprDE2qlYoOCkgsCBMVrMxILAgTFYRDKsxOlYoSSmyVKsxNqy1KFStMTYpOlSytShUrTE2KTqCIEkAVBGcE0OyTFasN6pTQ6wzqklErDExOkOyQ6s0MDk2rLUoQ600MDk2KTpWKDYpsrUoQ60yNTYpOkOyQ6syNTasVig2KQB0EaETVig3KbK1KEOtMTYpOlYoOCmyQ6sxNqxWKDcpAKMRphNQVySyIiI6ULIwOoEgSbIwIKQgODpQsihWKEkpqklEqkmsNapQKa8gMTUAwRGwE1BXJLJQVySqyihBJCxQqjEsMSk6giBJOo4A2RFwF0JEsjE6iyDDKFEkKbOxOSCnII4A9RF6F0JEsjA6ULIwOoEgSbIw"],[340,"EQ4yMzEwADAPQgmZOpkgIkdBTUUgT1ZFUi4gUFJFU1MgQSBLRVkiOoEgRFqyMSCkIDMwMDqCIERaOo0gMTEwMABrD0cJjSA1MDAwOo0gMTAwMDqZICJDT05USU5VRSBBTlkgVElNRSBXSVRIOiI6mTqZICIgICI7UFckAKEPVgmZOpkgIlBSRVNTIEEgS0VZIjqBIERasjEgpCA2MDA6giBEWjqNIDExMDA6iSAyMTAwAMcPxAlTQ7JTQ6pMVqwxMDqLIFNDsTY1MDAwIKcgU0OyNjUwMDAAAxDOCZk6mSAiTEVWRUwgQ0xFQVIhIFBSRVNTIEEgS0VZIjqBIERasg=="],[342,"ERBGT1JNIEVWRVJZT05FLiIALg2ECJk6mSAiTj1ORVcgR0FNRSAgUD1QQVNTV09SRCAgUT1RVUlUIgBVDY4IjSAxMTAwOosgSySyIk4iIKcgTFayMTpTQ7IwOokgMjMwMABvDZgIiyBLJLIiUSIgpyCZIMcoMTQ3KTqAAIQNogiLIEsks7EiUCIgpyAyMTkwAK0NrAhRJLIiIjqXIDE5OCwwOoUgIlBBU1NXT1JEIjtRJDqNIDYwMDAA6A22CIsgQkSyMSCnIE0ksiJUSEFUIFBBU1NXT1JEIElTIE5PVCBWQUxJRCI6jSAxMjAwOokgMjEwMAD6DfwITEmyMzpYsg=="],[344,"ERIgSySyIlEiIKcgUVSyMQAOC6UDjgAfC+gDmSDHKDE0Nyk7VFQkAEgL8gOZICJMRVZFTCI7TFY7IiBMSVZFUyI7TEk7IiBTQ09SRSI7U0MAUAv8A5k6jgBcC0wElyAxOTgsMAB0C1YEoSBLJDqLIEsksiIiIKcgMTExMAB6C2AEjgCZC7AEmTqZIE0kOoEgRFqyMSCkIDkwMDqCIERaOo4AzAvQB5cgNTMyODAsMDqXIDUzMjgxLDA6lyA2NDYsMTqXIDY1MCwxMjg6WLK7KKtUSSkA/wvaB4YgVig4KTpBJLIiQkNERkdISktMTU5QUlNUWCI6VFQksiJSVU1PVQ=="],[346,"ERQiOwAlCX0AmSAiICI7OoIgSTqZOpkgIldISVNQRVJTIExFRlQiO1QAOAmCAI0gOTMwOosgUVQgpyCOAFwJhwBYssUoSyQpOosgSySzIjAiILAgSySxIjkiIKcgMTMwAIcJjACLIEsoWCkgpyCZICJUSEVZIEhFQVJEIEFMUkVBRFkuIjqJIDEzMAC5CZEASyhYKbIxOo0gMjAwOlSyVKsxOkOyMDqBIEmyMCCkIDk6Q7JDqksoSSk6giBJAOoJlgCLIEOyMTAgpyBXTrIxOpkgIlRIRSBXSE9MRSBWSUxMQUdFIEtOT1dTISI6jgD6CZsAiyBUsTAgpyAxMjAAFg=="],[348,"EQEgpCA4OkOyqzEAJBKEF4EgSrIwIKQgMTU6iyDKKFEkLEmqMSwxKbLKKEEkLEqqMSwxKSCnIEOySgA9Eo4XgiBKOosgQ7MwIKcgQkSyMTpDsjAAXxKYF1YoSSmyKEOrSUSrSaw1q1ApryAxNTpQskM6giBJAJYSohdMVrJWKDAprDE2qlYoMSk6U0OyVigyKaw0MDk2qlYoMymsMjU2qlYoNCmsMTaqVig1KQC/EqwXQ7JMVqw3qlNDrDOqSUSsMTE6Q7JDqzQwOTastShDrTQwOTYpAPQStheLIEOzsVYoNimsMjU2qlYoNymsMTaqVig4KSCwIExWszEgsCBMVg=="],[350,"EQIxIKQgMzAwOoIgRFo6jSAxMTAwAB8Q0wlMVrJMVqoxOosgTFazsjIwIKcgMjMxMABWENgJTFayMjA6jSA1MDAwOo0gMTAwMDqZICIqKiogWU9VIE1BU1RFUkVEIElUISAqKioiOpkAgBDiCZkgIkZJTkFMIFNDT1JFIjtTQzqZICJQQVNTV09SRDogIjtQVyQAthDsCZk6mSAiUFJFU1MgQSBLRVkiOoEgRFqyMSCkIDkwMDqCIERaOo0gMTEwMDqJIDIxMDAA3RCIE1YoMCmytShMVq0xNik6VigxKbJMVqsxNqxWKDApOlSyU0MAEBGSE4EgSbI1IKQgMiCpIA=="],[352,"EQS7KKtUSSkAHw4GCY0gNTAwMDqNIDEwMDA6mSAiUEFTU1dPUkQ6ICI7UFckAEYOEAmZOpkgIlBSRVNTIEEgS0VZIChRPVRJVExFKSI6jSAxMTAwAFoOGgmLIEsksiJRIiCnIDIxMDAAhQ4kCVdOsjA6UVSyMDqNIDEwMDA6lyAxOTgsMDqNIDEwMDqXIDY0NiwxAJcOLgmLIFdOsjEgpyAyNTAwALEOOAlMSbJMSasxOosgTEmyMCCnIDIzNzAA9g46CZk6mSAiTk9UIFRISVMgVElNRS4gUFJFU1MgQSBLRVkiOoEgRFqyMSCkIDMwMDqCIERaOo0gMTEwMDqJIA=="],[354,"EQZSIE1JTEwiABUM5AeWIKVSKE4psrUouygxKaxOKQAlDO4HhiBIKDkpLEsoOSkAOAw0CJkgxygxNDcpO1RUJDqZAGMMPgiZICJURU4gVklMTEFHRVJTIElOIEEgQ0lSQ0xFLCAwIFRPIDkuIgCODEAImSAiVEVMTCBPTkU6IFRIRSBORVdTIEhPUFMgT04gQlkgVEhBVCIAuQxCCJkgIlZJTExBR0VSJ1MgSEFCSVQgTlVNQkVSLCBBR0FJTiBBTkQiAOUMRAiZICJBR0FJTiwgVU5USUwgSVQgUkVBQ0hFUyBTT01FT05FIFdITyIABQ1GCJkgIktOT1dTLiBJTg=="],[356,"EQgKoACZICJTT01FIE5FVkVSIEhFQVJELiI6jgAyCsgAWLJYqkgoWCk6iyBYsTkgpyBYslirMTAATgrNAIsgSyhYKbIwIKcgSyhYKbIxOokgMjAwAFQK0gCOAF8KhANRVLIwOo4AhgqOA1EksiIiOpcgMTk4LDA6hSBRJDqLIFEksiJRIiCnIFFUsjEAtwqPA4EgWlqyMSCkIMMoUSQpOosgWlqzMTAgryDKKFEkLFpaLDEps7EiRSIgpyCCAMsKkANBssUoyChRJCxaWqsxKSkA0QqYA44A3QqiA5cgMTk4LDAA9AqjA6EgSyQ6iyBLJLIiIiCnIDkzMQAIC6QDixIBQQAV//8fFf//HxX//x8V//8fFf//HxX//x8V//8fFf//HxX//x8V//8fFf//HxX//x8V//8fFf//HxX//x8V//8fCaiqChH8/wcT//8HE///BxP//wcT//8HE///BxP//wcS//8DEv//AxL//wMS//8DEv//AxL//wMR//8BEf//ARH//wER//8BEf//AVJVTU9VUi1NSUxMoKCgoKCgoDAxoDJBoKCgoAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/4IRAFJVTU9VUi1NSUxMoKCgoKAAAAAAAAAAAAAMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"]]};</script>
+<script src="../_web/c64.js"></script>
+<script src="../_web/drive.js"></script>
+<script src="../_web/roms.js"></script>
+<script src="../_web/page.js"></script>
+</body>
+</html>

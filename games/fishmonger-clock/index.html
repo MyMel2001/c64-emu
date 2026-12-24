@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fishmonger Clock</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../_web/style.css">
+</head>
+<body>
+<header>
+<a class="back" href="../index.html">All games</a>
+<h1>Fishmonger Clock</h1>
+<p class="lead">Sell fish before they spoil, but price jumps by the hour.</p>
+</header>
+<main>
+<div id="stage">
+<div id="view">
+<canvas id="screen" width="384" height="272" tabindex="0" aria-label="C64 screen"></canvas>
+<button id="play" type="button">Start</button>
+<div class="badge" id="loading" hidden>Loading</div>
+<div class="badge" id="paused" hidden>Paused</div>
+</div>
+<div id="keyboard" role="group" aria-label="C64 keyboard" hidden></div>
+</div>
+<div class="bar">
+<button id="pause" type="button" aria-pressed="false">Pause</button>
+<button id="fast" type="button" aria-pressed="false">Fast forward</button>
+<button id="reset" type="button">Restart</button>
+<button id="mute" type="button" aria-pressed="false">Sound is on</button>
+<button id="keys" type="button" aria-pressed="false">C64 keyboard</button>
+<button id="full" type="button">Full screen</button>
+<a class="button main" href="fishmonger-clock.d64" download>Download disk image (.d64)</a>
+</div>
+<p id="note" role="status"></p>
+<div class="bar" id="saves" hidden>
+<span>This game saved files in this browser.</span>
+<button id="get-saves" type="button">Disk with your files</button>
+<button id="drop-saves" type="button">Erase them</button>
+</div>
+<h2>How to play</h2>
+<pre>EACH HOUR PRESS S TO SELL UP TO 5 FISH
+AT THIS HOUR'S PRICE, OR W TO WAIT.
+THE PRICES STILL TO COME ARE SHOWN. ONE
+MORE FISH GOES OFF EVERY HOUR. EARN
+ENOUGH BEFORE CLOSING.</pre>
+<h2>Levels and passwords</h2>
+<p>There are 20 levels, each harder than the last, and 3 lives per sitting. A 9-letter password is shown before every level and on game over. It stores your level and score, so no disk is needed.</p>
+<p>On the title screen press <strong>N</strong> for a new game, <strong>P</strong> to type a password, or <strong>Q</strong> to quit. During a level, <strong>Q</strong> gives up and returns to the title.</p>
+<h2>Keyboard</h2>
+<p>Type as you would on a C64. The arrow keys are the cursor keys. <kbd>Esc</kbd> is RUN/STOP, <kbd>Backspace</kbd> is DEL, <kbd>Alt</kbd> is the Commodore key and <kbd>Page Up</kbd> is RESTORE.</p>
+<h2>Controller</h2>
+<p id="pad-state" role="status"></p>
+<p>Back (Select, Share) switches between playing and typing. When typing, the D-pad picks a key on the on-screen keyboard, A presses it, B is DEL, X is Space, Y is SHIFT and Start is RETURN. </p>
+<details>
+<summary>Buttons, and how to change them</summary>
+<table><tbody id="binds"></tbody></table>
+<p><button id="pad-reset" type="button" hidden>Back to the original buttons</button></p>
+</details>
+</main>
+<footer>Runs in a small C64 emulator inside this page.</footer>
+<script>window.PROGRAM = {"pad":{"up":"W","down":"S","a":"RETURN","b":"SPACE","start":"N","lt":"Q","rt":"P"},"joystick":false,"chords":false,"typing":false,"first":"N","id":"games/fishmonger-clock","name":"fishmonger-clock","file":"FISHMONGER-CLOCK","disk":[[336,"EQoBCCcIAQCPIEZJU0hNT05HRVIgQ0xPQ0sgLSBDNjQgQkFTSUMgVjIAOQgCAElEsjQwNzqJIDIwMDAAYAhkAE6yOKq1KExWrTQpOkayMjA6RbIwOlGyMjCqTFasNTpUsjEAgghmAEIoMCmyMDqBIEqyMSCkIDU6QihKKbKrOTk6giBKAKkIaQCBIEmyMSCkIE46UChJKbIxqqVSKDaqtShMVq01KSk6giBJAN0IagCBIEmyMSCkIE46gSBKsjUgpCAxIKkgqzE6WLIyNqtJqzWsSjqLIFixNSCnIFiyNQAfCWsAiyBYsTAgryBCKEqrMSmxsjAgpyCLIEIoSqsxKQB7MymsMjU2qlYoNCmsMTaqVig1KQAmE6wXQ7JMVqw3qlNDrDOqSUSsMTE6Q7JDqzQwOTastShDrTQwOTYpAFsTtheLIEOzsVYoNimsMjU2qlYoNymsMTaqVig4KSCwIExWszEgsCBMVrEyMCCnIEJEsjEAYRPAF44AAAAgpCAxNTqLIMooUSQsSaoxLDEpssooQSQsSqoxLDEpIKcgQ7JKAKQSjheCIEo6iyBDszAgpyBCRLIxOkOyMADGEpgXVihJKbIoQ6tJRKtJrDWrUCmvIDE1OlCyQzqCIEkA/RKiF0xWslYoMCmsMTaqVigxKTpTQ7JWKDIprDQwOTaqVigRDJkgIlBSRVNTIEEgS0VZIjqBIERasjEgpCA5MDA6giBEWjqNIDExMDA6iSAyMTAwAEQRiBNWKDApsrUoTFatMTYpOlYoMSmyTFarMTasVigwKTpUslNDAHcRkhOBIEmyNSCkIDIgqSCrMTpWKEkpslSrMTastShUrTE2KTpUsrUoVK0xNik6giBJALsRnBNDskxWrDeqU0OsM6pJRKwxMTpDskOrNDA5Nqy1KEOtNDA5Nik6Vig2KbK1KEOtMjU2KTpDskOrMjU2rFYoNikA2xGhE1YoNymytShDrTE2KTpWKDgpskOrMTasVig3KQAKEqYTUFcksiIiOlCyMDqB"],[340,"EQ4gV06yMSCnIDI1MDAAGA84CUxJskxJqzE6iyBMSbIwIKcgMjM3MABdDzoJmTqZICJOT1QgVEhJUyBUSU1FLiBQUkVTUyBBIEtFWSI6gSBEWrIxIKQgMzAwOoIgRFo6jSAxMTAwOokgMjMxMACXD0IJmTqZICJHQU1FIE9WRVIuIFBSRVNTIEEgS0VZIjqBIERasjEgpCAzMDA6giBEWjqNIDExMDAA0g9HCY0gNTAwMDqNIDEwMDA6mSAiQ09OVElOVUUgQU5ZIFRJTUUgV0lUSDoiOpk6mSAiICAiO1BXJAAIEFYJmTqZICJQUkVTUyBBIEtFWSI6gSBEWrIxIA=="],[342,"ERCZICJUSEUgUFJJQ0VTIFNUSUxMIFRPIENPTUUgQVJFIFNIT1dOLiBPTkUiAE0NRAiZICJNT1JFIEZJU0ggR09FUyBPRkYgRVZFUlkgSE9VUi4gRUFSTiIAbA1GCJkgIkVOT1VHSCBCRUZPUkUgQ0xPU0lORy4iAJUNhAiZOpkgIk49TkVXIEdBTUUgIFA9UEFTU1dPUkQgIFE9UVVJVCIAvA2OCI0gMTEwMDqLIEsksiJOIiCnIExWsjE6U0OyMDqJIDIzMDAA1g2YCIsgSySyIlEiIKcgmSDHKDE0Nyk6gADrDaIIiyBLJLOxIlAiIKcgMjE5MAAUDqwIUSSyIg=="],[344,"ERKvIMooUSQsWlosMSmzsSJFIiCnIIIAIwuQA0GyxSjIKFEkLFpaqzEpKQApC5gDjgA1C6IDlyAxOTgsMABMC6MDoSBLJDqLIEsksiIiIKcgOTMxAGALpAOLIEsksiJRIiCnIFFUsjEAZgulA44AdwvoA5kgxygxNDcpO1RUJACgC/IDmSAiTEVWRUwiO0xWOyIgTElWRVMiO0xJOyIgU0NPUkUiO1NDAKgL/AOZOo4AtAtMBJcgMTk4LDAAzAtWBKEgSyQ6iyBLJLIiIiCnIDExMTAA0gtgBI4A8QuwBJk6mSBNJDqBIERasjEgpCA5MDA6giBEWjqOACQM0AeXIA=="],[346,"ERSqWKxQKEkpsUIoSikgpyBCKEopskIoSqsxKapYrFAoSSkASQlsAIIgSixJOlGyMDqBIEqyMSCkIDU6iyBCKEopsVEgpyBRskIoSikAZAltAIIgSjpRsrUoUawoLjaqTFasLjAyKSkAlQluAJkgIkhPVVIiO1Q7Ii8iO047IiBGSVNIIjtGOyIgRUFSTkVEIjtFOyIvIjtRAL4JcACZICJQUklDRVM6Ijs6gSBJslQgpCBOOpkgUChJKTs6giBJOpkA0QlzAI0gOTMwOosgUVQgpyCOAPAJeACLIEsksiJTIiCnIFiyNTqLIEazNSCnIFiyRgAWCnoAiyBLJLIiUw=="],[348,"EQEgSbIwIKQgODpQsihWKEkpqklEqkmsNapQKa8gMTUAKBKwE1BXJLJQVySqyihBJCxQqjEsMSk6giBJOo4AQBJwF0JEsjE6iyDDKFEkKbOxOSCnII4AXBJ6F0JEsjA6ULIwOoEgSbIwIKQgODpDsqsxAIsShBeBIEqyMCCkIDE1OosgyihRJCxJqjEsMSmyyihBJCxKqjEsMSkgpyBDskoApBKOF4IgSjqLIEOzMCCnIEJEsjE6Q7IwAMYSmBdWKEkpsihDq0lEq0msNatQKa8gMTU6ULJDOoIgSQD9EqIXTFayVigwKawxNqpWKDEpOlNDslYoMimsNDA5NqpWKA=="],[350,"EQKkIDYwMDqCIERaOo0gMTEwMDqJIDIxMDAALhDECVNDslNDqkxWrDEwOosgU0OxNjUwMDAgpyBTQ7I2NTAwMABqEM4JmTqZICJMRVZFTCBDTEVBUiEgUFJFU1MgQSBLRVkiOoEgRFqyMSCkIDMwMDqCIERaOo0gMTEwMACGENMJTFayTFaqMTqLIExWs7IyMCCnIDIzMTAAvRDYCUxWsjIwOo0gNTAwMDqNIDEwMDA6mSAiKioqIFlPVSBNQVNURVJFRCBJVCEgKioqIjqZAOcQ4gmZICJGSU5BTCBTQ09SRSI7U0M6mSAiUEFTU1dPUkQ6ICI7UFckAB0R7AmZOg=="],[352,"EQQiOpcgMTk4LDA6hSAiUEFTU1dPUkQiO1EkOo0gNjAwMABPDrYIiyBCRLIxIKcgTSSyIlRIQVQgUEFTU1dPUkQgSVMgTk9UIFZBTElEIjqNIDEyMDA6iSAyMTAwAGEO/AhMSbIzOliyuyirVEkpAIYOBgmNIDUwMDA6jSAxMDAwOpkgIlBBU1NXT1JEOiAiO1BXJACtDhAJmTqZICJQUkVTUyBBIEtFWSAoUT1USVRMRSkiOo0gMTEwMADBDhoJiyBLJLIiUSIgpyAyMTAwAOwOJAlXTrIwOlFUsjA6jSAxMDAwOpcgMTk4LDA6jSAxMDA6lyA2NDYsMQD+Di4Jiw=="],[354,"EQY1MzI4MCwwOpcgNTMyODEsMDqXIDY0NiwxOpcgNjUwLDEyODpYsrsoq1RJKQBcDNoHhiBWKDgpOkEksiJCQ0RGR0hKS0xNTlBSU1RYIjpUVCSyIkZJU0hNT05HRVIgQ0xPQ0siAHIM5AeWIKVSKE4psrUouygxKaxOKQCDDO4HhiBQKDE0KSxCKDUpAJYMNAiZIMcoMTQ3KTtUVCQ6mQDFDD4ImSAiRUFDSCBIT1VSIFBSRVNTIFMgVE8gU0VMTCBVUCBUTyA1IEZJU0giAPEMQAiZICJBVCBUSElTIEhPVVInUyBQUklDRSwgT1IgVyBUTyBXQUlULiIAIQ1CCA=="],[356,"EQgiIKcgRrJGq1g6RbJFqlisUChUKTqJIDEzMAAqCn0AiyBLJLOxIlciIKcgMTE1AEAKggBGskarMTqLIEazMCCnIEayMABuCocAiyBFsbJRIKcgV06yMTqZICJBIEdPT0QgREFZIEFUIE1BUktFVCEiOo4AhQqMAFSyVKoxOosgVLOyTiCnIDExMACsCpEAmSAiVEhFIEZJU0ggU1RJTksuIFlPVSBFQVJORUQiO0U6jgC3CoQDUVSyMDqOAN4KjgNRJLIiIjqXIDE5OCwwOoUgUSQ6iyBRJLIiUSIgpyBRVLIxAA8LjwOBIFpasjEgpCDDKFEkKTqLIFpaszEwIBIBQQAV//8fFf//HxX//x8V//8fFf//HxX//x8V//8fFf//HxX//x8V//8fFf//HxX//x8V//8fFf//HxX//x8V//8fCaiqChH8/wcT//8HE///BxP//wcT//8HE///BxP//wcS//8DEv//AxL//wMS//8DEv//AxL//wMR//8BEf//ARH//wER//8BEf//AUZJU0hNT05HRVItQ0xPQ0ugoDAxoDJBoKCgoAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/4IRAEZJU0hNT05HRVItQ0xPQ0sAAAAAAAAAAAAMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"]]};</script>
+<script src="../_web/c64.js"></script>
+<script src="../_web/drive.js"></script>
+<script src="../_web/roms.js"></script>
+<script src="../_web/page.js"></script>
+</body>
+</html>

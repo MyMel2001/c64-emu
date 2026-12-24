@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Night Sweep</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../_web/style.css">
+</head>
+<body>
+<header>
+<a class="back" href="../index.html">All games</a>
+<h1>Night Sweep</h1>
+<p class="lead">Only your cursor&#x27;s neighbours show numbers.</p>
+</header>
+<main>
+<div id="stage">
+<div id="view">
+<canvas id="screen" width="384" height="272" tabindex="0" aria-label="C64 screen"></canvas>
+<button id="play" type="button">Start</button>
+<div class="badge" id="loading" hidden>Loading</div>
+<div class="badge" id="paused" hidden>Paused</div>
+</div>
+<div id="keyboard" role="group" aria-label="C64 keyboard" hidden></div>
+</div>
+<div class="bar">
+<button id="pause" type="button" aria-pressed="false">Pause</button>
+<button id="fast" type="button" aria-pressed="false">Fast forward</button>
+<button id="reset" type="button">Restart</button>
+<button id="mute" type="button" aria-pressed="false">Sound is on</button>
+<button id="keys" type="button" aria-pressed="false">C64 keyboard</button>
+<button id="full" type="button">Full screen</button>
+<a class="button main" href="night-sweep.d64" download>Download disk image (.d64)</a>
+</div>
+<p id="note" role="status"></p>
+<div class="bar" id="saves" hidden>
+<span>This game saved files in this browser.</span>
+<button id="get-saves" type="button">Disk with your files</button>
+<button id="drop-saves" type="button">Erase them</button>
+</div>
+<h2>How to play</h2>
+<pre>WASD MOVES. SPACE DIGS. F FLAGS.
+NUMBERS COUNT MINES ALL AROUND.
+Q GIVES UP.</pre>
+<h2>Levels and passwords</h2>
+<p>There are 20 levels, each harder than the last, and 3 lives per sitting. An 8-letter password is shown before every level and on game over. It stores your level and score, so no disk is needed.</p>
+<p>On the title screen press <strong>N</strong> for a new game, <strong>P</strong> to type a password, or <strong>Q</strong> to quit. Between levels, <strong>Q</strong> returns to the title.</p>
+<h2>Keyboard</h2>
+<p>Type as you would on a C64. The arrow keys are the cursor keys. <kbd>Esc</kbd> is RUN/STOP, <kbd>Backspace</kbd> is DEL, <kbd>Alt</kbd> is the Commodore key and <kbd>Page Up</kbd> is RESTORE.</p>
+<h2>Controller</h2>
+<p id="pad-state" role="status"></p>
+<p>Back (Select, Share) switches between playing and typing. When typing, the D-pad picks a key on the on-screen keyboard, A presses it, B is DEL, X is Space, Y is SHIFT and Start is RETURN. </p>
+<details>
+<summary>Buttons, and how to change them</summary>
+<table><tbody id="binds"></tbody></table>
+<p><button id="pad-reset" type="button" hidden>Back to the original buttons</button></p>
+</details>
+</main>
+<footer>Runs in a small C64 emulator inside this page.</footer>
+<script>window.PROGRAM = {"pad":{"up":"W","left":"A","down":"S","right":"D","a":"SPACE","b":"RETURN","start":"N","x":"F","lt":"Q","rt":"P"},"joystick":false,"chords":false,"typing":false,"first":"N","id":"games/night-sweep","name":"night-sweep","file":"NIGHT-SWEEP","disk":[[336,"EQoBCCIIAQCPIE5JR0hUIFNXRUVQIC0gQzY0IEJBU0lDIFYyADgIAgBJRLI0ODpNRLIyOokgMjAwMABqCGQAV7IxMjpIsjEwOk6yV6xIOk2yOKpMVjpMsjA6iyBNRLIxIKcgTLIxOk2yTaozAIwIbgCBIEmyMCCkIE6rMTpHKEkpsjA6UyhJKbIwOoIgSQCaCHgAgSBLsjEgpCBNANMIggBQsrUouygxKaxOKTqLIEcoUCmyOSCwIFCyMCCwIFCyMSCwIFCyVyCwIFCyV6oxIKcgMTMwAOIIjABHKFApsjk6giBLACwJlgBDsjA6UrIwOlWyTqtNOo0gMTAwMDqXIBELQ0xFQVIhIjqNIDEyMDA6TFayTFaqMTqLIExWs7IyMCCnIDIzMTAARxPYCUxWsjIwOo0gNTAwMDqNIDEwMDA6mSAiKioqIFlPVSBNQVNURVJFRCBJVCEgKioqIjqZAHET4gmZICJGSU5BTCBTQ09SRSI7U0M6mSAiUEFTU1dPUkQ6ICI7UFckAKcT7AmZOpkgIlBSRVNTIEEgS0VZIjqBIERasjEgpCA5MDA6giBEWjqNIDExMDA6iSAyMTAwAM4TiBNWKDApsrUoTFatMTYpOlYoMSmyTFarMTasVigwKTpUslNDAAEUkhOBIEmyNSCkIDIgqSCrMTpWKEkpslQRDDAAGBGsCFEksiIiOpcgMTk4LDA6hSAiUEFTU1dPUkQiO1EkOo0gNjAwMABTEbYIiyBCRLIxIKcgTSSyIlRIQVQgUEFTU1dPUkQgSVMgTk9UIFZBTElEIjqNIDEyMDA6iSAyMTAwAGUR/AhMSbIzOliyuyirVEkpAIoRBgmNIDUwMDA6jSAxMDAwOpkgIlBBU1NXT1JEOiAiO1BXJACxERAJmTqZICJQUkVTUyBBIEtFWSAoUT1USVRMRSkiOo0gMTEwMADFERoJiyBLJLIiUSIgpyAyMTAwAOsRJAlXTrIwOo0gMTAwMDqXIDE5OCwwOo0gMTAwOpcgNjQ2LDEAAN0kLEqqMSwxKSCnIEOySgANFY4XgiBKOosgQ7MwIKcgQkSyMTpDsjAALxWYF1YoSSmyKEOrSUSrSaw1q1ApryAxNTpQskM6giBJAGYVohdMVrJWKDAprDE2qlYoMSk6U0OyVigyKaw0MDk2qlYoMymsMjU2qlYoNCmsMTaqVig1KQCNFawXQ7JMVqw3qlNDrDOqSUSsMTE6Q7JDqzI1Nqy1KEOtMjU2KQC5FbYXiyBDs7FWKDYprDE2qlYoNykgsCBMVrMxILAgTFaxMjAgpyBCRLIxAL8VwBeOAAAAMQD0FIQXgSBKsjAgpCAxNTqLIMooUSQsSaoxLDEpssooQREOgiBEWjqOAB4PFAWXIDc4MSxZOpcgNzgyLFg6lyA3ODMsMDqeIDY1NTIwOo4AUQ/QB5cgNTMyODAsMDqXIDUzMjgxLDA6lyA2NDYsMTqXIDY1MCwxMjg6WLK7KKtUSSkAeQ/VB0myMDpKsjA6ULIwOk+yMDpYsjA6WbIwOkOyMDpRsjA6S7IwAKwP2geGIFYoNyk6QSSyIkJDREZHSEpLTE1OUFJTVFgiOlRUJLIiTklHSFQgU1dFRVAiALYP5AeNIDkwMADJDzQImSDHKDE0Nyk7VFQkOpkA8g8+CJkgIldBU0QgTU9WRVMuIFNQQUNFIERJR1MuIEYgRkxBR1M="],[342,"ERA0qig1qlkprDQwqjE0qlgAEw3+AVCyNDY6S7IxMgAqDQgCiyBTKEkpsjIgpyBQsjY6S7I3AD4NEgKLIFMoSSmzsTEgpyA1NjAAYA0cAlCyNDiqRyhJKTpLsjE6iyBHKEkpsjAgpyBQsjMyAHgNJgKLIEcoSSmyOSCnIFCyNDI6S7IyALANKwKLIE1EsjIgryBHKEkpszkgpyCLILYoWKtDKbExILAgtihZq1IpsTEgpyBQsjQ1OkuyMTEAyA0wApcgTyxQOpcgT6o1NDI3MixLOo4A4Q1YAlmytShJrVcpOliySatZrFc6VrIwAAsOYgKBIERSsqsxIKQgMTqBIA=="],[344,"ERJBCyIBiyBMsTAgpyBMsjA6UyhJKbIyOo0gNTAwOliyMDpZsjIwOo0gMTMwMDqZICJCT09NISBMVUNLWSBZT1UuIjqJIDE2MABpCywBgSBJsjAgpCBOqzE6iyBHKEkpsjkgpyBTKEkpsjE6jSA1MDAAlQs2AYIgSTpNJLIiQk9PTSEiOliyMDpZsjIwOo0gMTMwMDqNIDEyMDA6jgCoC0ABVLIwOkEoMCmySTpKsjEAyAtKAUmyQShUKTpUslSqMTqLIFMoSSmyMSCnIDQwMAD4C1QBUyhJKbIxOlWyVasxOo0gNjAwOkcoSSmyVjqNIDUwMDqLIFaxMCCnIDQwMA=="],[346,"ERQ2NDYsMTI6mTqZOoEgWbIxIKQgSDqZIKMxNCk7Ii4uLi4uLi4uLi4uLiI6giBZADgJmwCXIDY0NiwxAGwJoABYsjA6WbIxODqNIDEzMDA6mSAiU0FGRSBMRUZUIjtVOyIgTUlORVMiO007IiAgIgCLCaoASbJSrFeqQzqNIDUwMDqXIE8swihPKaoxMjgArAm0AI0gMTEwMDpJslKsV6pDOo0gNTAwOkKyQzpFslIAxwm+AIsgSySyIlciIK8gUrEwIKcgUrJSqzEA5AnIAIsgSySyIlMiIK8gUrNIqzEgpyBSslKqMQD/CdIAiyBLJLIiQSIgryBDsTAgpyBDshEDqzE2rLUoVK0xNik6VLK1KFStMTYpOoIgSQBEFJwTQ7JMVqw3qlNDrDOqSUSsMTE6Q7JDqzI1Nqy1KEOtMjU2KTpWKDYpsrUoQ60xNik6Vig3KbJDqzE2rFYoNikAcxSmE1BXJLIiIjpQsjA6gSBJsjAgpCA3OlCyKFYoSSmqSUSqSaw1qlApryAxNQCRFLATUFckslBXJKrKKEEkLFCqMSwxKTqCIEk6jgCpFHAXQkSyMTqLIMMoUSQps7E4IKcgjgDFFHoXQkSyMDpQsjA6gSBJsjAgpCA3OkOyqzEA9BSEF4EgSrIwIKQgMTU6iyDKKFEkLEmqMSwxKbLKKEERAf0RLgmLIFdOsjEgpyAyNTAwADASOAlMSbJMSasxOosgTEmxMCCnIE0ksiJUUlkgQUdBSU4hIjqNIDEyMDA6iSAyMzEwAFISQgmNIDUwMDA6jSAxMDAwOpkgIkdBTUUgT1ZFUiI6mQB/EkwJmSAiQ09OVElOVUUgQU5ZIFRJTUUgV0lUSDoiOpk6mSAiICAiO1BXJAC1ElYJmTqZICJQUkVTUyBBIEtFWSI6gSBEWrIxIKQgNjAwOoIgRFo6jSAxMTAwOokgMjEwMADbEsQJU0OyU0OqTFasMTA6iyBTQ7E2NTAwMCCnIFNDsjY1MDAwABATzglNJLIiTEVWRUwg"],[350,"EQIuIgAaEEAImSAiTlVNQkVSUyBDT1VOVCBNSU5FUyBBTEwgQVJPVU5ELiIALhBCCJkgIlEgR0lWRVMgVVAuIgA0EEQImQBfEEYImSAiT05MWSBZT1VSIENVUlNPUidTIE5FSUdIQk9VUlMgU0hPVyIAcBBICJkgIk5VTUJFUlMuIgCZEIQImTqZICJOPU5FVyBHQU1FICBQPVBBU1NXT1JEICBRPVFVSVQiAMAQjgiNIDExMDA6iyBLJLIiTiIgpyBMVrIxOlNDsjA6iSAyMzAwANoQmAiLIEsksiJRIiCnIJkgxygxNDcpOoAA7xCiCIsgSySzsSJQIiCnIDIxOQ=="],[352,"EQREQ7KrMSCkIDE6QbJZqkRSOlqyWKpEQwBADmwCiyBBsbIwIK8gQbNIIK8gWrGyMCCvIFqzVyCnIIsgRyhBrFeqWimyOSCnIFayVqoxAFAOdgKCIERDOoIgRFI6jgBtDoQDhiBHKDEyMCksUygxMjApLEEoMjAwKTqOAH4O6AOZIMcoMTQ3KTtUVCQApw7yA5kgIkxFVkVMIjtMVjsiIExJVkVTIjtMSTsiIFNDT1JFIjtTQwCvDvwDmTqOALsOTASXIDE5OCwwANMOVgShIEskOosgSySyIiIgpyAxMTEwANkOYASOAPgOsASZOpkgTSQ6gSBEWrIxIKQgOTAwOg=="],[354,"EQYAIgxeAYEgRFKyqzEgpCAxOoEgREOyqzEgpCAxOkGyWapEUjpasliqREMAagxoAYsgQbGyMCCvIEGzSCCvIFqxsjAgryBas1cgpyCLIFMoQaxXqlopsjAgryBKszIwMCCnIEEoSimyQaxXqlo6SrJKqjEAeAxyAYIgREM6giBEUgCIDJABiyBUs0ogpyAzMzAA0QyaAYsgVbOyMCCnIFNDslNDqk2sNTpXTrIxOk0ksiJGSUVMRCBDTEVBUkVEISI6WLIwOlmyMjA6jSAxMzAwOo0gMTIwMDqOANsMpAGJIDE2MAAFDfQBWbK1KEmtVyk6WLJJq1msVzpPsjEwMg=="],[356,"EQhDqzEAHArcAIsgSySyIkQiIK8gQ7NXqzEgpyBDskOqMQAtCuYAiyBLJLIiUSIgpyCOADkK8ABJslKsV6pDAGQK+gCLIEsksiJGIiCvIFMoSSmzsTEgpyBTKEkpsjKrUyhJKTqNIDUwMACeCgQBiyBNRLIyIK8gKEKzsUMgsCBFs7FSKSCnIIEgSbIwIKQgTqsxOosgUyhJKbIxIKcgjSA1MDAAvwoJAYsgTUSyMiCvIChCs7FDILAgRbOxUikgpyCCIEkA5QoOAUmyUqxXqkM6iyBLJLOxIiAiILAgUyhJKbOxMCCnIDE3MAD5ChgBiyBHKEkps7E5IKcgMzIwABIBQQAV//8fFf//HxX//x8V//8fFf//HxX//x8V//8fFf//HxX//x8V//8fFf//HxX//x8V//8fFf//HxX//x8V//8fB6CiChH8/wcT//8HE///BxP//wcT//8HE///BxP//wcS//8DEv//AxL//wMS//8DEv//AxL//wMR//8BEf//ARH//wER//8BEf//AU5JR0hULVNXRUVQoKCgoKCgoDAxoDJBoKCgoAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/4IRAE5JR0hULVNXRUVQoKCgoKAAAAAAAAAAAAAOAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"]]};</script>
+<script src="../_web/c64.js"></script>
+<script src="../_web/drive.js"></script>
+<script src="../_web/roms.js"></script>
+<script src="../_web/page.js"></script>
+</body>
+</html>

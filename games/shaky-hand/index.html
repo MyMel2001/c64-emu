@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shaky Hand</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../_web/style.css">
+</head>
+<body>
+<header>
+<a class="back" href="../index.html">All games</a>
+<h1>Shaky Hand</h1>
+<p class="lead">Your aim wobbles after you lock each sight.</p>
+</header>
+<main>
+<div id="stage">
+<div id="view">
+<canvas id="screen" width="384" height="272" tabindex="0" aria-label="C64 screen"></canvas>
+<button id="play" type="button">Start</button>
+<div class="badge" id="loading" hidden>Loading</div>
+<div class="badge" id="paused" hidden>Paused</div>
+</div>
+<div id="keyboard" role="group" aria-label="C64 keyboard" hidden></div>
+</div>
+<div class="bar">
+<button id="pause" type="button" aria-pressed="false">Pause</button>
+<button id="fast" type="button" aria-pressed="false">Fast forward</button>
+<button id="reset" type="button">Restart</button>
+<button id="mute" type="button" aria-pressed="false">Sound is on</button>
+<button id="keys" type="button" aria-pressed="false">C64 keyboard</button>
+<button id="full" type="button">Full screen</button>
+<a class="button main" href="shaky-hand.d64" download>Download disk image (.d64)</a>
+</div>
+<p id="note" role="status"></p>
+<div class="bar" id="saves" hidden>
+<span>This game saved files in this browser.</span>
+<button id="get-saves" type="button">Disk with your files</button>
+<button id="drop-saves" type="button">Erase them</button>
+</div>
+<h2>How to play</h2>
+<pre>SPACE LOCKS ACROSS, THEN DOWN.
+RINGS SCORE 50 25 10 5.</pre>
+<h2>Levels and passwords</h2>
+<p>There are 20 levels, each harder than the last, and 3 lives per sitting. An 8-letter password is shown before every level and on game over. It stores your level and score, so no disk is needed.</p>
+<p>On the title screen press <strong>N</strong> for a new game, <strong>P</strong> to type a password, or <strong>Q</strong> to quit. Between levels, <strong>Q</strong> returns to the title.</p>
+<h2>Keyboard</h2>
+<p>Type as you would on a C64. The arrow keys are the cursor keys. <kbd>Esc</kbd> is RUN/STOP, <kbd>Backspace</kbd> is DEL, <kbd>Alt</kbd> is the Commodore key and <kbd>Page Up</kbd> is RESTORE.</p>
+<h2>Controller</h2>
+<p id="pad-state" role="status"></p>
+<p>Back (Select, Share) switches between playing and typing. When typing, the D-pad picks a key on the on-screen keyboard, A presses it, B is DEL, X is Space, Y is SHIFT and Start is RETURN. </p>
+<details>
+<summary>Buttons, and how to change them</summary>
+<table><tbody id="binds"></tbody></table>
+<p><button id="pad-reset" type="button" hidden>Back to the original buttons</button></p>
+</details>
+</main>
+<footer>Runs in a small C64 emulator inside this page.</footer>
+<script>window.PROGRAM = {"pad":{"a":"SPACE","b":"RETURN","start":"N","lt":"Q","rt":"P"},"joystick":false,"chords":false,"typing":true,"first":"N","id":"games/shaky-hand","name":"shaky-hand","file":"SHAKY-HAND","disk":[[336,"EQoBCCEIAQCPIFNIQUtZIEhBTkQgLSBDNjQgQkFTSUMgVjIAOAgCAElEsjEyMzpNRLIyOokgMjAwMABWCGQAR7I4MKpMVqw4OosgR7EyMTAgpyBHsjIxMACNCG4ATrIzqrUoR60zMik6U7IwOosgTUSyMSCnIEeyNTCqtShMVq0yKawxMDpTskc6TrJOqjMAlQh4AESyMQDCCIIAjSAxMDAwOliyMDpZsjY6jSAxMzAwOoEgWbKrNyCkIDc6mSCjMTIpOwD9CIwAgSBYsjEgpCAxNTqZIEMkKMUoyihSJCi2KFkpKSxYLDEpKSk7OoIgWDqZOoIgWTqXIDY0NiwxABELUFcksiIiOlCyMDqBIEmyMCCkIDc6ULIoVihJKapJRKpJrDWqUCmvIDE1ADITsBNQVySyUFckqsooQSQsUKoxLDEpOoIgSTqOAEoTcBdCRLIxOosgwyhRJCmzsTggpyCOAGYTehdCRLIwOlCyMDqBIEmyMCCkIDc6Q7KrMQCVE4QXgSBKsjAgpCAxNTqLIMooUSQsSaoxLDEpssooQSQsSqoxLDEpIKcgQ7JKAK4TjheCIEo6iyBDszAgpyBCRLIxOkOyMADQE5gXVihJKbIoQ6tJRKtJrDWrUCmvIDE1OlCyQzqCIEkABxSiF0xWslYoMCmsMTaqVigxKTpTQ7IRDEVSIjqZACARTAmZICJDT05USU5VRSBBTlkgVElNRSBXSVRIOiI6mTqZICIgICI7UFckAFYRVgmZOpkgIlBSRVNTIEEgS0VZIjqBIERasjEgpCA2MDA6giBEWjqNIDExMDA6iSAyMTAwAHwRxAlTQ7JTQ6pMVqwxMDqLIFNDsTY1MDAwIKcgU0OyNjUwMDAAsRHOCU0ksiJMRVZFTCBDTEVBUiEiOo0gMTIwMDpMVrJMVqoxOosgTFazsjIwIKcgMjMxMADoEdgJTFayMjA6jSA1MDAwOo0gMTAwMDqZICIqKiogWU9VIE1BU1RFUkVEIElUISAqKioiOpkAEhLi"],[340,"EQ5SIFlPVSBMT0NLIEVBQ0giABEPRgiZICJTSUdIVC4iADoPhAiZOpkgIk49TkVXIEdBTUUgIFA9UEFTU1dPUkQgIFE9UVVJVCIAYQ+OCI0gMTEwMDqLIEsksiJOIiCnIExWsjE6U0OyMDqJIDIzMDAAew+YCIsgSySyIlEiIKcgmSDHKDE0Nyk6gACQD6IIiyBLJLOxIlAiIKcgMjE5MAC5D6wIUSSyIiI6lyAxOTgsMDqFICJQQVNTV09SRCI7USQ6jSA2MDAwAPQPtgiLIEJEsjEgpyBNJLIiVEhBVCBQQVNTV09SRCBJUyBOT1QgVkFMSUQiOo0gMTIwMDqJIA=="],[342,"ERAyMjIxMTEwLDAwMTExMjIyMjIxMTEwMCwwMDAxMTExMTExMTEwMDAsMDAwMDAxMTExMTAwMDAwAD4N6AOZIMcoMTQ3KTtUVCQAZw3yA5kgIkxFVkVMIjtMVjsiIExJVkVTIjtMSTsiIFNDT1JFIjtTQwBvDfwDmTqOAHsNTASXIDE5OCwwAJMNVgShIEskOosgSySyIiIgpyAxMTEwAJkNYASOALgNsASZOpkgTSQ6gSBEWrIxIKQgOTAwOoIgRFo6jgDeDRQFlyA3ODEsWTqXIDc4MixYOpcgNzgzLDA6niA2NTUyMDqOABEO0AeXIDUzMjgwLDA6lyA1MzI4MQ=="],[344,"ERIps7I5IK8gtihCKbOyOSCnIJcgMTAyNKooMTOqQimsNDCqMTmqQSwyNDqXIDU1Mjk2qigxM6pCKaw0MKoxOapBLDEAVgtAAYsgTUSzsTEgpyBTslOqUDqJIDM0MABpC0oBiyBQs7JTIKcgU7JTq1AAlgtUAZkgxygxOSk6mTqZOpkgIlNDT1JFRCI7UDqBIFGyMSCkIDkwMDqCIFEAwwteAYsgTUSzsTEgryBTsbJHIKcgU0OyU0OqKE6rRCmsMjCqUzpXTrIxOo4A7gtoAYsgTUSyMSCvIFOyMCCnIFNDslNDqihOq0QprDIwqkc6V06yMTqOAAUMcgFEskSqMQ=="],[346,"ERQ2Cb4AmSDHKDE5KTqZOpkgIkRBUlQiO0Q7Ik9GIjtOOyIgIjs6iyBNRLIxIKcgmSAiTEVGVCI7UwBZCcMAiyBNRLOxMSCnIJkgIlNDT1JFIjtTOyJORUVEIjtHAG4JyABYsqs5OlayMTqXIDE5OCwwAJ0J0gCXIDEwMjSqNaw0MKoxOapYLDMyOliyWKpWOosgtihYKbGyOSCnIFayq1YA3gncAJcgMTAyNKo1rDQwqjE5qlgsMjI6gSBRsjEgpCA0MKtMVqwyOoIgUTqhIEskOosgSySzsSIgIiCnIDIxMADrCeYAWbKrOTpWsjEAHArwAJcgMTAyNKooMTOqWQB8VigyKaw0MDk2qlYoMymsMjU2qlYoNCmsMTaqVig1KQAuFKwXQ7JMVqw3qlNDrDOqSUSsMTE6Q7JDqzI1Nqy1KEOtMjU2KQBaFLYXiyBDs7FWKDYprDE2qlYoNykgsCBMVrMxILAgTFaxMjAgpyBCRLIxAGAUwBeOAAAAMQCVE4QXgSBKsjAgpCAxNTqLIMooUSQsSaoxLDEpssooQSQsSqoxLDEpIKcgQ7JKAK4TjheCIEo6iyBDszAgpyBCRLIxOkOyMADQE5gXVihJKbIoQ6tJRKtJrDWrUCmvIDE1OlCyQzqCIEkABxSiF0xWslYoMCmsMTaqVigxKTpTQ7IRAQmZICJGSU5BTCBTQ09SRSI7U0M6mSAiUEFTU1dPUkQ6ICI7UFckAEgS7AmZOpkgIlBSRVNTIEEgS0VZIjqBIERasjEgpCA5MDA6giBEWjqNIDExMDA6iSAyMTAwAG8SiBNWKDApsrUoTFatMTYpOlYoMSmyTFarMTasVigwKTpUslNDAKISkhOBIEmyNSCkIDIgqSCrMTpWKEkpslSrMTastShUrTE2KTpUsrUoVK0xNik6giBJAOUSnBNDskxWrDeqU0OsM6pJRKwxMTpDskOrMjU2rLUoQ60yNTYpOlYoNimytShDrTE2KTpWKDcpskOrMTasVig2KQAUE6YT"],[350,"EQIyMTAwAAYQ/AhMSbIzOliyuyirVEkpACsQBgmNIDUwMDA6jSAxMDAwOpkgIlBBU1NXT1JEOiAiO1BXJABSEBAJmTqZICJQUkVTUyBBIEtFWSAoUT1USVRMRSkiOo0gMTEwMABmEBoJiyBLJLIiUSIgpyAyMTAwAIwQJAlXTrIwOo0gMTAwMDqXIDE5OCwwOo0gMTAwOpcgNjQ2LDEAnhAuCYsgV06yMSCnIDI1MDAA0RA4CUxJskxJqzE6iyBMSbEwIKcgTSSyIlRSWSBBR0FJTiEiOo0gMTIwMDqJIDIzMTAA8xBCCY0gNTAwMDqNIDEwMDA6mSAiR0FNRSBPVg=="],[352,"EQQsMDqXIDY0NiwxOpcgNjUwLDEyODpYsrsoq1RJKQA5DtUHSbIwOkqyMDpQsjA6T7IwOliyMDpZsjA6Q7IwOlGyMDpLsjAAaw7aB4YgVig3KTpBJLIiQkNERkdISktMTU5QUlNUWCI6VFQksiJTSEFLWSBIQU5EIgB1DuQHjSA5MDAAiA40CJkgxygxNDcpO1RUJDqZAK8OPgiZICJTUEFDRSBMT0NLUyBBQ1JPU1MsIFRIRU4gRE9XTi4iAM8OQAiZICJSSU5HUyBTQ09SRSA1MCAyNSAxMCA1LiIA1Q5CCJkAAg9ECJkgIllPVVIgQUlNIFdPQkJMRVMgQUZURQ=="],[354,"EQY6iyBEs7JOIKcgMTMwACQMfAFNJLIiT1VUIE9GIERBUlRTIjqNIDEyMDA6jgByDIQDhiBDJCg0KSxSJCg3KTpDJCgwKbIiICI6QyQoMSmyxygxNTEpqiIuIjpDJCgyKbLHKDMwKaoiKyI6QyQoMymyxygxNTgpqiIqIgChDIUDQyQoNCmyxygyOCmqxygyMDkpOoEgSbIwIKQgNzqHIFIkKEkpOoIgSTqOAOcMtgODIDExMjIzMzQ0NDMzMjIxMSwxMTIyMzMzNDMzMzIyMTEsMTEyMjIzMzMzMzIyMjExLDAxMTIyMjMzMzIyMjExMAAtDbcDgyAwMTExMjIyMg=="],[356,"EQgprDQwqjksMzI6WbJZqlY6iyC2KFkpsbI5IKcgVrKrVgBfCvoAlyAxMDI0qigxM6pZKaw0MKo5LDYyOoEgUbIxIKQgNDCrTFasMjqCIFE6oSBLJDqLIEsks7EiICIgpyAyNDAAlAoEAUGyWDpCslk6iyBNRLIyIKcgQbJBqrUouygxKawzKasxOkKyQqq1KLsoMSmsMymrMQC3Cg4BUrK6KEGsQapCrEIpOlCyMDqLIFKzNy41IKcgULI1AMoKGAGLIFKzNS41IKcgULIxMADdCiIBiyBSszMuNSCnIFCyMjUA8AosAYsgUrMxLjIgpyBQsjUwADwLNgGLILYoQRIBQQAV//8fFf//HxX//x8V//8fFf//HxX//x8V//8fFf//HxX//x8V//8fFf//HxX//x8V//8fFf//HxX//x8V//8fCKiiChH8/wcT//8HE///BxP//wcT//8HE///BxP//wcS//8DEv//AxL//wMS//8DEv//AxL//wMR//8BEf//ARH//wER//8BEf//AVNIQUtZLUhBTkSgoKCgoKCgoDAxoDJBoKCgoAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/4IRAFNIQUtZLUhBTkSgoKCgoKAAAAAAAAAAAAANAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"]]};</script>
+<script src="../_web/c64.js"></script>
+<script src="../_web/drive.js"></script>
+<script src="../_web/roms.js"></script>
+<script src="../_web/page.js"></script>
+</body>
+</html>

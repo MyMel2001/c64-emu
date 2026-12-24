@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fuel Stops</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../_web/style.css">
+</head>
+<body>
+<header>
+<a class="back" href="../index.html">All games</a>
+<h1>Fuel Stops</h1>
+<p class="lead">Reach the end of a road on the cheapest fuel.</p>
+</header>
+<main>
+<div id="stage">
+<div id="view">
+<canvas id="screen" width="384" height="272" tabindex="0" aria-label="C64 screen"></canvas>
+<button id="play" type="button">Start</button>
+<div class="badge" id="loading" hidden>Loading</div>
+<div class="badge" id="paused" hidden>Paused</div>
+</div>
+<div id="keyboard" role="group" aria-label="C64 keyboard" hidden></div>
+</div>
+<div class="bar">
+<button id="pause" type="button" aria-pressed="false">Pause</button>
+<button id="fast" type="button" aria-pressed="false">Fast forward</button>
+<button id="reset" type="button">Restart</button>
+<button id="mute" type="button" aria-pressed="false">Sound is on</button>
+<button id="keys" type="button" aria-pressed="false">C64 keyboard</button>
+<button id="full" type="button">Full screen</button>
+<a class="button main" href="fuel-stops.d64" download>Download disk image (.d64)</a>
+</div>
+<p id="note" role="status"></p>
+<div class="bar" id="saves" hidden>
+<span>This game saved files in this browser.</span>
+<button id="get-saves" type="button">Disk with your files</button>
+<button id="drop-saves" type="button">Erase them</button>
+</div>
+<h2>How to play</h2>
+<pre>STATIONS SELL FUEL AT DIFFERENT
+PRICES. TYPE HOW MANY LITRES TO BUY AT
+EACH. THE TANK HOLDS 6. EACH LEG USES
+THE LITRES SHOWN. STAY UNDER THE
+BUDGET.</pre>
+<h2>Levels and passwords</h2>
+<p>There are 20 levels, each harder than the last, and 3 lives per sitting. A 9-letter password is shown before every level and on game over. It stores your level and score, so no disk is needed.</p>
+<p>On the title screen press <strong>N</strong> for a new game, <strong>P</strong> to type a password, or <strong>Q</strong> to quit. During a level, <strong>Q</strong> gives up and returns to the title.</p>
+<h2>Keyboard</h2>
+<p>Type as you would on a C64. The arrow keys are the cursor keys. <kbd>Esc</kbd> is RUN/STOP, <kbd>Backspace</kbd> is DEL, <kbd>Alt</kbd> is the Commodore key and <kbd>Page Up</kbd> is RESTORE.</p>
+<h2>Controller</h2>
+<p id="pad-state" role="status"></p>
+<p>Back (Select, Share) switches between playing and typing. When typing, the D-pad picks a key on the on-screen keyboard, A presses it, B is DEL, X is Space, Y is SHIFT and Start is RETURN. </p>
+<details>
+<summary>Buttons, and how to change them</summary>
+<table><tbody id="binds"></tbody></table>
+<p><button id="pad-reset" type="button" hidden>Back to the original buttons</button></p>
+</details>
+</main>
+<footer>Runs in a small C64 emulator inside this page.</footer>
+<script>window.PROGRAM = {"pad":{"a":"SPACE","b":"RETURN","start":"N","lt":"Q","rt":"P"},"joystick":false,"chords":false,"typing":true,"first":"N","id":"games/fuel-stops","name":"fuel-stops","file":"FUEL-STOPS","disk":[[336,"EQoBCCEIAQCPIEZVRUwgU1RPUFMgLSBDNjQgQkFTSUMgVjIAMwgCAElEsjQ1MzqJIDIwMDAAawhkAE6yNaq1KExWrTQpOoEgSbIxIKQgTjpQKEkpsjGqpVIoNik6RChJKbIxqqVSKDQpOoIgSQCfCGYAgSBJsjAgpCBOOoEgRrIwIKQgNjpDKEksRimyOTk5OoIgRjqCIEk6QygwLDApsjAAzghoAIEgSbIwIKQgTqsxOoEgRrIwIKQgNjqLIEMoSSxGKbM5OTkgpyCNIDMwMADaCGoAgiBGOoIgSQAECXIAT7I5OTk6gSBGsjAgpCA2OosgQyhOLEYps08gpyBPsgB9VigzKawyNTaqVig0KawxNqpWKDUpACgTrBdDskxWrDeqU0OsM6pJRKwxMTpDskOrNDA5Nqy1KEOtNDA5NikAXRO2F4sgQ7OxVig2KawyNTaqVig3KawxNqpWKDgpILAgTFazMSCwIExWsTIwIKcgQkSyMQBjE8AXjgAAACCkIDE1OosgyihRJCxJqjEsMSmyyihBJCxKqjEsMSkgpyBDskoAphKOF4IgSjqLIEOzMCCnIEJEsjE6Q7IwAMgSmBdWKEkpsihDq0lEq0msNatQKa8gMTU6ULJDOoIgSQD/EqIXTFayVigwKawxNqpWKDEpOlNDslYoMimsNDA5NqoRDJk6mSAiUFJFU1MgQSBLRVkiOoEgRFqyMSCkIDkwMDqCIERaOo0gMTEwMDqJIDIxMDAARhGIE1YoMCmytShMVq0xNik6VigxKbJMVqsxNqxWKDApOlSyU0MAeRGSE4EgSbI1IKQgMiCpIKsxOlYoSSmyVKsxNqy1KFStMTYpOlSytShUrTE2KTqCIEkAvRGcE0OyTFasN6pTQ6wzqklErDExOkOyQ6s0MDk2rLUoQ600MDk2KTpWKDYpsrUoQ60yNTYpOkOyQ6syNTasVig2KQDdEaETVig3KbK1KEOtMTYpOlYoOCmyQ6sxNqxWKDcpAAwSphNQVySyIiI6ULIw"],[340,"EQ4JiyBXTrIxIKcgMjUwMAAaDzgJTEmyTEmrMTqLIExJsjAgpyAyMzcwAF8POgmZOpkgIk5PVCBUSElTIFRJTUUuIFBSRVNTIEEgS0VZIjqBIERasjEgpCAzMDA6giBEWjqNIDExMDA6iSAyMzEwAJkPQgmZOpkgIkdBTUUgT1ZFUi4gUFJFU1MgQSBLRVkiOoEgRFqyMSCkIDMwMDqCIERaOo0gMTEwMADUD0cJjSA1MDAwOo0gMTAwMDqZICJDT05USU5VRSBBTlkgVElNRSBXSVRIOiI6mTqZICIgICI7UFckAAoQVgmZOpkgIlBSRVNTIEEgS0VZIjqBIERasg=="],[342,"ERAjDUIImSAiRUFDSC4gVEhFIFRBTksgSE9MRFMgNi4gRUFDSCBMRUcgVVNFUyIATA1ECJkgIlRIRSBMSVRSRVMgU0hPV04uIFNUQVkgVU5ERVIgVEhFIgBcDUYImSAiQlVER0VULiIAhQ2ECJk6mSAiTj1ORVcgR0FNRSAgUD1QQVNTV09SRCAgUT1RVUlUIgCsDY4IjSAxMTAwOosgSySyIk4iIKcgTFayMTpTQ7IwOokgMjMwMADGDZgIiyBLJLIiUSIgpyCZIMcoMTQ3KTqAANsNogiLIEsks7EiUCIgpyAyMTkwAAQOrAhRJLIiIjqXIDE5OCwwOoUgIlBBUw=="],[344,"ERJaszEwIK8gyihRJCxaWiwxKbOxIkUiIKcgggAoC5ADQbLFKMgoUSQsWlqrMSkpAC4LmAOOADoLogOXIDE5OCwwAFELowOhIEskOosgSySyIiIgpyA5MzEAZQukA4sgSySyIlEiIKcgUVSyMQBrC6UDjgB8C+gDmSDHKDE0Nyk7VFQkAKUL8gOZICJMRVZFTCI7TFY7IiBMSVZFUyI7TEk7IiBTQ09SRSI7U0MArQv8A5k6jgC5C0wElyAxOTgsMADRC1YEoSBLJDqLIEsksiIiIKcgMTExMADXC2AEjgD2C7AEmTqZIE0kOoEgRFqyMSCkIDkwMDqCIERaOo4AKQ=="],[346,"ERRDKE4sRikADAlzAIIgRgAqCXQAQrJPqrUoNatMVq01KTqLIEKzTyCnIEKyTwA6CXYASbIxOkayMDpTsjAAjAl4AJkgIlNUQVRJT04iO0k7Ii8iO047IiBQUklDRSI7UChJKTsiIExFRyBVU0VTIjtEKEkpOyIgVEFOSyI7RjsiIFNQRU5UIjtTOyIvIjtCAJ8JegCNIDkxMDqLIFFUIKcgjgC+CXwAS7K1KEEpOosgS7MwILAgRqpLsTYgpyAxMjIA7gl+AEayRqpLOlOyU6pLrFAoSSk6iyBGs0QoSSkgpyCZICJTVFJBTkRFRCEiOo4ADQqAAIsgU7FCIKcgmQ=="],[348,"EQE6gSBJsjAgpCA4OlCyKFYoSSmqSUSqSaw1qlApryAxNQAqErATUFckslBXJKrKKEEkLFCqMSwxKTqCIEk6jgBCEnAXQkSyMTqLIMMoUSQps7E5IKcgjgBeEnoXQkSyMDpQsjA6gSBJsjAgpCA4OkOyqzEAjRKEF4EgSrIwIKQgMTU6iyDKKFEkLEmqMSwxKbLKKEEkLEqqMSwxKSCnIEOySgCmEo4XgiBKOosgQ7MwIKcgQkSyMTpDsjAAyBKYF1YoSSmyKEOrSUSrSaw1q1ApryAxNTpQskM6giBJAP8SohdMVrJWKDAprDE2qlYoMSk6U0OyVigyKaw0MDk2qg=="],[350,"EQIxIKQgNjAwOoIgRFo6jSAxMTAwOokgMjEwMAAwEMQJU0OyU0OqTFasMTA6iyBTQ7E2NTAwMCCnIFNDsjY1MDAwAGwQzgmZOpkgIkxFVkVMIENMRUFSISBQUkVTUyBBIEtFWSI6gSBEWrIxIKQgMzAwOoIgRFo6jSAxMTAwAIgQ0wlMVrJMVqoxOosgTFazsjIwIKcgMjMxMAC/ENgJTFayMjA6jSA1MDAwOo0gMTAwMDqZICIqKiogWU9VIE1BU1RFUkVEIElUISAqKioiOpkA6RDiCZkgIkZJTkFMIFNDT1JFIjtTQzqZICJQQVNTV09SRDogIjtQVyQAHxHsCQ=="],[352,"EQRTV09SRCI7USQ6jSA2MDAwAD8OtgiLIEJEsjEgpyBNJLIiVEhBVCBQQVNTV09SRCBJUyBOT1QgVkFMSUQiOo0gMTIwMDqJIDIxMDAAUQ78CExJsjM6WLK7KKtUSSkAdg4GCY0gNTAwMDqNIDEwMDA6mSAiUEFTU1dPUkQ6ICI7UFckAJ0OEAmZOpkgIlBSRVNTIEEgS0VZIChRPVRJVExFKSI6jSAxMTAwALEOGgmLIEsksiJRIiCnIDIxMDAA7g4kCVdOsjA6UVSyMDqNIDEwMDA6mSAiU0VUVElORyBVUC4uLiI6lyAxOTgsMDqNIDEwMDqXIDY0NiwxAAAPLg=="],[354,"EQYM0AeXIDUzMjgwLDA6lyA1MzI4MSwwOpcgNjQ2LDE6lyA2NTAsMTI4OliyuyirVEkpAFsM2geGIFYoOCk6QSSyIkJDREZHSEpLTE1OUFJTVFgiOlRUJLIiRlVFTCBTVE9QUyIAcQzkB5YgpVIoTimytSi7KDEprE4pAIsM7geGIFAoMTIpLEQoMTIpLEMoMTIsNykAngw0CJkgxygxNDcpO1RUJDqZAMYMPgiZICJTVEFUSU9OUyBTRUxMIEZVRUwgQVQgRElGRkVSRU5UIgD1DEAImSAiUFJJQ0VTLiBUWVBFIEhPVyBNQU5ZIExJVFJFUyBUTyBCVVkgQVQiAA=="],[356,"EQggIk9WRVIgQlVER0VULiI6jgAtCoIARrJGq0QoSSk6SbJJqjE6iyBJs7JOIKcgMTIwAEkKhABXTrIxOpkgIldIQVQgQSBUUklQISI6jgB+CiwBgSBHskYgpCA2OlqyQyhJLEYpqihHq0YprFAoSaoxKTqLIEezRChJqjEpIKcgMzA2AKcKLgFSskerRChJqjEpOosgWrNDKEmqMSxSKSCnIEMoSaoxLFIpsloAsQoyAYIgRzqOALwKhANRVLIwOo4A4wqOA1EksiIiOpcgMTk4LDA6hSBRJDqLIFEksiJRIiCnIFFUsjEAFAuPA4EgWlqyMSCkIMMoUSQpOosgWhIBQQAV//8fFf//HxX//x8V//8fFf//HxX//x8V//8fFf//HxX//x8V//8fFf//HxX//x8V//8fFf//HxX//x8V//8fCaiqChH8/wcT//8HE///BxP//wcT//8HE///BxP//wcS//8DEv//AxL//wMS//8DEv//AxL//wMR//8BEf//ARH//wER//8BEf//AUZVRUwtU1RPUFOgoKCgoKCgoDAxoDJBoKCgoAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/4IRAEZVRUwtU1RPUFOgoKCgoKAAAAAAAAAAAAAMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"]]};</script>
+<script src="../_web/c64.js"></script>
+<script src="../_web/drive.js"></script>
+<script src="../_web/roms.js"></script>
+<script src="../_web/page.js"></script>
+</body>
+</html>

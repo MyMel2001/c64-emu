@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Avalanche Triangle</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../_web/style.css">
+</head>
+<body>
+<header>
+<a class="back" href="../index.html">All games</a>
+<h1>Avalanche Triangle</h1>
+<p class="lead">Roll a snowball down a mountain choosing left or right.</p>
+</header>
+<main>
+<div id="stage">
+<div id="view">
+<canvas id="screen" width="384" height="272" tabindex="0" aria-label="C64 screen"></canvas>
+<button id="play" type="button">Start</button>
+<div class="badge" id="loading" hidden>Loading</div>
+<div class="badge" id="paused" hidden>Paused</div>
+</div>
+<div id="keyboard" role="group" aria-label="C64 keyboard" hidden></div>
+</div>
+<div class="bar">
+<button id="pause" type="button" aria-pressed="false">Pause</button>
+<button id="fast" type="button" aria-pressed="false">Fast forward</button>
+<button id="reset" type="button">Restart</button>
+<button id="mute" type="button" aria-pressed="false">Sound is on</button>
+<button id="keys" type="button" aria-pressed="false">C64 keyboard</button>
+<button id="full" type="button">Full screen</button>
+<a class="button main" href="snow-triangle.d64" download>Download disk image (.d64)</a>
+</div>
+<p id="note" role="status"></p>
+<div class="bar" id="saves" hidden>
+<span>This game saved files in this browser.</span>
+<button id="get-saves" type="button">Disk with your files</button>
+<button id="drop-saves" type="button">Erase them</button>
+</div>
+<h2>How to play</h2>
+<pre>THE SNOWBALL STARTS AT THE TOP AND
+ROLLS DOWN, LEFT (L) OR RIGHT (R) AT
+EACH ROW. EACH SPOT ADDS ITS SNOW TO
+THE BALL. END WITH AT LEAST THE GOAL
+SIZE.</pre>
+<h2>Levels and passwords</h2>
+<p>There are 20 levels, each harder than the last, and 3 lives per sitting. A 9-letter password is shown before every level and on game over. It stores your level and score, so no disk is needed.</p>
+<p>On the title screen press <strong>N</strong> for a new game, <strong>P</strong> to type a password, or <strong>Q</strong> to quit. During a level, <strong>Q</strong> gives up and returns to the title.</p>
+<h2>Keyboard</h2>
+<p>Type as you would on a C64. The arrow keys are the cursor keys. <kbd>Esc</kbd> is RUN/STOP, <kbd>Backspace</kbd> is DEL, <kbd>Alt</kbd> is the Commodore key and <kbd>Page Up</kbd> is RESTORE.</p>
+<h2>Controller</h2>
+<p id="pad-state" role="status"></p>
+<p>Back (Select, Share) switches between playing and typing. When typing, the D-pad picks a key on the on-screen keyboard, A presses it, B is DEL, X is Space, Y is SHIFT and Start is RETURN. </p>
+<details>
+<summary>Buttons, and how to change them</summary>
+<table><tbody id="binds"></tbody></table>
+<p><button id="pad-reset" type="button" hidden>Back to the original buttons</button></p>
+</details>
+</main>
+<footer>Runs in a small C64 emulator inside this page.</footer>
+<script>window.PROGRAM = {"pad":{"left":"L","right":"R","a":"SPACE","b":"RETURN","start":"N","lt":"Q","rt":"P"},"joystick":false,"chords":false,"typing":false,"first":"N","id":"games/snow-triangle","name":"snow-triangle","file":"SNOW-TRIANGLE","disk":[[336,"EQoBCCkIAQCPIEFWQUxBTkNIRSBUUklBTkdMRSAtIEM2NCBCQVNJQyBWMgA7CAIASUSyNDQ0OokgMjAwMAB0CGQATrI1qrUoTFatNik6gSBSsjEgpCBOOoEgSbIxIKQgUjpUKFIsSSmyMaqlUig5KTqCIEksUgCUCGYAgSBJsjEgpCBOOkIoTixJKbJUKE4sSSk6giBJANwIaACBIFKyTqsxIKQgMSCpIKsxOoEgSbIxIKQgUjpYskIoUqoxLEkpOosgQihSqjEsSaoxKbFYIKcgWLJCKFKqMSxJqjEpAPYIagBCKFIsSSmyVChSLEkpqlg6giBJLFIAHAlsAEeyQgALMQDxEsAXjgAAACCkIDE1OosgyihRJCxJqjEsMSmyyihBJCxKqjEsMSkgpyBDskoANBKOF4IgSjqLIEOzMCCnIEJEsjE6Q7IwAFYSmBdWKEkpsihDq0lEq0msNatQKa8gMTU6ULJDOoIgSQCNEqIXTFayVigwKawxNqpWKDEpOlNDslYoMimsNDA5NqpWKDMprDI1NqpWKDQprDE2qlYoNSkAthKsF0OyTFasN6pTQ6wzqklErDExOkOyQ6s0MDk2rLUoQ600MDk2KQDrErYXiyBDs7FWKDYprDI1NqpWKDcprDE2qlYoOCkgsCBMVrMxILAgTFaxMjAgpyBCRLIRDKsxNqy1KFStMTYpOlSytShUrTE2KTqCIEkASxGcE0OyTFasN6pTQ6wzqklErDExOkOyQ6s0MDk2rLUoQ600MDk2KTpWKDYpsrUoQ60yNTYpOkOyQ6syNTasVig2KQBrEaETVig3KbK1KEOtMTYpOlYoOCmyQ6sxNqxWKDcpAJoRphNQVySyIiI6ULIwOoEgSbIwIKQgODpQsihWKEkpqklEqkmsNapQKa8gMTUAuBGwE1BXJLJQVySqyihBJCxQqjEsMSk6giBJOo4A0BFwF0JEsjE6iyDDKFEkKbOxOSCnII4A7BF6F0JEsjA6ULIwOoEgSbIwIKQgODpDsqsx"],[340,"EQ6ZOpkgIkdBTUUgT1ZFUi4gUFJFU1MgQSBLRVkiOoEgRFqyMSCkIDMwMDqCIERaOo0gMTEwMABiD0cJjSA1MDAwOo0gMTAwMDqZICJDT05USU5VRSBBTlkgVElNRSBXSVRIOiI6mTqZICIgICI7UFckAJgPVgmZOpkgIlBSRVNTIEEgS0VZIjqBIERasjEgpCA2MDA6giBEWjqNIDExMDA6iSAyMTAwAL4PxAlTQ7JTQ6pMVqwxMDqLIFNDsTY1MDAwIKcgU0OyNjUwMDAA+g/OCZk6mSAiTEVWRUwgQ0xFQVIhIFBSRVNTIEEgS0VZIjqBIERasjEgpCAzMDA6gg=="],[342,"ERBTSVpFLiIAJQ2ECJk6mSAiTj1ORVcgR0FNRSAgUD1QQVNTV09SRCAgUT1RVUlUIgBMDY4IjSAxMTAwOosgSySyIk4iIKcgTFayMTpTQ7IwOokgMjMwMABmDZgIiyBLJLIiUSIgpyCZIMcoMTQ3KTqAAHsNogiLIEsks7EiUCIgpyAyMTkwAKQNrAhRJLIiIjqXIDE5OCwwOoUgIlBBU1NXT1JEIjtRJDqNIDYwMDAA3w22CIsgQkSyMSCnIE0ksiJUSEFUIFBBU1NXT1JEIElTIE5PVCBWQUxJRCI6jSAxMjAwOokgMjEwMADxDfwITEmyMzpYsrsoq1RJKQAWDg=="],[344,"ERJUsjEAAwulA44AFAvoA5kgxygxNDcpO1RUJAA9C/IDmSAiTEVWRUwiO0xWOyIgTElWRVMiO0xJOyIgU0NPUkUiO1NDAEUL/AOZOo4AUQtMBJcgMTk4LDAAaQtWBKEgSyQ6iyBLJLIiIiCnIDExMTAAbwtgBI4AjguwBJk6mSBNJDqBIERasjEgpCA5MDA6giBEWjqOAMEL0AeXIDUzMjgwLDA6lyA1MzI4MSwwOpcgNjQ2LDE6lyA2NTAsMTI4OliyuyirVEkpAPsL2geGIFYoOCk6QSSyIkJDREZHSEpLTE1OUFJTVFgiOlRUJLIiQVZBTEFOQ0hFIFRSSUFORw=="],[346,"ERQoMSwxKau1KExWrTMpOlKyMTpJsjE6U7JUKDEsMSkAXgluAJk6gSBRsjEgpCBOOpkgozE4q1GsMik7OoEgSrIxIKQgUTpDJLIiICI6iyBRslIgryBKskkgpyBDJLIiKiIAeQlwAJkgVChRLEopO0MkOzqCIEo6mTqCIFEAkglyAJkgIlNJWkUiO1M7IiBHT0FMIjtHAKIJdACLIFKyTiCnIDEzMAC1CXYAjSA5MzA6iyBRVCCnII4A2wl4AIsgSySyIkwiIKcgUrJSqjE6U7JTqlQoUixJKTqJIDExMAAHCnoAiyBLJLIiUiIgpyBSslKqMTpJskmqMTpTslOqVA=="],[348,"EQEAGxKEF4EgSrIwIKQgMTU6iyDKKFEkLEmqMSwxKbLKKEEkLEqqMSwxKSCnIEOySgA0Eo4XgiBKOosgQ7MwIKcgQkSyMTpDsjAAVhKYF1YoSSmyKEOrSUSrSaw1q1ApryAxNTpQskM6giBJAI0SohdMVrJWKDAprDE2qlYoMSk6U0OyVigyKaw0MDk2qlYoMymsMjU2qlYoNCmsMTaqVig1KQC2EqwXQ7JMVqw3qlNDrDOqSUSsMTE6Q7JDqzQwOTastShDrTQwOTYpAOsStheLIEOzsVYoNimsMjU2qlYoNymsMTaqVig4KSCwIExWszEgsCBMVrEyMCCnIEJEsg=="],[350,"EQIgRFo6jSAxMTAwABYQ0wlMVrJMVqoxOosgTFazsjIwIKcgMjMxMABNENgJTFayMjA6jSA1MDAwOo0gMTAwMDqZICIqKiogWU9VIE1BU1RFUkVEIElUISAqKioiOpkAdxDiCZkgIkZJTkFMIFNDT1JFIjtTQzqZICJQQVNTV09SRDogIjtQVyQArRDsCZk6mSAiUFJFU1MgQSBLRVkiOoEgRFqyMSCkIDkwMDqCIERaOo0gMTEwMDqJIDIxMDAA1BCIE1YoMCmytShMVq0xNik6VigxKbJMVqsxNqxWKDApOlSyU0MABxGSE4EgSbI1IKQgMiCpIKsxOlYoSSmyVA=="],[352,"EQQGCY0gNTAwMDqNIDEwMDA6mSAiUEFTU1dPUkQ6ICI7UFckAD0OEAmZOpkgIlBSRVNTIEEgS0VZIChRPVRJVExFKSI6jSAxMTAwAFEOGgmLIEsksiJRIiCnIDIxMDAAfA4kCVdOsjA6UVSyMDqNIDEwMDA6lyAxOTgsMDqNIDEwMDqXIDY0NiwxAI4OLgmLIFdOsjEgpyAyNTAwAKgOOAlMSbJMSasxOosgTEmyMCCnIDIzNzAA7Q46CZk6mSAiTk9UIFRISVMgVElNRS4gUFJFU1MgQSBLRVkiOoEgRFqyMSCkIDMwMDqCIERaOo0gMTEwMDqJIDIzMTAAJw9CCQ=="],[354,"EQZMRSIAEQzkB5YgpVIoTimytSi7KDEprE4pACkM7geGIFQoMTEsMTIpLEIoMTEsMTIpADwMNAiZIMcoMTQ3KTtUVCQ6mQBnDD4ImSAiVEhFIFNOT1dCQUxMIFNUQVJUUyBBVCBUSEUgVE9QIEFORCIAlAxACJkgIlJPTExTIERPV04sIExFRlQgKEwpIE9SIFJJR0hUIChSKSBBVCIAwQxCCJkgIkVBQ0ggUk9XLiBFQUNIIFNQT1QgQUREUyBJVFMgU05PVyBUTyIA7gxECJkgIlRIRSBCQUxMLiBFTkQgV0lUSCBBVCBMRUFTVCBUSEUgR09BTCIA/AxGCJkgIg=="],[356,"EQgoUixJKTqJIDExMAARCnwAiSAxMTgANAqCAIsgU7GyRyCnIFdOsjE6mSAiQVZBTEFOQ0hFISI6jgBJCoQAmSAiVE9PIFNNQUxMLiI6jgBUCoQDUVSyMDqOAHsKjgNRJLIiIjqXIDE5OCwwOoUgUSQ6iyBRJLIiUSIgpyBRVLIxAKwKjwOBIFpasjEgpCDDKFEkKTqLIFpaszEwIK8gyihRJCxaWiwxKbOxIkUiIKcgggDACpADQbLFKMgoUSQsWlqrMSkpAMYKmAOOANIKogOXIDE5OCwwAOkKowOhIEskOosgSySyIiIgpyA5MzEA/QqkA4sgSySyIlEiIKcgURIBQQAV//8fFf//HxX//x8V//8fFf//HxX//x8V//8fFf//HxX//x8V//8fFf//HxX//x8V//8fFf//HxX//x8V//8fCaiqChH8/wcT//8HE///BxP//wcT//8HE///BxP//wcS//8DEv//AxL//wMS//8DEv//AxL//wMR//8BEf//ARH//wER//8BEf//AVNOT1ctVFJJQU5HTEWgoKCgoDAxoDJBoKCgoAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/4IRAFNOT1ctVFJJQU5HTEWgoKAAAAAAAAAAAAAMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"]]};</script>
+<script src="../_web/c64.js"></script>
+<script src="../_web/drive.js"></script>
+<script src="../_web/roms.js"></script>
+<script src="../_web/page.js"></script>
+</body>
+</html>

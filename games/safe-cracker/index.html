@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Safe Cracker</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../_web/style.css">
+</head>
+<body>
+<header>
+<a class="back" href="../index.html">All games</a>
+<h1>Safe Cracker</h1>
+<p class="lead">Crack a numeric code from in-place counts and digit sums.</p>
+</header>
+<main>
+<div id="stage">
+<div id="view">
+<canvas id="screen" width="384" height="272" tabindex="0" aria-label="C64 screen"></canvas>
+<button id="play" type="button">Start</button>
+<div class="badge" id="loading" hidden>Loading</div>
+<div class="badge" id="paused" hidden>Paused</div>
+</div>
+<div id="keyboard" role="group" aria-label="C64 keyboard" hidden></div>
+</div>
+<div class="bar">
+<button id="pause" type="button" aria-pressed="false">Pause</button>
+<button id="fast" type="button" aria-pressed="false">Fast forward</button>
+<button id="reset" type="button">Restart</button>
+<button id="mute" type="button" aria-pressed="false">Sound is on</button>
+<button id="keys" type="button" aria-pressed="false">C64 keyboard</button>
+<button id="full" type="button">Full screen</button>
+<a class="button main" href="safe-cracker.d64" download>Download disk image (.d64)</a>
+</div>
+<p id="note" role="status"></p>
+<div class="bar" id="saves" hidden>
+<span>This game saved files in this browser.</span>
+<button id="get-saves" type="button">Disk with your files</button>
+<button id="drop-saves" type="button">Erase them</button>
+</div>
+<h2>How to play</h2>
+<pre>A SECRET CODE OF DIGITS. EACH GUESS
+TELLS YOU HOW MANY DIGITS ARE IN THE
+RIGHT PLACE AND WHETHER YOUR DIGITS
+ADD UP TO MORE, LESS OR EXACTLY THE
+CODE'S SUM.</pre>
+<h2>Levels and passwords</h2>
+<p>There are 20 levels, each harder than the last, and 3 lives per sitting. A 9-letter password is shown before every level and on game over. It stores your level and score, so no disk is needed.</p>
+<p>On the title screen press <strong>N</strong> for a new game, <strong>P</strong> to type a password, or <strong>Q</strong> to quit. During a level, <strong>Q</strong> gives up and returns to the title.</p>
+<h2>Keyboard</h2>
+<p>Type as you would on a C64. The arrow keys are the cursor keys. <kbd>Esc</kbd> is RUN/STOP, <kbd>Backspace</kbd> is DEL, <kbd>Alt</kbd> is the Commodore key and <kbd>Page Up</kbd> is RESTORE.</p>
+<h2>Controller</h2>
+<p id="pad-state" role="status"></p>
+<p>Back (Select, Share) switches between playing and typing. When typing, the D-pad picks a key on the on-screen keyboard, A presses it, B is DEL, X is Space, Y is SHIFT and Start is RETURN. </p>
+<details>
+<summary>Buttons, and how to change them</summary>
+<table><tbody id="binds"></tbody></table>
+<p><button id="pad-reset" type="button" hidden>Back to the original buttons</button></p>
+</details>
+</main>
+<footer>Runs in a small C64 emulator inside this page.</footer>
+<script>window.PROGRAM = {"pad":{"a":"SPACE","b":"RETURN","start":"N","lt":"Q","rt":"P"},"joystick":false,"chords":false,"typing":true,"first":"N","id":"games/safe-cracker","name":"safe-cracker","file":"SAFE-CRACKER","disk":[[336,"EQoBCCMIAQCPIFNBRkUgQ1JBQ0tFUiAtIEM2NCBCQVNJQyBWMgA1CAIASUSyMzExOokgMjAwMAB9CGQATrI0qrUoTFatMTApOkMksiIiOlOyMDqBIEmyMSCkIE46WLKlUigxMCk6QySyQySqySjEKFgpLDEpOlOyU6pYOoIgSQCOCGYASLIxMqu1KExWrTUpANMIaACZOpkgIkdVRVNTICgiO047IkRJR0lUUykgIFRSSUVTIjtIOzpRJLIiIjqFIFEkOosgUSSyIlEiIKcgUVSyMTqOAOgIagCLIMMoUSQps7FOIKcgMTA0AC8JbABHsjA6U02yMDqBIEmyMSCkIA=="],[338,"EQxWKDcpACERphNQVySyIiI6ULIwOoEgSbIwIKQgODpQsihWKEkpqklEqkmsNapQKa8gMTUAPxGwE1BXJLJQVySqyihBJCxQqjEsMSk6giBJOo4AVxFwF0JEsjE6iyDDKFEkKbOxOSCnII4AcxF6F0JEsjA6ULIwOoEgSbIwIKQgODpDsqsxAKIRhBeBIEqyMCCkIDE1OosgyihRJCxJqjEsMSmyyihBJCxKqjEsMSkgpyBDskoAuxGOF4IgSjqLIEOzMCCnIEJEsjE6Q7IwAN0RmBdWKEkpsihDq0lEq0msNatQKa8gMTU6ULJDOoIgSQAUEqIXTFayVigwKawxNg=="],[340,"EQ4iUFJFU1MgQSBLRVkiOoEgRFqyMSCkIDYwMDqCIERaOo0gMTEwMDqJIDIxMDAARQ/ECVNDslNDqkxWrDEwOosgU0OxNjUwMDAgpyBTQ7I2NTAwMACBD84JmTqZICJMRVZFTCBDTEVBUiEgUFJFU1MgQSBLRVkiOoEgRFqyMSCkIDMwMDqCIERaOo0gMTEwMACdD9MJTFayTFaqMTqLIExWs7IyMCCnIDIzMTAA1A/YCUxWsjIwOo0gNTAwMDqNIDEwMDA6mSAiKioqIFlPVSBNQVNURVJFRCBJVCEgKioqIjqZAP4P4gmZICJGSU5BTCBTQ09SRSI7U0M6mSAiUA=="],[342,"ERCzsSJQIiCnIDIxOTAAKw2sCFEksiIiOpcgMTk4LDA6hSAiUEFTU1dPUkQiO1EkOo0gNjAwMABmDbYIiyBCRLIxIKcgTSSyIlRIQVQgUEFTU1dPUkQgSVMgTk9UIFZBTElEIjqNIDEyMDA6iSAyMTAwAHgN/AhMSbIzOliyuyirVEkpAJ0NBgmNIDUwMDA6jSAxMDAwOpkgIlBBU1NXT1JEOiAiO1BXJADEDRAJmTqZICJQUkVTUyBBIEtFWSAoUT1USVRMRSkiOo0gMTEwMADYDRoJiyBLJLIiUSIgpyAyMTAwAAMOJAlXTrIwOlFUsjA6jSAxMDAwOpcgMTk4LA=="],[344,"ERI6iyBLJLIiIiCnIDExMTAADwtgBI4ALguwBJk6mSBNJDqBIERasjEgpCA5MDA6giBEWjqOAGEL0AeXIDUzMjgwLDA6lyA1MzI4MSwwOpcgNjQ2LDE6lyA2NTAsMTI4OliyuyirVEkpAJUL2geGIFYoOCk6QSSyIkJDREZHSEpLTE1OUFJTVFgiOlRUJLIiU0FGRSBDUkFDS0VSIgCrC+QHliClUihOKbK1KLsoMSmsTikAvgs0CJkgxygxNDcpO1RUJDqZAOoLPgiZICJBIFNFQ1JFVCBDT0RFIE9GIERJR0lUUy4gRUFDSCBHVUVTUyIAFwxACJkgIlRFTExTIA=="],[346,"ERROOlgkssooUSQsSSwxKTpTTbJTTarFKFgkKTqLIFgkssooQyQsSSwxKSCnIEeyR6oxADcJbgCCIEkAXglwAIsgR7JOIKcgV06yMTqZICJUSEUgU0FGRSBPUEVOUyEiOo4ArwlyAJkgRzsiSU4gUExBQ0UuIFNVTSBJUyAiO8ooIkVYQUNUIExPVyAgIEhJR0ggICIsMao2rChTTbNTKayrMaoxMqwoU02xUymsqzEsNikAxQl0AEiySKsxOosgSLEwIKcgMTA0AOkJdgCZICJUSEUgQUxBUk0gUklOR1MuIENPREUgIjtDJDqOAPQJhANRVLIwOo4AGwqOA1Eksg=="],[348,"AJCqVigxKTpTQ7JWKDIprDQwOTaqVigzKawyNTaqVig0KawxNqpWKDUpAD0SrBdDskxWrDeqU0OsM6pJRKwxMTpDskOrNDA5Nqy1KEOtNDA5NikAchK2F4sgQ7OxVig2KawyNTaqVig3KawxNqpWKDgpILAgTFazMSCwIExWsTIwIKcgQkSyMQB4EsAXjgAAACCkIDE1OosgyihRJCxJqjEsMSmyyihBJCxKqjEsMSkgpyBDskoAuxGOF4IgSjqLIEOzMCCnIEJEsjE6Q7IwAN0RmBdWKEkpsihDq0lEq0msNatQKa8gMTU6ULJDOoIgSQAUEqIXTFayVigwKawxNg=="],[350,"EQJBU1NXT1JEOiAiO1BXJAA0EOwJmTqZICJQUkVTUyBBIEtFWSI6gSBEWrIxIKQgOTAwOoIgRFo6jSAxMTAwOokgMjEwMABbEIgTVigwKbK1KExWrTE2KTpWKDEpskxWqzE2rFYoMCk6VLJTQwCOEJITgSBJsjUgpCAyIKkgqzE6VihJKbJUqzE2rLUoVK0xNik6VLK1KFStMTYpOoIgSQDSEJwTQ7JMVqw3qlNDrDOqSUSsMTE6Q7JDqzQwOTastShDrTQwOTYpOlYoNimytShDrTI1Nik6Q7JDqzI1NqxWKDYpAPIQoRNWKDcpsrUoQ60xNik6Vig4KbJDqzE2rA=="],[352,"EQQwOo0gMTAwOpcgNjQ2LDEAFQ4uCYsgV06yMSCnIDI1MDAALw44CUxJskxJqzE6iyBMSbIwIKcgMjM3MAB0DjoJmTqZICJOT1QgVEhJUyBUSU1FLiBQUkVTUyBBIEtFWSI6gSBEWrIxIKQgMzAwOoIgRFo6jSAxMTAwOokgMjMxMACuDkIJmTqZICJHQU1FIE9WRVIuIFBSRVNTIEEgS0VZIjqBIERasjEgpCAzMDA6giBEWjqNIDExMDAA6Q5HCY0gNTAwMDqNIDEwMDA6mSAiQ09OVElOVUUgQU5ZIFRJTUUgV0lUSDoiOpk6mSAiICAiO1BXJAAfD1YJmTqZIA=="],[354,"EQZZT1UgSE9XIE1BTlkgRElHSVRTIEFSRSBJTiBUSEUiAEMMQgiZICJSSUdIVCBQTEFDRSBBTkQgV0hFVEhFUiBZT1VSIERJR0lUUyIAbwxECJkgIkFERCBVUCBUTyBNT1JFLCBMRVNTIE9SIEVYQUNUTFkgVEhFIgCDDEYImSAiQ09ERSdTIFNVTS4iAKwMhAiZOpkgIk49TkVXIEdBTUUgIFA9UEFTU1dPUkQgIFE9UVVJVCIA0wyOCI0gMTEwMDqLIEsksiJOIiCnIExWsjE6U0OyMDqJIDIzMDAA7QyYCIsgSySyIlEiIKcgmSDHKDE0Nyk6gAACDaIIiyBLJA=="],[356,"EQgiIjqXIDE5OCwwOoUgUSQ6iyBRJLIiUSIgpyBRVLIxAEwKjwOBIFpasjEgpCDDKFEkKTqLIFpaszEwIK8gyihRJCxaWiwxKbOxIkUiIKcgggBgCpADQbLFKMgoUSQsWlqrMSkpAGYKmAOOAHIKogOXIDE5OCwwAIkKowOhIEskOosgSySyIiIgpyA5MzEAnQqkA4sgSySyIlEiIKcgUVSyMQCjCqUDjgC0CugDmSDHKDE0Nyk7VFQkAN0K8gOZICJMRVZFTCI7TFY7IiBMSVZFUyI7TEk7IiBTQ09SRSI7U0MA5Qr8A5k6jgDxCkwElyAxOTgsMAAJC1YEoSBLJBIBQQAV//8fFf//HxX//x8V//8fFf//HxX//x8V//8fFf//HxX//x8V//8fFf//HxX//x8V//8fFf//HxX//x8V//8fCqqqChH8/wcT//8HE///BxP//wcT//8HE///BxP//wcS//8DEv//AxL//wMS//8DEv//AxL//wMR//8BEf//ARH//wER//8BEf//AVNBRkUtQ1JBQ0tFUqCgoKCgoDAxoDJBoKCgoAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/4IRAFNBRkUtQ1JBQ0tFUqCgoKAAAAAAAAAAAAALAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"]]};</script>
+<script src="../_web/c64.js"></script>
+<script src="../_web/drive.js"></script>
+<script src="../_web/roms.js"></script>
+<script src="../_web/page.js"></script>
+</body>
+</html>

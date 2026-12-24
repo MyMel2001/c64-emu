@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pogo Hops</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../_web/style.css">
+</head>
+<body>
+<header>
+<a class="back" href="../index.html">All games</a>
+<h1>Pogo Hops</h1>
+<p class="lead">Land exactly on the mark using three fixed hop sizes.</p>
+</header>
+<main>
+<div id="stage">
+<div id="view">
+<canvas id="screen" width="384" height="272" tabindex="0" aria-label="C64 screen"></canvas>
+<button id="play" type="button">Start</button>
+<div class="badge" id="loading" hidden>Loading</div>
+<div class="badge" id="paused" hidden>Paused</div>
+</div>
+<div id="keyboard" role="group" aria-label="C64 keyboard" hidden></div>
+</div>
+<div class="bar">
+<button id="pause" type="button" aria-pressed="false">Pause</button>
+<button id="fast" type="button" aria-pressed="false">Fast forward</button>
+<button id="reset" type="button">Restart</button>
+<button id="mute" type="button" aria-pressed="false">Sound is on</button>
+<button id="keys" type="button" aria-pressed="false">C64 keyboard</button>
+<button id="full" type="button">Full screen</button>
+<a class="button main" href="pogo-hops.d64" download>Download disk image (.d64)</a>
+</div>
+<p id="note" role="status"></p>
+<div class="bar" id="saves" hidden>
+<span>This game saved files in this browser.</span>
+<button id="get-saves" type="button">Disk with your files</button>
+<button id="drop-saves" type="button">Erase them</button>
+</div>
+<h2>How to play</h2>
+<pre>YOUR POGO STICK HAS THREE HOP SIZES.
+PICK 1, 2 OR 3 FOR EACH HOP AND LAND
+EXACTLY ON THE MARK WITHIN THE HOPS
+YOU ARE ALLOWED. NO OVERSHOOTING.</pre>
+<h2>Levels and passwords</h2>
+<p>There are 20 levels, each harder than the last, and 3 lives per sitting. A 9-letter password is shown before every level and on game over. It stores your level and score, so no disk is needed.</p>
+<p>On the title screen press <strong>N</strong> for a new game, <strong>P</strong> to type a password, or <strong>Q</strong> to quit. During a level, <strong>Q</strong> gives up and returns to the title.</p>
+<h2>Keyboard</h2>
+<p>Type as you would on a C64. The arrow keys are the cursor keys. <kbd>Esc</kbd> is RUN/STOP, <kbd>Backspace</kbd> is DEL, <kbd>Alt</kbd> is the Commodore key and <kbd>Page Up</kbd> is RESTORE.</p>
+<h2>Controller</h2>
+<p id="pad-state" role="status"></p>
+<p>Back (Select, Share) switches between playing and typing. When typing, the D-pad picks a key on the on-screen keyboard, A presses it, B is DEL, X is Space, Y is SHIFT and Start is RETURN. </p>
+<details>
+<summary>Buttons, and how to change them</summary>
+<table><tbody id="binds"></tbody></table>
+<p><button id="pad-reset" type="button" hidden>Back to the original buttons</button></p>
+</details>
+</main>
+<footer>Runs in a small C64 emulator inside this page.</footer>
+<script>window.PROGRAM = {"pad":{"a":"SPACE","b":"RETURN","start":"N","lt":"Q","rt":"P"},"joystick":false,"chords":false,"typing":true,"first":"N","id":"games/pogo-hops","name":"pogo-hops","file":"POGO-HOPS","disk":[[336,"EQoBCCAIAQCPIFBPR08gSE9QUyAtIEM2NCBCQVNJQyBWMgAyCAIASUSyMjkyOokgMjAwMAB4CGQARCgxKbIyqqVSKDMpOkQoMimyRCgxKaoxqqVSKDMpOkQoMymyRCgyKaoxqqVSKDMpOkgwsjOqtShMVq0zKTpUsjAAmghmAIEgSbIxIKQgSDA6VLJUqkQoMaqlUigzKSk6giBJAKcIaABNskgwOlCyMADVCGoAmTqZICJIT1BTOiAxPSI7RCgxKTsiIDI9IjtEKDIpOyIgMz0iO0QoMykA+whsAJkgIkFUIjtQOyIgTUFSSyI7VDsiIEhPUFMgTEVGVCI7TQAOCQ=="],[338,"EQwxKTqCIEk6jgAOEXAXQkSyMTqLIMMoUSQps7E5IKcgjgAqEXoXQkSyMDpQsjA6gSBJsjAgpCA4OkOyqzEAWRGEF4EgSrIwIKQgMTU6iyDKKFEkLEmqMSwxKbLKKEEkLEqqMSwxKSCnIEOySgByEY4XgiBKOosgQ7MwIKcgQkSyMTpDsjAAlBGYF1YoSSmyKEOrSUSrSaw1q1ApryAxNTpQskM6giBJAMsRohdMVrJWKDAprDE2qlYoMSk6U0OyVigyKaw0MDk2qlYoMymsMjU2qlYoNCmsMTaqVig1KQD0EawXQ7JMVqw3qlNDrDOqSUSsMTE6Q7JDqzQwOTastQ=="],[340,"EQ6nIFNDsjY1MDAwADgPzgmZOpkgIkxFVkVMIENMRUFSISBQUkVTUyBBIEtFWSI6gSBEWrIxIKQgMzAwOoIgRFo6jSAxMTAwAFQP0wlMVrJMVqoxOosgTFazsjIwIKcgMjMxMACLD9gJTFayMjA6jSA1MDAwOo0gMTAwMDqZICIqKiogWU9VIE1BU1RFUkVEIElUISAqKioiOpkAtQ/iCZkgIkZJTkFMIFNDT1JFIjtTQzqZICJQQVNTV09SRDogIjtQVyQA6w/sCZk6mSAiUFJFU1MgQSBLRVkiOoEgRFqyMSCkIDkwMDqCIERaOo0gMTEwMDqJIDIxMDAAEhCIEw=="],[342,"ERBBVCBQQVNTV09SRCBJUyBOT1QgVkFMSUQiOo0gMTIwMDqJIDIxMDAALw38CExJsjM6WLK7KKtUSSkAVA0GCY0gNTAwMDqNIDEwMDA6mSAiUEFTU1dPUkQ6ICI7UFckAHsNEAmZOpkgIlBSRVNTIEEgS0VZIChRPVRJVExFKSI6jSAxMTAwAI8NGgmLIEsksiJRIiCnIDIxMDAAug0kCVdOsjA6UVSyMDqNIDEwMDA6lyAxOTgsMDqNIDEwMDqXIDY0NiwxAMwNLgmLIFdOsjEgpyAyNTAwAOYNOAlMSbJMSasxOosgTEmyMCCnIDIzNzAAKw46CZk6mSAiTk9UIA=="],[344,"ERIzMjgwLDA6lyA1MzI4MSwwOpcgNjQ2LDE6lyA2NTAsMTI4OliyuyirVEkpAFYL2geGIFYoOCk6QSSyIkJDREZHSEpLTE1OUFJTVFgiOlRUJLIiUE9HTyBIT1BTIgBsC+QHliClUihOKbK1KLsoMSmsTikAdwvuB4YgRCgzKQCKCzQImSDHKDE0Nyk7VFQkOpkAtws+CJkgIllPVVIgUE9HTyBTVElDSyBIQVMgVEhSRUUgSE9QIFNJWkVTLiIA5AtACJkgIlBJQ0sgMSwgMiBPUiAzIEZPUiBFQUNIIEhPUCBBTkQgTEFORCIAEAxCCJkgIkVYQUNUTFkgT04gVA=="],[346,"ERRuAI0gOTMwOosgUVQgpyCOACwJcABLssUoSyQpOosgS7MxILAgS7EzIKcgMTEwAGYJcgBQslCqRChLKTpNsk2rMTqLIFCyVCCnIFdOsjE6mSAiTEFOREVEIE9OIFRIRSBNQVJLISI6jgCGCXQAiyBQsVQgpyCZICJZT1UgT1ZFUlNIT1QuIjqOAJYJdgCLIE2xMCCnIDEwNgCtCXgAmSAiT1VUIE9GIEhPUFMuIjqOALgJhANRVLIwOo4A3wmOA1EksiIiOpcgMTk4LDA6hSBRJDqLIFEksiJRIiCnIFFUsjEAEAqPA4EgWlqyMSCkIMMoUSQpOosgWlqzMTAgrw=="],[348,"AEcoQ600MDk2KQApErYXiyBDs7FWKDYprDI1NqpWKDcprDE2qlYoOCkgsCBMVrMxILAgTFaxMjAgpyBCRLIxAC8SwBeOAAAAIKQgMTU6iyDKKFEkLEmqMSwxKbLKKEEkLEqqMSwxKSCnIEOySgByEY4XgiBKOosgQ7MwIKcgQkSyMTpDsjAAlBGYF1YoSSmyKEOrSUSrSaw1q1ApryAxNTpQskM6giBJAMsRohdMVrJWKDAprDE2qlYoMSk6U0OyVigyKaw0MDk2qlYoMymsMjU2qlYoNCmsMTaqVig1KQD0EawXQ7JMVqw3qlNDrDOqSUSsMTE6Q7JDqzQwOTastQ=="],[350,"EQJWKDApsrUoTFatMTYpOlYoMSmyTFarMTasVigwKTpUslNDAEUQkhOBIEmyNSCkIDIgqSCrMTpWKEkpslSrMTastShUrTE2KTpUsrUoVK0xNik6giBJAIkQnBNDskxWrDeqU0OsM6pJRKwxMTpDskOrNDA5Nqy1KEOtNDA5Nik6Vig2KbK1KEOtMjU2KTpDskOrMjU2rFYoNikAqRChE1YoNymytShDrTE2KTpWKDgpskOrMTasVig3KQDYEKYTUFcksiIiOlCyMDqBIEmyMCCkIDg6ULIoVihJKapJRKpJrDWqUCmvIDE1APYQsBNQVySyUFckqsooQSQsUKoxLA=="],[352,"EQRUSElTIFRJTUUuIFBSRVNTIEEgS0VZIjqBIERasjEgpCAzMDA6giBEWjqNIDExMDA6iSAyMzEwAGUOQgmZOpkgIkdBTUUgT1ZFUi4gUFJFU1MgQSBLRVkiOoEgRFqyMSCkIDMwMDqCIERaOo0gMTEwMACgDkcJjSA1MDAwOo0gMTAwMDqZICJDT05USU5VRSBBTlkgVElNRSBXSVRIOiI6mTqZICIgICI7UFckANYOVgmZOpkgIlBSRVNTIEEgS0VZIjqBIERasjEgpCA2MDA6giBEWjqNIDExMDA6iSAyMTAwAPwOxAlTQ7JTQ6pMVqwxMDqLIFNDsTY1MDAwIA=="],[354,"EQZIRSBNQVJLIFdJVEhJTiBUSEUgSE9QUyIAOgxECJkgIllPVSBBUkUgQUxMT1dFRC4gTk8gT1ZFUlNIT09USU5HLiIAYwyECJk6mSAiTj1ORVcgR0FNRSAgUD1QQVNTV09SRCAgUT1RVUlUIgCKDI4IjSAxMTAwOosgSySyIk4iIKcgTFayMTpTQ7IwOokgMjMwMACkDJgIiyBLJLIiUSIgpyCZIMcoMTQ3KTqAALkMogiLIEsks7EiUCIgpyAyMTkwAOIMrAhRJLIiIjqXIDE5OCwwOoUgIlBBU1NXT1JEIjtRJDqNIDYwMDAAHQ22CIsgQkSyMSCnIE0ksiJUSA=="],[356,"EQggyihRJCxaWiwxKbOxIkUiIKcgggAkCpADQbLFKMgoUSQsWlqrMSkpACoKmAOOADYKogOXIDE5OCwwAE0KowOhIEskOosgSySyIiIgpyA5MzEAYQqkA4sgSySyIlEiIKcgUVSyMQBnCqUDjgB4CugDmSDHKDE0Nyk7VFQkAKEK8gOZICJMRVZFTCI7TFY7IiBMSVZFUyI7TEk7IiBTQ09SRSI7U0MAqQr8A5k6jgC1CkwElyAxOTgsMADNClYEoSBLJDqLIEsksiIiIKcgMTExMADTCmAEjgDyCrAEmTqZIE0kOoEgRFqyMSCkIDkwMDqCIERaOo4AJQvQB5cgNRIBQQAV//8fFf//HxX//x8V//8fFf//HxX//x8V//8fFf//HxX//x8V//8fFf//HxX//x8V//8fFf//HxX//x8V//8fCqqqChH8/wcT//8HE///BxP//wcT//8HE///BxP//wcS//8DEv//AxL//wMS//8DEv//AxL//wMR//8BEf//ARH//wER//8BEf//AVBPR08tSE9QU6CgoKCgoKCgoDAxoDJBoKCgoAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/4IRAFBPR08tSE9QU6CgoKCgoKAAAAAAAAAAAAALAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"]]};</script>
+<script src="../_web/c64.js"></script>
+<script src="../_web/drive.js"></script>
+<script src="../_web/roms.js"></script>
+<script src="../_web/page.js"></script>
+</body>
+</html>

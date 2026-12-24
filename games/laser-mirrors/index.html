@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laser Mirrors</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../_web/style.css">
+</head>
+<body>
+<header>
+<a class="back" href="../index.html">All games</a>
+<h1>Laser Mirrors</h1>
+<p class="lead">Turn mirrors to steer the beam onto the target.</p>
+</header>
+<main>
+<div id="stage">
+<div id="view">
+<canvas id="screen" width="384" height="272" tabindex="0" aria-label="C64 screen"></canvas>
+<button id="play" type="button">Start</button>
+<div class="badge" id="loading" hidden>Loading</div>
+<div class="badge" id="paused" hidden>Paused</div>
+</div>
+<div id="keyboard" role="group" aria-label="C64 keyboard" hidden></div>
+</div>
+<div class="bar">
+<button id="pause" type="button" aria-pressed="false">Pause</button>
+<button id="fast" type="button" aria-pressed="false">Fast forward</button>
+<button id="reset" type="button">Restart</button>
+<button id="mute" type="button" aria-pressed="false">Sound is on</button>
+<button id="keys" type="button" aria-pressed="false">C64 keyboard</button>
+<button id="full" type="button">Full screen</button>
+<a class="button main" href="laser-mirrors.d64" download>Download disk image (.d64)</a>
+</div>
+<p id="note" role="status"></p>
+<div class="bar" id="saves" hidden>
+<span>This game saved files in this browser.</span>
+<button id="get-saves" type="button">Disk with your files</button>
+<button id="drop-saves" type="button">Erase them</button>
+</div>
+<h2>How to play</h2>
+<pre>A MIRROR KEY FLIPS THAT MIRROR.
+SPACE CHECKS OFF. F FIRES. Q QUITS.</pre>
+<h2>Levels and passwords</h2>
+<p>There are 20 levels, each harder than the last, and 3 lives per sitting. An 8-letter password is shown before every level and on game over. It stores your level and score, so no disk is needed.</p>
+<p>On the title screen press <strong>N</strong> for a new game, <strong>P</strong> to type a password, or <strong>Q</strong> to quit. Between levels, <strong>Q</strong> returns to the title.</p>
+<h2>Keyboard</h2>
+<p>Type as you would on a C64. The arrow keys are the cursor keys. <kbd>Esc</kbd> is RUN/STOP, <kbd>Backspace</kbd> is DEL, <kbd>Alt</kbd> is the Commodore key and <kbd>Page Up</kbd> is RESTORE.</p>
+<h2>Controller</h2>
+<p id="pad-state" role="status"></p>
+<p>Back (Select, Share) switches between playing and typing. When typing, the D-pad picks a key on the on-screen keyboard, A presses it, B is DEL, X is Space, Y is SHIFT and Start is RETURN. </p>
+<details>
+<summary>Buttons, and how to change them</summary>
+<table><tbody id="binds"></tbody></table>
+<p><button id="pad-reset" type="button" hidden>Back to the original buttons</button></p>
+</details>
+</main>
+<footer>Runs in a small C64 emulator inside this page.</footer>
+<script>window.PROGRAM = {"pad":{"a":"SPACE","b":"RETURN","start":"N","x":"F","lt":"Q","rt":"P"},"joystick":false,"chords":false,"typing":true,"first":"N","id":"games/laser-mirrors","name":"laser-mirrors","file":"LASER-MIRRORS","disk":[[336,"EQoBCCQIAQCPIExBU0VSIE1JUlJPUlMgLSBDNjQgQkFTSUMgVjIAOwgCAElEsjE4MTpNRLIwOokgMjAwMABXCGQATrIzqrUoTFatMyk6iyBOsTggpyBOsjgAfwhpAI0gMTAwMDqZICJQT0xJU0hJTkcgVEhFIE1JUlJPUlMuLi4iAKMIbgCBIEmyMCCkIDYzOkcoSSmyMDqCIEk6gSBLsjEgpCBOAMEIeABQsrUouygxKaw2NCk6iyBHKFApIKcgMTIwAOMIggBHKFApskusMqq1KLsoMSmsMik6TShLKbJQOoIgSwAMCYwAU7K1KLsoMSmsOCk6jSA3MDA6iyBIsxELMSmyTFarMTasVigwKTpUslNDAC8TkhOBIEmyNSCkIDIgqSCrMTpWKEkpslSrMTastShUrTE2KTpUsrUoVK0xNik6giBJAHITnBNDskxWrDeqU0OsM6pJRKwxMTpDskOrMjU2rLUoQ60yNTYpOlYoNimytShDrTE2KTpWKDcpskOrMTasVig2KQChE6YTUFcksiIiOlCyMDqBIEmyMCCkIDc6ULIoVihJKapJRKpJrDWqUCmvIDE1AL8TsBNQVySyUFckqsooQSQsUKoxLDEpOoIgSTqOANcTcBdCRLIxOosgwyhRJCmzsTggpyCOAPMTehdCRLIwOlCyMDqBIEkRDCAyMTAwABkRJAlXTrIwOo0gMTAwMDqXIDE5OCwwOo0gMTAwOpcgNjQ2LDEAKxEuCYsgV06yMSCnIDI1MDAAXhE4CUxJskxJqzE6iyBMSbEwIKcgTSSyIlRSWSBBR0FJTiEiOo0gMTIwMDqJIDIzMTAAgBFCCY0gNTAwMDqNIDEwMDA6mSAiR0FNRSBPVkVSIjqZAK0RTAmZICJDT05USU5VRSBBTlkgVElNRSBXSVRIOiI6mTqZICIgICI7UFckAOMRVgmZOpkgIlBSRVNTIEEgS0VZIjqBIERasjEgpCA2MDA6giBEWjqNIDExMDA6iSAyMTAwAAkSxAlTQ7JTAAsxAO0UwBeOAAAAMQAiFIQXgSBKsjAgpCAxNTqLIMooUSQsSaoxLDEpssooQSQsSqoxLDEpIKcgQ7JKADsUjheCIEo6iyBDszAgpyBCRLIxOkOyMABdFJgXVihJKbIoQ6tJRKtJrDWrUCmvIDE1OlCyQzqCIEkAlBSiF0xWslYoMCmsMTaqVigxKTpTQ7JWKDIprDQwOTaqVigzKawyNTaqVig0KawxNqpWKDUpALsUrBdDskxWrDeqU0OsM6pJRKwxMTpDskOrMjU2rLUoQ60yNTYpAOcUtheLIEOzsVYoNimsMTaqVig3KSCwIExWszEgsCBMVrEyMCCnIEJEshEOBA80CJkgxygxNDcpO1RUJDqZACwPPgiZICJBIE1JUlJPUiBLRVkgRkxJUFMgVEhBVCBNSVJST1IuIgBYD0AImSAiU1BBQ0UgQ0hFQ0tTIE9GRi4gRiBGSVJFUy4gUSBRVUlUUy4iAF4PQgiZAIoPRAiZICJUVVJOIE1JUlJPUlMgVE8gU1RFRVIgVEhFIEJFQU0gT05UTyIAng9GCJkgIlRIRSBUQVJHRVQuIgDHD4QImTqZICJOPU5FVyBHQU1FICBQPVBBU1NXT1JEICBRPVFVSVQiAO4PjgiNIDExMDA6iyBLJLIiTiIgpyBMVrIxOlNDsjA6iSAyMzAwAAg="],[342,"ERAwMAAtDSoDgiBROo0gNzAwOkWyMDpGsjA6gSBRsjAgpCBDqzE6SbJMKFEpOosgSbJBIKcgRbIxAD0NNAOLIEmyQiCnIEayMQBzDT4DiyBHKEkpsjAgryBJs7FBIK8gSbOxQiCnII0gNTAwOpcgTyw0MjqXIE+qNTQyNzIsNwCNDUgDgiBROleyRSCvIChGILAgQrMwKTqOAKYNhAOGIEcoNjMpLE0oOCksTCg2MCk6jgC3DegDmSDHKDE0Nyk7VFQkAOAN8gOZICJMRVZFTCI7TFY7IiBMSVZFUyI7TEk7IiBTQ09SRSI7U0MA6A38A5k6jgD0DUwElyAxOTgsMA=="],[344,"ERKLIFSzsjAgpyBNJLIiT1VUIE9GIEZMSVBTIjqNIDEyMDA6jgAnCxgBiSAxOTAAVAv0AU+yMTAyNKooNqq1KEmtOCmsMimsNDCqMTOqKEmrOKy1KEmtOCkprDIAcQv+AUOyNDY6SrIxMTqLIEcoSSmyMCCnIDU0MACWCwgCQ7I3NzqLIEcoSSmrMqy1KEcoSSmtMimyMSCnIEOyNzgAvAsSAkqyMzqXIE+rNDAstShHKEkprTIpOpcgT6o1NDIzMiwxMgDXCxwCiyBJskEgsCBJskIgpyBDsjgxOkqyMgDvCyYClyBPLEM6lyBPqjU0MjcyLEo6jgAQDLwCWLIwOg=="],[346,"ERQxqyhMVrE0KSCnIDExMAAsCZYAQbJMKLUouygxKaxDKSk6iyBHKEEpIKcgMTEwAGAJmwBCsqsxOosgTUSyMSCnIEKyTCi1KLsoMSmsQykpOosgRyhCKSCwIEKyQSCnIDExMACYCaAAgSBLsjEgpCBOOkcoTShLKSmyS6wyqrUouygxKawyKTqCIEs6VLJOrDKqOKu1KExWrTQpALgJqgCNIDEwMDA6gSBJsjAgpCA2MzqNIDUwMDqCIEkA5Am0AJcgMTAyNKooNqpTrDIprDQwqjExLDYyOosgTUSzsTIgpyCNIDgwMAAPCr4AmSDHKDE5KTqZOpkgIkZMSVBTIBEDsjAgpCA3OkOyqzEAIhSEF4EgSrIwIKQgMTU6iyDKKFEkLEmqMSwxKbLKKEEkLEqqMSwxKSCnIEOySgA7FI4XgiBKOosgQ7MwIKcgQkSyMTpDsjAAXRSYF1YoSSmyKEOrSUSrSaw1q1ApryAxNTpQskM6giBJAJQUohdMVrJWKDAprDE2qlYoMSk6U0OyVigyKaw0MDk2qlYoMymsMjU2qlYoNCmsMTaqVig1KQC7FKwXQ7JMVqw3qlNDrDOqSUSsMTE6Q7JDqzI1Nqy1KEOtMjU2KQDnFLYXiyBDs7FWKDYprDE2qlYoNykgsCBMVrMxILAgTFaxMjAgpyBCRLIRAUOqTFasMTA6iyBTQ7E2NTAwMCCnIFNDsjY1MDAwAD4SzglNJLIiTEVWRUwgQ0xFQVIhIjqNIDEyMDA6TFayTFaqMTqLIExWs7IyMCCnIDIzMTAAdRLYCUxWsjIwOo0gNTAwMDqNIDEwMDA6mSAiKioqIFlPVSBNQVNURVJFRCBJVCEgKioqIjqZAJ8S4gmZICJGSU5BTCBTQ09SRSI7U0M6mSAiUEFTU1dPUkQ6ICI7UFckANUS7AmZOpkgIlBSRVNTIEEgS0VZIjqBIERasjEgpCA5MDA6giBEWjqNIDExMDA6iSAyMTAwAPwSiBNWKDApsrUoTFatMTYpOlYo"],[350,"EQIQmAiLIEsksiJRIiCnIJkgxygxNDcpOoAAHRCiCIsgSySzsSJQIiCnIDIxOTAARhCsCFEksiIiOpcgMTk4LDA6hSAiUEFTU1dPUkQiO1EkOo0gNjAwMACBELYIiyBCRLIxIKcgTSSyIlRIQVQgUEFTU1dPUkQgSVMgTk9UIFZBTElEIjqNIDEyMDA6iSAyMTAwAJMQ/AhMSbIzOliyuyirVEkpALgQBgmNIDUwMDA6jSAxMDAwOpkgIlBBU1NXT1JEOiAiO1BXJADfEBAJmTqZICJQUkVTUyBBIEtFWSAoUT1USVRMRSkiOo0gMTEwMADzEBoJiyBLJLIiUSIgpw=="],[352,"EQQADA5WBKEgSyQ6iyBLJLIiIiCnIDExMTAAEg5gBI4AMQ6wBJk6mSBNJDqBIERasjEgpCA5MDA6giBEWjqOAFcOFAWXIDc4MSxZOpcgNzgyLFg6lyA3ODMsMDqeIDY1NTIwOo4Aig7QB5cgNTMyODAsMDqXIDUzMjgxLDA6lyA2NDYsMTqXIDY1MCwxMjg6WLK7KKtUSSkAsg7VB0myMDpKsjA6ULIwOk+yMDpYsjA6WbIwOkOyMDpRsjA6S7IwAOcO2geGIFYoNyk6QSSyIkJDREZHSEpLTE1OUFJTVFgiOlRUJLIiTEFTRVIgTUlSUk9SUyIA8Q7kB40gOTAwAA=="],[354,"EQZZslM6VbIxOlayMDpDsjA6SLIwOkxOsjAANwzGAkmyWaw4qlg6iyBDszYwIKcgTChDKbJJOkOyQ6oxOkxOskMASgzQAosgRyhJKbIwIKcgNzUwAH0M2gJRslU6iyBHKEkpqzKstShHKEkprTIpsjAgpyBVslY6VrJROkiySKoxOokgNzUwAJEM5AJVsqtWOlayq1E6SLJIqjEAxQzuAliyWKpVOlmyWapWOosgWLMwILAgWLE3ILAgWbMwILAgWbE3ILAgQ7GyNjAgpyCOAM8M+AKJIDcxMAD4DCADgSBRsjAgpCBMTqsxOkmyTChRKTqLIEcoSSmyMCCnII0gNQ=="],[356,"EQhMRUZUIjtUOyIgIEYgVEVTVFMiACcKyACNIDExMDA6iyBLJLIiUSIgpyCOAEIK0gCLIEsksiJGIiCnII0gODAwOokgMjYwAGoK3ABLssYoSyQpqzY0OosgS7MxILAgS7FOILAgVLOyMCCnIDIwMACdCuYARyhNKEspKbJLrDKqMasoRyhNKEspKatLrDIpOlSyVKsxOkmyTShLKTqNIDUwMAC3CvAAiyBNRLOxMiCnII0gODAwOokgMjYwAMEK+gCJIDE5MAD1CgQBiyBXIKcgU0OyU0OqVKw1qjMwOldOsjE6TSSyIkJVTExTRVlFISI6jSAxMjAwOo4AHQsOARIBQQAV//8fFf//HxX//x8V//8fFf//HxX//x8V//8fFf//HxX//x8V//8fFf//HxX//x8V//8fFf//HxX//x8V//8fB6CiChH8/wcT//8HE///BxP//wcT//8HE///BxP//wcS//8DEv//AxL//wMS//8DEv//AxL//wMR//8BEf//ARH//wER//8BEf//AUxBU0VSLU1JUlJPUlOgoKCgoDAxoDJBoKCgoAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/4IRAExBU0VSLU1JUlJPUlOgoKAAAAAAAAAAAAAOAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"]]};</script>
+<script src="../_web/c64.js"></script>
+<script src="../_web/drive.js"></script>
+<script src="../_web/roms.js"></script>
+<script src="../_web/page.js"></script>
+</body>
+</html>

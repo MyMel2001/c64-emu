@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wraparound</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../_web/style.css">
+</head>
+<body>
+<header>
+<a class="back" href="../index.html">All games</a>
+<h1>Wraparound</h1>
+<p class="lead">Plus shapes wrap around the edges of the board.</p>
+</header>
+<main>
+<div id="stage">
+<div id="view">
+<canvas id="screen" width="384" height="272" tabindex="0" aria-label="C64 screen"></canvas>
+<button id="play" type="button">Start</button>
+<div class="badge" id="loading" hidden>Loading</div>
+<div class="badge" id="paused" hidden>Paused</div>
+</div>
+<div id="keyboard" role="group" aria-label="C64 keyboard" hidden></div>
+</div>
+<div class="bar">
+<button id="pause" type="button" aria-pressed="false">Pause</button>
+<button id="fast" type="button" aria-pressed="false">Fast forward</button>
+<button id="reset" type="button">Restart</button>
+<button id="mute" type="button" aria-pressed="false">Sound is on</button>
+<button id="keys" type="button" aria-pressed="false">C64 keyboard</button>
+<button id="full" type="button">Full screen</button>
+<a class="button main" href="wraparound.d64" download>Download disk image (.d64)</a>
+</div>
+<p id="note" role="status"></p>
+<div class="bar" id="saves" hidden>
+<span>This game saved files in this browser.</span>
+<button id="get-saves" type="button">Disk with your files</button>
+<button id="drop-saves" type="button">Erase them</button>
+</div>
+<h2>How to play</h2>
+<pre>KEYS A-Y PRESS THE MATCHING SQUARE.
+TURN ALL LIGHTS (*) OFF (.).
+FEWER PRESSES SCORE MORE. Q GIVES UP.</pre>
+<h2>Levels and passwords</h2>
+<p>There are 20 levels, each harder than the last, and 3 lives per sitting. An 8-letter password is shown before every level and on game over. It stores your level and score, so no disk is needed.</p>
+<p>On the title screen press <strong>N</strong> for a new game, <strong>P</strong> to type a password, or <strong>Q</strong> to quit. Between levels, <strong>Q</strong> returns to the title.</p>
+<h2>Keyboard</h2>
+<p>Type as you would on a C64. The arrow keys are the cursor keys. <kbd>Esc</kbd> is RUN/STOP, <kbd>Backspace</kbd> is DEL, <kbd>Alt</kbd> is the Commodore key and <kbd>Page Up</kbd> is RESTORE.</p>
+<h2>Controller</h2>
+<p id="pad-state" role="status"></p>
+<p>Back (Select, Share) switches between playing and typing. When typing, the D-pad picks a key on the on-screen keyboard, A presses it, B is DEL, X is Space, Y is SHIFT and Start is RETURN. </p>
+<details>
+<summary>Buttons, and how to change them</summary>
+<table><tbody id="binds"></tbody></table>
+<p><button id="pad-reset" type="button" hidden>Back to the original buttons</button></p>
+</details>
+</main>
+<footer>Runs in a small C64 emulator inside this page.</footer>
+<script>window.PROGRAM = {"pad":{"a":"SPACE","b":"RETURN","start":"N","lt":"Q","rt":"P"},"joystick":false,"chords":false,"typing":true,"first":"N","id":"games/wraparound","name":"wraparound","file":"WRAPAROUND","disk":[[336,"EQoBCCEIAQCPIFdSQVBBUk9VTkQgLSBDNjQgQkFTSUMgVjIANwgCAElEsjEyOk1EsjI6iSAyMDAwAFEIZACBIEmyMCCkIDI0OkcoSSmyMDqCIEkAbQhuAE6yMqq1KChMVqoxKa0yKTpUsk6sMqo0AJIIeACBIE2yMSCkIE46ULK1KLsoMSmsMjUpOo0gNDAwOoIgTQC+CIIARrIwOoEgSbIwIKQgMjQ6RrJGqkcoSSk6giBJOosgRrIwIKcgMTIwAM8IjACNIDEwMDA6jSA0OTAA+wiWAFiyMDpZsjE5Oo0gMTMwMDqZICJQUkVTU0VTIExFRlQiO1Q7IiAgIgATCQBGQ7JDqzI1Nqy1KEOtMjU2KQAmE7YXiyBDs7FWKDYprDE2qlYoNykgsCBMVrMxILAgTFaxMjAgpyBCRLIxACwTwBeOAAAAMQBhEoQXgSBKsjAgpCAxNTqLIMooUSQsSaoxLDEpssooQSQsSqoxLDEpIKcgQ7JKAHoSjheCIEo6iyBDszAgpyBCRLIxOkOyMACcEpgXVihJKbIoQ6tJRKtJrDWrUCmvIDE1OlCyQzqCIEkA0xKiF0xWslYoMCmsMTaqVigxKTpTQ7JWKDIprDQwOTaqVigzKawyNTaqVig0KawxNqpWKDUpAPoSrBdDskxWrDeqU0OsM6pJRKwxMToRDEEgS0VZIjqBIERasjEgpCA5MDA6giBEWjqNIDExMDA6iSAyMTAwADsRiBNWKDApsrUoTFatMTYpOlYoMSmyTFarMTasVigwKTpUslNDAG4RkhOBIEmyNSCkIDIgqSCrMTpWKEkpslSrMTastShUrTE2KTpUsrUoVK0xNik6giBJALERnBNDskxWrDeqU0OsM6pJRKwxMTpDskOrMjU2rLUoQ60yNTYpOlYoNimytShDrTE2KTpWKDcpskOrMTasVig2KQDgEaYTUFcksiIiOlCyMDqBIEmyMCCkIDc6ULIoVihJKapJRKpJrDWqUCmvIDE1AP4RsBNQVySyUFck"],[340,"EQ4iO1BXJAAeDxAJmTqZICJQUkVTUyBBIEtFWSAoUT1USVRMRSkiOo0gMTEwMAAyDxoJiyBLJLIiUSIgpyAyMTAwAFgPJAlXTrIwOo0gMTAwMDqXIDE5OCwwOo0gMTAwOpcgNjQ2LDEAag8uCYsgV06yMSCnIDI1MDAAnQ84CUxJskxJqzE6iyBMSbEwIKcgTSSyIlRSWSBBR0FJTiEiOo0gMTIwMDqJIDIzMTAAvw9CCY0gNTAwMDqNIDEwMDA6mSAiR0FNRSBPVkVSIjqZAOwPTAmZICJDT05USU5VRSBBTlkgVElNRSBXSVRIOiI6mTqZICIgICI7UFckACIQVg=="],[342,"ERBPVU5EIgAFDeQHjSA5MDAAGA00CJkgxygxNDcpO1RUJDqZAEQNPgiZICJLRVlTIEEtWSBQUkVTUyBUSEUgTUFUQ0hJTkcgU1FVQVJFLiIAaQ1ACJkgIlRVUk4gQUxMIExJR0hUUyAoKikgT0ZGICguKS4iAJcNQgiZICJGRVdFUiBQUkVTU0VTIFNDT1JFIE1PUkUuIFEgR0lWRVMgVVAuIgCdDUQImQDKDUYImSAiUExVUyBTSEFQRVMgV1JBUCBBUk9VTkQgVEhFIEVER0VTIE9GIgDdDUgImSAiVEhFIEJPQVJELiIABg6ECJk6mSAiTj1ORVcgR0FNRSAgUA=="],[344,"ERKyQaw1qkI6RyhRKbIxq0coUSk6jgA+C+oBgSBSsjAgpCA0OoEgQ7IwIKQgNDpQslKsNapDOo0gNTAwOoIgQzqCIFI6jgBbC/QBT7IxMDI0qig1qlKsMimsNDCqMTSqQ6wzAIcL/gGXIE8sUKoxOkNMsjExOkNIsjQ2OosgRyhQKSCnIENMsjc6Q0iyNDIArwsIApcgT6oxLENIOpcgT6o1NDI3MiwxOpcgT6o1NDI3MyxDTDqOAL0LhAOGIEcoMjQpOo4AzgvoA5kgxygxNDcpO1RUJAD3C/IDmSAiTEVWRUwiO0xWOyIgTElWRVMiO0xJOyIgU0NPUkUiO1NDAA=="],[346,"ERSgAI0gMTEwMDqLIEsksiJRIiCnII4ANQmqAFCyxihLJCmrNjU6iyBQszAgsCBQsTI0IKcgMTYwAHMJtABUslSrMTqNIDQwMDqNIDQ5MDpYsjA6WbIxOTqNIDEzMDA6mSAiUFJFU1NFUyBMRUZUIjtUOyIgICIAkwm+AEayMDqBIEmyMCCkIDI0OkayRqpHKEkpOoIgSQDJCcgAiyBGsjAgpyBTQ7JTQ6pUrDWqMTA6V06yMTpNJLIiQUxMIERBUkshIjqNIDEyMDA6jgDXCdIAiyBUsjAgpyCOAOEJ3ACJIDE2MAD8CZABUrK1KFCtNSk6Q7JQq1KsNTqNIDQ1MA=="],[348,"EQGqyihBJCxQqjEsMSk6giBJOo4AFhJwF0JEsjE6iyDDKFEkKbOxOCCnII4AMhJ6F0JEsjA6ULIwOoEgSbIwIKQgNzpDsqsxAGEShBeBIEqyMCCkIDE1OosgyihRJCxJqjEsMSmyyihBJCxKqjEsMSkgpyBDskoAehKOF4IgSjqLIEOzMCCnIEJEsjE6Q7IwAJwSmBdWKEkpsihDq0lEq0msNatQKa8gMTU6ULJDOoIgSQDTEqIXTFayVigwKawxNqpWKDEpOlNDslYoMimsNDA5NqpWKDMprDI1NqpWKDQprDE2qlYoNSkA+hKsF0OyTFasN6pTQ6wzqklErDExOg=="],[350,"EQIJmTqZICJQUkVTUyBBIEtFWSI6gSBEWrIxIKQgNjAwOoIgRFo6jSAxMTAwOokgMjEwMABIEMQJU0OyU0OqTFasMTA6iyBTQ7E2NTAwMCCnIFNDsjY1MDAwAH0QzglNJLIiTEVWRUwgQ0xFQVIhIjqNIDEyMDA6TFayTFaqMTqLIExWs7IyMCCnIDIzMTAAtBDYCUxWsjIwOo0gNTAwMDqNIDEwMDA6mSAiKioqIFlPVSBNQVNURVJFRCBJVCEgKioqIjqZAN4Q4gmZICJGSU5BTCBTQ09SRSI7U0M6mSAiUEFTU1dPUkQ6ICI7UFckABQR7AmZOpkgIlBSRVNTIA=="],[352,"EQQ9UEFTU1dPUkQgIFE9UVVJVCIALQ6OCI0gMTEwMDqLIEsksiJOIiCnIExWsjE6U0OyMDqJIDIzMDAARw6YCIsgSySyIlEiIKcgmSDHKDE0Nyk6gABcDqIIiyBLJLOxIlAiIKcgMjE5MACFDqwIUSSyIiI6lyAxOTgsMDqFICJQQVNTV09SRCI7USQ6jSA2MDAwAMAOtgiLIEJEsjEgpyBNJLIiVEhBVCBQQVNTV09SRCBJUyBOT1QgVkFMSUQiOo0gMTIwMDqJIDIxMDAA0g78CExJsjM6WLK7KKtUSSkA9w4GCY0gNTAwMDqNIDEwMDA6mSAiUEFTU1dPUkQ6IA=="],[354,"EQb/C/wDmTqOAAsMTASXIDE5OCwwACMMVgShIEskOosgSySyIiIgpyAxMTEwACkMYASOAEgMsASZOpkgTSQ6gSBEWrIxIKQgOTAwOoIgRFo6jgBuDBQFlyA3ODEsWTqXIDc4MixYOpcgNzgzLDA6niA2NTUyMDqOAKEM0AeXIDUzMjgwLDA6lyA1MzI4MSwwOpcgNjQ2LDE6lyA2NTAsMTI4OliyuyirVEkpAMkM1QdJsjA6SrIwOlCyMDpPsjA6WLIwOlmyMDpDsjA6UbIwOkuyMAD7DNoHhiBWKDcpOkEksiJCQ0RGR0hKS0xNTlBSU1RYIjpUVCSyIldSQVBBUg=="],[356,"EQgADQqVAYsgTUSyMSCnIDQzMABJCpoBRFKyqzE6REOyMDqNIDQ2MDpEUrIxOo0gNDYwOkRSsjA6REOyqzE6jSA0NjA6REOyMTqNIDQ2MABPCqQBjgCHCq4BRFKyqzE6REOyqzE6jSA0NjA6REOyMTqNIDQ2MDpEUrIxOo0gNDYwOkRDsqsxOo0gNDYwAI0KuAGOAJ8KwgFBslI6QrJDOokgNDgwANQKzAFBslKqRFI6QrJDqkRDOosgTUSyMiCnIEGyQas1rLUoQa01KTpCskKrNay1KEKtNSkA9ArWAYsgQbMwILAgQbE0ILAgQrMwILAgQrE0IKcgjgAOC+ABURIBQQAV//8fFf//HxX//x8V//8fFf//HxX//x8V//8fFf//HxX//x8V//8fFf//HxX//x8V//8fFf//HxX//x8V//8fCaiqChH8/wcT//8HE///BxP//wcT//8HE///BxP//wcS//8DEv//AxL//wMS//8DEv//AxL//wMR//8BEf//ARH//wER//8BEf//AVdSQVBBUk9VTkSgoKCgoKCgoDAxoDJBoKCgoAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/4IRAFdSQVBBUk9VTkSgoKCgoKAAAAAAAAAAAAAMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"]]};</script>
+<script src="../_web/c64.js"></script>
+<script src="../_web/drive.js"></script>
+<script src="../_web/roms.js"></script>
+<script src="../_web/page.js"></script>
+</body>
+</html>

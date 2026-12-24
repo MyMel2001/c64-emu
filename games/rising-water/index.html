@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rising Water</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../_web/style.css">
+</head>
+<body>
+<header>
+<a class="back" href="../index.html">All games</a>
+<h1>Rising Water</h1>
+<p class="lead">The flood starts soon.</p>
+</header>
+<main>
+<div id="stage">
+<div id="view">
+<canvas id="screen" width="384" height="272" tabindex="0" aria-label="C64 screen"></canvas>
+<button id="play" type="button">Start</button>
+<div class="badge" id="loading" hidden>Loading</div>
+<div class="badge" id="paused" hidden>Paused</div>
+</div>
+<div id="keyboard" role="group" aria-label="C64 keyboard" hidden></div>
+</div>
+<div class="bar">
+<button id="pause" type="button" aria-pressed="false">Pause</button>
+<button id="fast" type="button" aria-pressed="false">Fast forward</button>
+<button id="reset" type="button">Restart</button>
+<button id="mute" type="button" aria-pressed="false">Sound is on</button>
+<button id="keys" type="button" aria-pressed="false">C64 keyboard</button>
+<button id="full" type="button">Full screen</button>
+<a class="button main" href="rising-water.d64" download>Download disk image (.d64)</a>
+</div>
+<p id="note" role="status"></p>
+<div class="bar" id="saves" hidden>
+<span>This game saved files in this browser.</span>
+<button id="get-saves" type="button">Disk with your files</button>
+<button id="drop-saves" type="button">Erase them</button>
+</div>
+<h2>How to play</h2>
+<pre>WASD MOVES. SPACE ROTATES. F FLOWS.
+CONNECT THE LEFT TAP TO THE DRAIN.</pre>
+<h2>Levels and passwords</h2>
+<p>There are 20 levels, each harder than the last, and 3 lives per sitting. An 8-letter password is shown before every level and on game over. It stores your level and score, so no disk is needed.</p>
+<p>On the title screen press <strong>N</strong> for a new game, <strong>P</strong> to type a password, or <strong>Q</strong> to quit. Between levels, <strong>Q</strong> returns to the title.</p>
+<h2>Keyboard</h2>
+<p>Type as you would on a C64. The arrow keys are the cursor keys. <kbd>Esc</kbd> is RUN/STOP, <kbd>Backspace</kbd> is DEL, <kbd>Alt</kbd> is the Commodore key and <kbd>Page Up</kbd> is RESTORE.</p>
+<h2>Controller</h2>
+<p id="pad-state" role="status"></p>
+<p>Back (Select, Share) switches between playing and typing. When typing, the D-pad picks a key on the on-screen keyboard, A presses it, B is DEL, X is Space, Y is SHIFT and Start is RETURN. </p>
+<details>
+<summary>Buttons, and how to change them</summary>
+<table><tbody id="binds"></tbody></table>
+<p><button id="pad-reset" type="button" hidden>Back to the original buttons</button></p>
+</details>
+</main>
+<footer>Runs in a small C64 emulator inside this page.</footer>
+<script>window.PROGRAM = {"pad":{"up":"W","left":"A","down":"S","right":"D","a":"SPACE","b":"RETURN","start":"N","x":"F","lt":"Q","rt":"P"},"joystick":false,"chords":false,"typing":false,"first":"N","id":"games/rising-water","name":"rising-water","file":"RISING-WATER","disk":[[336,"EQoBCCMIAQCPIFJJU0lORyBXQVRFUiAtIEM2NCBCQVNJQyBWMgA6CAIASUSyMTg1Ok1EsjE6iSAyMDAwAFYIZABXsjSqtShMVq00KTqLIFexOCCnIFeyOAB5CGcAjSAxMDAwOpkgIkxBWUlORyBUSEUgUElQRVMuLi4iAKMIaQBIsjSqtShMVq04KTqBIEmyMCCkIFesSKsxOkuytSi7KDEprDQpAMkIbABHKEkpssUoyigiMDMwNjEyMDkiLEusMqoxLDIpKTqCIEkA5QhuAFOytSi7KDEprEgpOliyMDpZslM6RrI4ABUJeABJslmsV6pYOkWyMjqLIFizV6sxIBELVrJMVqoxOosgTFazsjIwIKcgMjMxMAA3E9gJTFayMjA6jSA1MDAwOo0gMTAwMDqZICIqKiogWU9VIE1BU1RFUkVEIElUISAqKioiOpkAYRPiCZkgIkZJTkFMIFNDT1JFIjtTQzqZICJQQVNTV09SRDogIjtQVyQAlxPsCZk6mSAiUFJFU1MgQSBLRVkiOoEgRFqyMSCkIDkwMDqCIERaOo0gMTEwMDqJIDIxMDAAvhOIE1YoMCmytShMVq0xNik6VigxKbJMVqsxNqxWKDApOlSyU0MA8ROSE4EgSbI1IKQgMiCpIKsxOlYoSSmyVKsxNqy1KFStMTYpOlSytSgRDDgsMDqFICJQQVNTV09SRCI7USQ6jSA2MDAwAEMRtgiLIEJEsjEgpyBNJLIiVEhBVCBQQVNTV09SRCBJUyBOT1QgVkFMSUQiOo0gMTIwMDqJIDIxMDAAVRH8CExJsjM6WLK7KKtUSSkAehEGCY0gNTAwMDqNIDEwMDA6mSAiUEFTU1dPUkQ6ICI7UFckAKEREAmZOpkgIlBSRVNTIEEgS0VZIChRPVRJVExFKSI6jSAxMTAwALURGgmLIEsksiJRIiCnIDIxMDAA2xEkCVdOsjA6jSAxMDAwOpcgMTk4LDA6jSAxMDA6lyA2NDYsMQDtES4JiyBXTrIxIKcgMjUwAM0UjheCIEo6iyBDszAgpyBCRLIxOkOyMAAfFZgXVihJKbIoQ6tJRKtJrDWrUCmvIDE1OlCyQzqCIEkAVhWiF0xWslYoMCmsMTaqVigxKTpTQ7JWKDIprDQwOTaqVigzKawyNTaqVig0KawxNqpWKDUpAH0VrBdDskxWrDeqU0OsM6pJRKwxMTpDskOrMjU2rLUoQ60yNTYpAKkVtheLIEOzsVYoNimsMTaqVig3KSCwIExWszEgsCBMVrEyMCCnIEJEsjEArxXAF44AAAAxAOQUhBeBIEqyMCCkIDE1OosgyihRJCxJqjEsMSmyyihBJCxKqjEsMSkgpyBDskoA/REOIERasjEgpCA5MDA6giBEWjqOACoPFAWXIDc4MSxZOpcgNzgyLFg6lyA3ODMsMDqeIDY1NTIwOo4AXQ/QB5cgNTMyODAsMDqXIDUzMjgxLDA6lyA2NDYsMTqXIDY1MCwxMjg6WLK7KKtUSSkAhQ/VB0myMDpKsjA6ULIwOk+yMDpYsjA6WbIwOkOyMDpRsjA6S7IwALkP2geGIFYoNyk6QSSyIkJDREZHSEpLTE1OUFJTVFgiOlRUJLIiUklTSU5HIFdBVEVSIgDDD+QHjSA5MDAA1g80CJkgxygxNDcpO1RUJDqZAAIQPgiZICJXQVNEIE1PVkVTLiBTUEFDRSA="],[342,"ERApDZoBiyBZslQgpyBTQ7JTQ6paqjMwOldOsjE6TSSyIklUIEZMT1dTISI6jSAxMjAwOo4ASg2kAU0ksiJMRUFLISI6jSAxMjAwOosgWrOyNCCnII4Acg2uAVqyWqs0OoEgSbIwIKQgV6xIqzE6jSA1MDA6giBJOokgMjEwAKEN9AFPsjEwMjSqKDeqtShJrVcprDIprDQwqjIwq1eqKEmrV6y1KEmtVykprDIAuw3+AVCyODE6iyBHKEkpsjEwIKcgULI2NwDPDQgCiyBHKEkpsjUgpyBQsjkzAOQNEgKLIEcoSSmyMyCnIFCyMTA5APkNHAKLIEcoSSmyNiCnIA=="],[344,"ERLwAIsgSySyIlciIK8gUrEwIKcgUrJSqzEALwv6AIsgSySyIlMiIK8gUrNIqzEgpyBSslKqMQBKCwQBiyBLJLIiQSIgryBDsTAgpyBDskOrMQBnCw4BiyBLJLIiRCIgryBDs1erMSCnIEOyQ6oxAHgLGAGLIEsksiJRIiCnII4AiwsiAYsgSySyIkYiIKcgMzUwAJ8LLAGLIEsks7EiICIgpyAyMjAA2gs2AUmyUqxXqkM6jSA3MDA6jSA1MDA6iyBNRLIyIK8gQ7NXqzEgpyBJskmqMTqNIDcwMDqNIDUwMADzC0ABWrJaqzE6iyBNRLIxIKcgWrJaqzEAAwxKAQ=="],[346,"ERSvICi7KDEpsy41ILAgSLIxKSCnIDE1MAAxCXoAiyBYslerMSCvILsoMSmzLjQgpyAxNTAASgl9AESyMTqLILsoMSmzLjUgpyBEsqsxAGYJggCLIFmqRLMwILAgWapEsbJIIKcgRLKrRACNCYcAiyAoRLKrMSCvIEayMSkgsCAoRLIxIK8gRrI0KSCnIDE1MACiCYwARbI0OosgRLKrMSCnIEWyMQDHCZYARyhJKbJGqkU6iyBFsjIgpyBYsliqMTpGsjg6iSAxNzAA4gmgAFmyWapEOkayMTqLIESyqzEgpyBGsjQA8gmqAIsgWLNXIKcgMTIwACgKtABUslk6gREDVK0xNik6giBJADQUnBNDskxWrDeqU0OsM6pJRKwxMTpDskOrMjU2rLUoQ60yNTYpOlYoNimytShDrTE2KTpWKDcpskOrMTasVig2KQBjFKYTUFcksiIiOlCyMDqBIEmyMCCkIDc6ULIoVihJKapJRKpJrDWqUCmvIDE1AIEUsBNQVySyUFckqsooQSQsUKoxLDEpOoIgSTqOAJkUcBdCRLIxOosgwyhRJCmzsTggpyCOALUUehdCRLIwOlCyMDqBIEmyMCCkIDc6Q7KrMQDkFIQXgSBKsjAgpCAxNTqLIMooUSQsSaoxLDEpssooQSQsSqoxLDEpIKcgQ7JKAP0RATAAIBI4CUxJskxJqzE6iyBMSbEwIKcgTSSyIlRSWSBBR0FJTiEiOo0gMTIwMDqJIDIzMTAAQhJCCY0gNTAwMDqNIDEwMDA6mSAiR0FNRSBPVkVSIjqZAG8STAmZICJDT05USU5VRSBBTlkgVElNRSBXSVRIOiI6mTqZICIgICI7UFckAKUSVgmZOpkgIlBSRVNTIEEgS0VZIjqBIERasjEgpCA2MDA6giBEWjqNIDExMDA6iSAyMTAwAMsSxAlTQ7JTQ6pMVqwxMDqLIFNDsTY1MDAwIKcgU0OyNjUwMDAAABPOCU0ksiJMRVZFTCBDTEVBUiEiOo0gMTIwMDpM"],[350,"EQJST1RBVEVTLiBGIEZMT1dTLiIALRBACJkgIkNPTk5FQ1QgVEhFIExFRlQgVEFQIFRPIFRIRSBEUkFJTi4iADMQQgiZAGAQRAiZICJUSEUgRkxPT0QgU1RBUlRTIFNPT04uIFdPUksgUVVJQ0tMWS4iAIkQhAiZOpkgIk49TkVXIEdBTUUgIFA9UEFTU1dPUkQgIFE9UVVJVCIAsBCOCI0gMTEwMDqLIEsksiJOIiCnIExWsjE6U0OyMDqJIDIzMDAAyhCYCIsgSySyIlEiIKcgmSDHKDE0Nyk6gADfEKIIiyBLJLOxIlAiIKcgMjE5MAAIEawIUSSyIiI6lyAxOQ=="],[352,"EQRQsjExMgAPDiYCiyBHKEkpsjEyIKcgULIxMTAAJA4wAosgRyhJKbI5IKcgULIxMjUAPA46ApcgTyxQOpcgT6o1NDI3Miw1Oo4AZQ68AkcoSSmyRyhJKawyOosgRyhJKbExNSCnIEcoSSmyRyhJKasxNQBrDsYCjgB5DoQDhiBHKDY0KTqOAIoO6AOZIMcoMTQ3KTtUVCQAsw7yA5kgIkxFVkVMIjtMVjsiIExJVkVTIjtMSTsiIFNDT1JFIjtTQwC7DvwDmTqOAMcOTASXIDE5OCwwAN8OVgShIEskOosgSySyIiIgpyAxMTEwAOUOYASOAAQPsASZOpkgTSQ6gQ=="],[354,"EQaLIFqxMCCnIDIxMAATDF4BWLIwOlmyUzpGsjgANAxoAUmyWaxXqlg6iyAoRyhJKSCvIEYpsjAgpyA0MjAAVAxyAY0gNTAwOpcgT6o1NDI3MiwxNDpFskcoSSmrRgB2DHwBiyBFsjIgpyBYsliqMTpGsjg6iyBYslcgpyA0MTAAjAx+AYsgRbI4IKcgWLJYqzE6RrIyAKIMgAGLIEWyMSCnIFmyWasxOkayNAC4DIIBiyBFsjQgpyBZslmqMTpGsjEA3AyGAYsgWLMwILAgWLGyVyCwIFmzMCCwIFmxskggpyA0MjAA9QyQAYEgUbIxIKQgODA6giBROokgMzYwAA=="],[356,"EQggSbIwIKQgV6xIqzE6gSBLsjEgpCC1KLsoMSmsNCk6jSA3MDA6giBLOoIgSQBjCr4AQ7IwOlKyMDpaslesSKw0qjQwq0xWrDI6jSAxMDAwOoEgSbIwIKQgV6xIqzE6jSA1MDA6giBJAJsKyACXIDEwMjSqKDeqU6wyKaw0MKoxOatXLDYyOpcgMTAyNKooN6pUrDIprDQwqjIwqlcsNjIAvwrSAJkgxygxOSk6mTqZICJUVVJOUyBMRUZUIjtaOyIgICIA3grcAEmyUqxXqkM6jSA1MDA6lyBPLMIoTymqMTI4APcK5gCNIDExMDA6SbJSrFeqQzqNIDUwMAASCxIBQQAV//8fFf//HxX//x8V//8fFf//HxX//x8V//8fFf//HxX//x8V//8fFf//HxX//x8V//8fFf//HxX//x8V//8fB6CiChH8/wcT//8HE///BxP//wcT//8HE///BxP//wcS//8DEv//AxL//wMS//8DEv//AxL//wMR//8BEf//ARH//wER//8BEf//AVJJU0lORy1XQVRFUqCgoKCgoDAxoDJBoKCgoAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/4IRAFJJU0lORy1XQVRFUqCgoKAAAAAAAAAAAAAOAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"]]};</script>
+<script src="../_web/c64.js"></script>
+<script src="../_web/drive.js"></script>
+<script src="../_web/roms.js"></script>
+<script src="../_web/page.js"></script>
+</body>
+</html>

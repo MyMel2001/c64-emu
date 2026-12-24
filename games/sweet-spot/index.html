@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sweet Spot</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../_web/style.css">
+</head>
+<body>
+<header>
+<a class="back" href="../index.html">All games</a>
+<h1>Sweet Spot</h1>
+<p class="lead">Stop the needle inside the marked zone.</p>
+</header>
+<main>
+<div id="stage">
+<div id="view">
+<canvas id="screen" width="384" height="272" tabindex="0" aria-label="C64 screen"></canvas>
+<button id="play" type="button">Start</button>
+<div class="badge" id="loading" hidden>Loading</div>
+<div class="badge" id="paused" hidden>Paused</div>
+</div>
+<div id="keyboard" role="group" aria-label="C64 keyboard" hidden></div>
+</div>
+<div class="bar">
+<button id="pause" type="button" aria-pressed="false">Pause</button>
+<button id="fast" type="button" aria-pressed="false">Fast forward</button>
+<button id="reset" type="button">Restart</button>
+<button id="mute" type="button" aria-pressed="false">Sound is on</button>
+<button id="keys" type="button" aria-pressed="false">C64 keyboard</button>
+<button id="full" type="button">Full screen</button>
+<a class="button main" href="sweet-spot.d64" download>Download disk image (.d64)</a>
+</div>
+<p id="note" role="status"></p>
+<div class="bar" id="saves" hidden>
+<span>This game saved files in this browser.</span>
+<button id="get-saves" type="button">Disk with your files</button>
+<button id="drop-saves" type="button">Erase them</button>
+</div>
+<h2>How to play</h2>
+<pre>PRESS SPACE TO STOP THE NEEDLE.
+FIVE HITS CLEAR. THREE MISSES FAIL.</pre>
+<h2>Levels and passwords</h2>
+<p>There are 20 levels, each harder than the last, and 3 lives per sitting. An 8-letter password is shown before every level and on game over. It stores your level and score, so no disk is needed.</p>
+<p>On the title screen press <strong>N</strong> for a new game, <strong>P</strong> to type a password, or <strong>Q</strong> to quit. Between levels, <strong>Q</strong> returns to the title.</p>
+<h2>Keyboard</h2>
+<p>Type as you would on a C64. The arrow keys are the cursor keys. <kbd>Esc</kbd> is RUN/STOP, <kbd>Backspace</kbd> is DEL, <kbd>Alt</kbd> is the Commodore key and <kbd>Page Up</kbd> is RESTORE.</p>
+<h2>Controller</h2>
+<p id="pad-state" role="status"></p>
+<p>Back (Select, Share) switches between playing and typing. When typing, the D-pad picks a key on the on-screen keyboard, A presses it, B is DEL, X is Space, Y is SHIFT and Start is RETURN. </p>
+<details>
+<summary>Buttons, and how to change them</summary>
+<table><tbody id="binds"></tbody></table>
+<p><button id="pad-reset" type="button" hidden>Back to the original buttons</button></p>
+</details>
+</main>
+<footer>Runs in a small C64 emulator inside this page.</footer>
+<script>window.PROGRAM = {"pad":{"a":"SPACE","b":"RETURN","start":"N","lt":"Q","rt":"P"},"joystick":false,"chords":false,"typing":true,"first":"N","id":"games/sweet-spot","name":"sweet-spot","file":"SWEET-SPOT","disk":[[336,"EQoBCCEIAQCPIFNXRUVUIFNQT1QgLSBDNjQgQkFTSUMgVjIAOAgCAElEsjEwMzpNRLIwOokgMjAwMABECGQASLIwOk2yMABnCG4AjSAxMDAwOleyOKu1KExWrTMpOosgV7MxIKcgV7IxAJsIeABasjSqtSi7KDEprCgzMKtXKSk6mSAiSElUUyI7SDsiT0YgNSAgIE1JU1NFUyI7TQDGCIIAgSBJsjAgpCAzODpDsjQ1OosgSbGyWiCvIEmzWqpXIKcgQ7IxNjAA8QiMAJcgMTAyNKoxMqw0MKpJLEM6lyA1NTI5NqoxMqw0MKpJLDU6giBJACoJlgBYsjA6RLIxOg=="],[338,"EQw4IKcgjgAPEXoXQkSyMDpQsjA6gSBJsjAgpCA3OkOyqzEAPhGEF4EgSrIwIKQgMTU6iyDKKFEkLEmqMSwxKbLKKEEkLEqqMSwxKSCnIEOySgBXEY4XgiBKOosgQ7MwIKcgQkSyMTpDsjAAeRGYF1YoSSmyKEOrSUSrSaw1q1ApryAxNTpQskM6giBJALARohdMVrJWKDAprDE2qlYoMSk6U0OyVigyKaw0MDk2qlYoMymsMjU2qlYoNCmsMTaqVig1KQDXEawXQ7JMVqw3qlNDrDOqSUSsMTE6Q7JDqzI1Nqy1KEOtMjU2KQADErYXiyBDs7FWKDYprDE2qlYoNw=="],[340,"EQ6NIDExMDA6iSAyMTAwACUPxAlTQ7JTQ6pMVqwxMDqLIFNDsTY1MDAwIKcgU0OyNjUwMDAAWg/OCU0ksiJMRVZFTCBDTEVBUiEiOo0gMTIwMDpMVrJMVqoxOosgTFazsjIwIKcgMjMxMACRD9gJTFayMjA6jSA1MDAwOo0gMTAwMDqZICIqKiogWU9VIE1BU1RFUkVEIElUISAqKioiOpkAuw/iCZkgIkZJTkFMIFNDT1JFIjtTQzqZICJQQVNTV09SRDogIjtQVyQA8Q/sCZk6mSAiUFJFU1MgQSBLRVkiOoEgRFqyMSCkIDkwMDqCIERaOo0gMTEwMDqJIDIxMA=="],[342,"ERAiIKcgTFayMTpTQ7IwOokgMjMwMAAkDZgIiyBLJLIiUSIgpyCZIMcoMTQ3KTqAADkNogiLIEsks7EiUCIgpyAyMTkwAGINrAhRJLIiIjqXIDE5OCwwOoUgIlBBU1NXT1JEIjtRJDqNIDYwMDAAnQ22CIsgQkSyMSCnIE0ksiJUSEFUIFBBU1NXT1JEIElTIE5PVCBWQUxJRCI6jSAxMjAwOokgMjEwMACvDfwITEmyMzpYsrsoq1RJKQDUDQYJjSA1MDAwOo0gMTAwMDqZICJQQVNTV09SRDogIjtQVyQA+w0QCZk6mSAiUFJFU1MgQSBLRVkgKFE9VElUTEUpIg=="],[344,"ERJJOyIgU0NPUkUiO1NDAA8L/AOZOo4AGwtMBJcgMTk4LDAAMwtWBKEgSyQ6iyBLJLIiIiCnIDExMTAAOQtgBI4AWAuwBJk6mSBNJDqBIERasjEgpCA5MDA6giBEWjqOAH4LFAWXIDc4MSxZOpcgNzgyLFg6lyA3ODMsMDqeIDY1NTIwOo4AsQvQB5cgNTMyODAsMDqXIDUzMjgxLDA6lyA2NDYsMTqXIDY1MCwxMjg6WLK7KKtUSSkA2QvVB0myMDpKsjA6ULIwOk+yMDpYsjA6WbIwOkOyMDpRsjA6S7IwAAsM2geGIFYoNyk6QSSyIkJDREZHSEpLTE1OUFJTVA=="],[346,"ERSXIDE5OCwwOlOyMaq1KExWrTgpOosgTUSyMiCnIIEgUbIxIKQgNTAwOoIgUQBYCZsAiyBNRLIyIKcggSBJsjAgpCAzODqXIDEwMjSqMTKsNDCqSSw0NTqCIEkAigmgAJcgMTAyNKoxMaw0MKpYLDMyOliyWKpErFM6iyBYsbIzOCCnIFiyMzg6RLKrMQCfCaoAiyBYs7IwIKcgWLIwOkSyMQDECbQAiyBNRLIxIK8guygxKbMuMiCnIFOyMaq1KLsoMSmsMykA7Am+AJcgMTAyNKoxMaw0MKpYLDIyOpcgNTUyOTaqMTGsNDCqWCw3ABYKyACBIFGyMSCkIDQwqw=="],[348,"ACEpILAgTFazMSCwIExWsTIwIKcgQkSyMQAJEsAXjgAAADEAPhGEF4EgSrIwIKQgMTU6iyDKKFEkLEmqMSwxKbLKKEEkLEqqMSwxKSCnIEOySgBXEY4XgiBKOosgQ7MwIKcgQkSyMTpDsjAAeRGYF1YoSSmyKEOrSUSrSaw1q1ApryAxNTpQskM6giBJALARohdMVrJWKDAprDE2qlYoMSk6U0OyVigyKaw0MDk2qlYoMymsMjU2qlYoNCmsMTaqVig1KQDXEawXQ7JMVqw3qlNDrDOqSUSsMTE6Q7JDqzI1Nqy1KEOtMjU2KQADErYXiyBDs7FWKDYprDE2qlYoNw=="],[350,"EQIwABgQiBNWKDApsrUoTFatMTYpOlYoMSmyTFarMTasVigwKTpUslNDAEsQkhOBIEmyNSCkIDIgqSCrMTpWKEkpslSrMTastShUrTE2KTpUsrUoVK0xNik6giBJAI4QnBNDskxWrDeqU0OsM6pJRKwxMTpDskOrMjU2rLUoQ60yNTYpOlYoNimytShDrTE2KTpWKDcpskOrMTasVig2KQC9EKYTUFcksiIiOlCyMDqBIEmyMCCkIDc6ULIoVihJKapJRKpJrDWqUCmvIDE1ANsQsBNQVySyUFckqsooQSQsUKoxLDEpOoIgSTqOAPMQcBdCRLIxOosgwyhRJCmzsQ=="],[352,"EQQ6jSAxMTAwAA8OGgmLIEsksiJRIiCnIDIxMDAANQ4kCVdOsjA6jSAxMDAwOpcgMTk4LDA6jSAxMDA6lyA2NDYsMQBHDi4JiyBXTrIxIKcgMjUwMAB6DjgJTEmyTEmrMTqLIExJsTAgpyBNJLIiVFJZIEFHQUlOISI6jSAxMjAwOokgMjMxMACcDkIJjSA1MDAwOo0gMTAwMDqZICJHQU1FIE9WRVIiOpkAyQ5MCZkgIkNPTlRJTlVFIEFOWSBUSU1FIFdJVEg6IjqZOpkgIiAgIjtQVyQA/w5WCZk6mSAiUFJFU1MgQSBLRVkiOoEgRFqyMSCkIDYwMDqCIERaOg=="],[354,"EQZYIjpUVCSyIlNXRUVUIFNQT1QiABUM5AeNIDkwMAAoDDQImSDHKDE0Nyk7VFQkOpkAUAw+CJkgIlBSRVNTIFNQQUNFIFRPIFNUT1AgVEhFIE5FRURMRS4iAHwMQAiZICJGSVZFIEhJVFMgQ0xFQVIuIFRIUkVFIE1JU1NFUyBGQUlMLiIAggxCCJkArAxECJkgIlNUT1AgVEhFIE5FRURMRSBJTlNJREUgVEhFIE1BUktFRCIAugxGCJkgIlpPTkUuIgDjDIQImTqZICJOPU5FVyBHQU1FICBQPVBBU1NXT1JEICBRPVFVSVQiAAoNjgiNIDExMDA6iyBLJLIiTg=="],[356,"EQhMVqwyOoIgUTqhIEskOosgSySyIlEiIKcgjgAqCtIAiyBLJLOxIiAiIKcgMTYwAG4K3ACZOpk6iyBYsbJaIK8gWLNaqlcgpyBIskiqMTpTQ7JTQ6oxMKpMVjqZICIgICAgICAgICAgSElUISI6iSAyNDAAjArmAE2yTaoxOpkgIiAgICAgICAgICBNSVNTISIArwrwAIEgUbIxIKQgNzAwOoIgUTqLIEiyNSCnIFdOsjE6jgC9CvoAiyBNsjMgpyCOAMcKBAGJIDExMADNCoQDjgDeCugDmSDHKDE0Nyk7VFQkAAcL8gOZICJMRVZFTCI7TFY7IiBMSVZFUyI7TBIBQQAV//8fFf//HxX//x8V//8fFf//HxX//x8V//8fFf//HxX//x8V//8fFf//HxX//x8V//8fFf//HxX//x8V//8fCqqqChH8/wcT//8HE///BxP//wcT//8HE///BxP//wcS//8DEv//AxL//wMS//8DEv//AxL//wMR//8BEf//ARH//wER//8BEf//AVNXRUVULVNQT1SgoKCgoKCgoDAxoDJBoKCgoAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/4IRAFNXRUVULVNQT1SgoKCgoKAAAAAAAAAAAAALAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"]]};</script>
+<script src="../_web/c64.js"></script>
+<script src="../_web/drive.js"></script>
+<script src="../_web/roms.js"></script>
+<script src="../_web/page.js"></script>
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Liars Lane</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../_web/style.css">
+</head>
+<body>
+<header>
+<a class="back" href="../index.html">All games</a>
+<h1>Liars Lane</h1>
+<p class="lead">Work out who tells the truth on a street of knights and knaves.</p>
+</header>
+<main>
+<div id="stage">
+<div id="view">
+<canvas id="screen" width="384" height="272" tabindex="0" aria-label="C64 screen"></canvas>
+<button id="play" type="button">Start</button>
+<div class="badge" id="loading" hidden>Loading</div>
+<div class="badge" id="paused" hidden>Paused</div>
+</div>
+<div id="keyboard" role="group" aria-label="C64 keyboard" hidden></div>
+</div>
+<div class="bar">
+<button id="pause" type="button" aria-pressed="false">Pause</button>
+<button id="fast" type="button" aria-pressed="false">Fast forward</button>
+<button id="reset" type="button">Restart</button>
+<button id="mute" type="button" aria-pressed="false">Sound is on</button>
+<button id="keys" type="button" aria-pressed="false">C64 keyboard</button>
+<button id="full" type="button">Full screen</button>
+<a class="button main" href="liars-lane.d64" download>Download disk image (.d64)</a>
+</div>
+<p id="note" role="status"></p>
+<div class="bar" id="saves" hidden>
+<span>This game saved files in this browser.</span>
+<button id="get-saves" type="button">Disk with your files</button>
+<button id="drop-saves" type="button">Erase them</button>
+</div>
+<h2>How to play</h2>
+<pre>KNIGHTS ALWAYS TELL THE TRUTH, KNAVES
+ALWAYS LIE. EVERY PERSON MAKES ONE
+STATEMENT ABOUT OTHERS. FIND WHO IS
+WHO SO THAT ALL STATEMENTS FIT. TYPE
+ONE LETTER PER PERSON: K OR L (KNAVE).</pre>
+<h2>Levels and passwords</h2>
+<p>There are 20 levels, each harder than the last, and 3 lives per sitting. A 9-letter password is shown before every level and on game over. It stores your level and score, so no disk is needed.</p>
+<p>On the title screen press <strong>N</strong> for a new game, <strong>P</strong> to type a password, or <strong>Q</strong> to quit. During a level, <strong>Q</strong> gives up and returns to the title.</p>
+<h2>Keyboard</h2>
+<p>Type as you would on a C64. The arrow keys are the cursor keys. <kbd>Esc</kbd> is RUN/STOP, <kbd>Backspace</kbd> is DEL, <kbd>Alt</kbd> is the Commodore key and <kbd>Page Up</kbd> is RESTORE.</p>
+<h2>Controller</h2>
+<p id="pad-state" role="status"></p>
+<p>Back (Select, Share) switches between playing and typing. When typing, the D-pad picks a key on the on-screen keyboard, A presses it, B is DEL, X is Space, Y is SHIFT and Start is RETURN. </p>
+<details>
+<summary>Buttons, and how to change them</summary>
+<table><tbody id="binds"></tbody></table>
+<p><button id="pad-reset" type="button" hidden>Back to the original buttons</button></p>
+</details>
+</main>
+<footer>Runs in a small C64 emulator inside this page.</footer>
+<script>window.PROGRAM = {"pad":{"a":"SPACE","b":"RETURN","start":"N","x":"K","y":"L","lt":"Q","rt":"P"},"joystick":false,"chords":false,"typing":true,"first":"N","id":"games/liars-lane","name":"liars-lane","file":"LIARS-LANE","disk":[[336,"EQoBCCEIAQCPIExJQVJTIExBTkUgLSBDNjQgQkFTSUMgVjIAMwgCAElEsjM3ODqJIDIwMDAAZwhkAE6yNaq1KExWrTQpOoEgSbIxIKQgTjpUUihJKbKlUigyKTqCIEk6gSBJsjEgpCBOAIkIZQBTSihJKbIxqqVSKE4pOosgU0ooSSmySSCnIDEwMQC5CGYAU0soSSmyMaqlUihOKTqLIFNLKEkpskkgsCBTSyhJKbJTSihJKSCnIDEwMgDiCGcAVFkoSSmyMDqLIExWsTYgpyCLILsoMSmzLjUgpyBUWShJKbIxABcJaABYslRSKFNKKEkpKTqLIFRZKEkpsjEgpxELKDcpABwTphNQVySyIiI6ULIwOoEgSbIwIKQgODpQsihWKEkpqklEqkmsNapQKa8gMTUAOhOwE1BXJLJQVySqyihBJCxQqjEsMSk6giBJOo4AUhNwF0JEsjE6iyDDKFEkKbOxOSCnII4AbhN6F0JEsjA6ULIwOoEgSbIwIKQgODpDsqsxAJ0ThBeBIEqyMCCkIDE1OosgyihRJCxJqjEsMSmyyihBJCxKqjEsMSkgpyBDskoAthOOF4IgSjqLIEOzMCCnIEJEsjE6Q7IwANgTmBdWKEkpsihDq0lEq0msNatQKa8gMTU6ULJDOoIgSQAPFKIXTFayVigwKawxNqoRDFBSRVNTIEEgS0VZIjqBIERasjEgpCA2MDA6giBEWjqNIDExMDA6iSAyMTAwAEARxAlTQ7JTQ6pMVqwxMDqLIFNDsTY1MDAwIKcgU0OyNjUwMDAAfBHOCZk6mSAiTEVWRUwgQ0xFQVIhIFBSRVNTIEEgS0VZIjqBIERasjEgpCAzMDA6giBEWjqNIDExMDAAmBHTCUxWskxWqjE6iyBMVrOyMjAgpyAyMzEwAM8R2AlMVrIyMDqNIDUwMDA6jSAxMDAwOpkgIioqKiBZT1UgTUFTVEVSRUQgSVQhICoqKiI6mQD5EeIJmSAiRklOQUwgU0NPUkUiO1NDOpkgIlBB"],[340,"EQ6xIlAiIKcgMjE5MAAmD6wIUSSyIiI6lyAxOTgsMDqFICJQQVNTV09SRCI7USQ6jSA2MDAwAGEPtgiLIEJEsjEgpyBNJLIiVEhBVCBQQVNTV09SRCBJUyBOT1QgVkFMSUQiOo0gMTIwMDqJIDIxMDAAcw/8CExJsjM6WLK7KKtUSSkAmA8GCY0gNTAwMDqNIDEwMDA6mSAiUEFTU1dPUkQ6ICI7UFckAL8PEAmZOpkgIlBSRVNTIEEgS0VZIChRPVRJVExFKSI6jSAxMTAwANMPGgmLIEsksiJRIiCnIDIxMDAA/g8kCVdOsjA6UVSyMDqNIDEwMDA6lyAxOTgsMA=="],[342,"ERAwOpcgNjQ2LDE6lyA2NTAsMTI4OliyuyirVEkpAEQN2geGIFYoOCk6QSSyIkJDREZHSEpLTE1OUFJTVFgiOlRUJLIiTElBUlMgTEFORSIAWg3kB5YgpVIoTimytSi7KDEprE4pAIoN7geGIFRSKDEwKSxTSigxMCksU0soMTApLFNWKDEwKSxUWSgxMCksR1MoMTApAJ0NNAiZIMcoMTQ3KTtUVCQ6mQDLDT4ImSAiS05JR0hUUyBBTFdBWVMgVEVMTCBUSEUgVFJVVEgsIEtOQVZFUyIA9g1ACJkgIkFMV0FZUyBMSUUuIEVWRVJZIFBFUlNPTiBNQUtFUyBPTg=="],[344,"ERJYslNWKEkpKTqLIFQxs7FHUyhJKSCnIEJSskJSqjEAIAt6AIIgSQBOC3sAiyBCUrIwIKcgV06yMTqZICJFVkVSWSBTVEFURU1FTlQgRklUUyEiOo4Aggt8AJkgQlI7IlNUQVRFTUVOVFMgRE8gTk9UIEZJVC4iOkiySKsxOosgSLEwIKcgMTE1AJoLfQCZICJPVVQgT0YgVFJJRVMuIjqOAKULhANRVLIwOo4AzAuOA1EksiIiOpcgMTk4LDA6hSBRJDqLIFEksiJRIiCnIFFUsjEA/QuPA4EgWlqyMSCkIMMoUSQpOosgWlqzMTAgryDKKFEkLFpaLDEps7EiRQ=="],[346,"ERQgWLKrKFRSKFNKKEkpKbJUUihTSyhJKSkpAC0JaQCLIFRSKEkpsjAgpyBYsjGrWAA9CWoAU1YoSSmyWDqCIEkARQlsAEiyMwBrCW0AmTqBIEmyMSCkIE46mSDJKMQoSSksMik7IiBTQVlTICI7AH8JbgCLIFRZKEkpsjEgpyAxMTIAvAlvAJkgU0ooSSk7IklTIEEgIjvKKCJLTkFWRUtOSUdIVCIsMao1rFNWKEkpLDWqU1YoSSkpOokgMTEzAAQKcACZIFNKKEkpOyJBTkQiO1NLKEkpOyJBUkUgIjvKKCJESUZGRVJFTlRUSEUgU0FNRSIsMao5rFNWKEkpLACPVigxKTpTQ7JWKDIprDQwOTaqVigzKawyNTaqVig0KawxNqpWKDUpADgUrBdDskxWrDeqU0OsM6pJRKwxMTpDskOrNDA5Nqy1KEOtNDA5NikAbRS2F4sgQ7OxVig2KawyNTaqVig3KawxNqpWKDgpILAgTFazMSCwIExWsTIwIKcgQkSyMQBzFMAXjgAAACCkIDE1OosgyihRJCxJqjEsMSmyyihBJCxKqjEsMSkgpyBDskoAthOOF4IgSjqLIEOzMCCnIEJEsjE6Q7IwANgTmBdWKEkpsihDq0lEq0msNatQKa8gMTU6ULJDOoIgSQAPFKIXTFayVigwKawxNqoRAVNTV09SRDogIjtQVyQALxLsCZk6mSAiUFJFU1MgQSBLRVkiOoEgRFqyMSCkIDkwMDqCIERaOo0gMTEwMDqJIDIxMDAAVhKIE1YoMCmytShMVq0xNik6VigxKbJMVqsxNqxWKDApOlSyU0MAiRKSE4EgSbI1IKQgMiCpIKsxOlYoSSmyVKsxNqy1KFStMTYpOlSytShUrTE2KTqCIEkAzRKcE0OyTFasN6pTQ6wzqklErDExOkOyQ6s0MDk2rLUoQ600MDk2KTpWKDYpsrUoQ60yNTYpOkOyQ6syNTasVig2KQDtEqETVig3KbK1KEOtMTYpOlYoOCmyQ6sxNqxW"],[350,"EQI6jSAxMDA6lyA2NDYsMQAQEC4JiyBXTrIxIKcgMjUwMAAqEDgJTEmyTEmrMTqLIExJsjAgpyAyMzcwAG8QOgmZOpkgIk5PVCBUSElTIFRJTUUuIFBSRVNTIEEgS0VZIjqBIERasjEgpCAzMDA6giBEWjqNIDExMDA6iSAyMzEwAKkQQgmZOpkgIkdBTUUgT1ZFUi4gUFJFU1MgQSBLRVkiOoEgRFqyMSCkIDMwMDqCIERaOo0gMTEwMADkEEcJjSA1MDAwOo0gMTAwMDqZICJDT05USU5VRSBBTlkgVElNRSBXSVRIOiI6mTqZICIgICI7UFckABoRVgmZOpkgIg=="],[352,"EQRFIgAiDkIImSAiU1RBVEVNRU5UIEFCT1VUIE9USEVSUy4gRklORCBXSE8gSVMiAE8ORAiZICJXSE8gU08gVEhBVCBBTEwgU1RBVEVNRU5UUyBGSVQuIFRZUEUiAH4ORgiZICJPTkUgTEVUVEVSIFBFUiBQRVJTT046IEsgT1IgTCAoS05BVkUpLiIApw6ECJk6mSAiTj1ORVcgR0FNRSAgUD1QQVNTV09SRCAgUT1RVUlUIgDODo4IjSAxMTAwOosgSySyIk4iIKcgTFayMTpTQ7IwOokgMjMwMADoDpgIiyBLJLIiUSIgpyCZIMcoMTQ3KTqAAP0OogiLIEsksw=="],[354,"EQYiIKcgggARDJADQbLFKMgoUSQsWlqrMSkpABcMmAOOACMMogOXIDE5OCwwADoMowOhIEskOosgSySyIiIgpyA5MzEATgykA4sgSySyIlEiIKcgUVSyMQBUDKUDjgBlDOgDmSDHKDE0Nyk7VFQkAI4M8gOZICJMRVZFTCI7TFY7IiBMSVZFUyI7TEk7IiBTQ09SRSI7U0MAlgz8A5k6jgCiDEwElyAxOTgsMAC6DFYEoSBLJDqLIEsksiIiIKcgMTExMADADGAEjgDfDLAEmTqZIE0kOoEgRFqyMSCkIDkwMDqCIERaOo4AEg3QB5cgNTMyODAsMDqXIDUzMjgxLA=="],[356,"EQg5q1NWKEkpKQAMCnEAgiBJAEoKcwCZICJUWVBFIjtOOyJMRVRURVJTIEsgT1IgTCI7OlEksiIiOoUgUSQ6iyBRJLIiUSIgpyBRVLIxOo4AXwp0AIsgwyhRJCmzsU4gpyAxMTUAlAp1AIEgSbIxIKQgTjpYJLLKKFEkLEksMSk6iyBYJLOxIksiIK8gWCSzsSJMIiCnIDExNQCsCnYAR1MoSSmyqyhYJLIiSyIpOoIgSQDwCncAQlKyMDqBIEmyMSCkIE46WLJHUyhTSihJKSk6iyBUWShJKbIxIKcgWLKrKEdTKFNKKEkpKbJHUyhTSyhJKSkpABgLeQBUMbKrKBIBQQAV//8fFf//HxX//x8V//8fFf//HxX//x8V//8fFf//HxX//x8V//8fFf//HxX//x8V//8fFf//HxX//x8V//8fCKiiChH8/wcT//8HE///BxP//wcT//8HE///BxP//wcS//8DEv//AxL//wMS//8DEv//AxL//wMR//8BEf//ARH//wER//8BEf//AUxJQVJTLUxBTkWgoKCgoKCgoDAxoDJBoKCgoAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/4IRAExJQVJTLUxBTkWgoKCgoKAAAAAAAAAAAAANAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"]]};</script>
+<script src="../_web/c64.js"></script>
+<script src="../_web/drive.js"></script>
+<script src="../_web/roms.js"></script>
+<script src="../_web/page.js"></script>
+</body>
+</html>

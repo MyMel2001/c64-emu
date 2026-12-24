@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gear Train</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../_web/style.css">
+</head>
+<body>
+<header>
+<a class="back" href="../index.html">All games</a>
+<h1>Gear Train</h1>
+<p class="lead">Pick gears so the last wheel turns exactly the right way round.</p>
+</header>
+<main>
+<div id="stage">
+<div id="view">
+<canvas id="screen" width="384" height="272" tabindex="0" aria-label="C64 screen"></canvas>
+<button id="play" type="button">Start</button>
+<div class="badge" id="loading" hidden>Loading</div>
+<div class="badge" id="paused" hidden>Paused</div>
+</div>
+<div id="keyboard" role="group" aria-label="C64 keyboard" hidden></div>
+</div>
+<div class="bar">
+<button id="pause" type="button" aria-pressed="false">Pause</button>
+<button id="fast" type="button" aria-pressed="false">Fast forward</button>
+<button id="reset" type="button">Restart</button>
+<button id="mute" type="button" aria-pressed="false">Sound is on</button>
+<button id="keys" type="button" aria-pressed="false">C64 keyboard</button>
+<button id="full" type="button">Full screen</button>
+<a class="button main" href="gear-train.d64" download>Download disk image (.d64)</a>
+</div>
+<p id="note" role="status"></p>
+<div class="bar" id="saves" hidden>
+<span>This game saved files in this browser.</span>
+<button id="get-saves" type="button">Disk with your files</button>
+<button id="drop-saves" type="button">Erase them</button>
+</div>
+<h2>How to play</h2>
+<pre>PICK GEARS FROM THE BOX BY TYPING THEIR
+NUMBER OF TEETH. THE TRAIN'S RATIO IS
+ALL ITS TEETH MULTIPLIED TOGETHER. HIT
+THE TARGET EXACTLY WITH THE NUMBER OF
+GEARS ASKED FOR. A GEAR MAY BE USED
+MORE THAN ONCE.</pre>
+<h2>Levels and passwords</h2>
+<p>There are 20 levels, each harder than the last, and 3 lives per sitting. A 9-letter password is shown before every level and on game over. It stores your level and score, so no disk is needed.</p>
+<p>On the title screen press <strong>N</strong> for a new game, <strong>P</strong> to type a password, or <strong>Q</strong> to quit. During a level, <strong>Q</strong> gives up and returns to the title.</p>
+<h2>Keyboard</h2>
+<p>Type as you would on a C64. The arrow keys are the cursor keys. <kbd>Esc</kbd> is RUN/STOP, <kbd>Backspace</kbd> is DEL, <kbd>Alt</kbd> is the Commodore key and <kbd>Page Up</kbd> is RESTORE.</p>
+<h2>Controller</h2>
+<p id="pad-state" role="status"></p>
+<p>Back (Select, Share) switches between playing and typing. When typing, the D-pad picks a key on the on-screen keyboard, A presses it, B is DEL, X is Space, Y is SHIFT and Start is RETURN. </p>
+<details>
+<summary>Buttons, and how to change them</summary>
+<table><tbody id="binds"></tbody></table>
+<p><button id="pad-reset" type="button" hidden>Back to the original buttons</button></p>
+</details>
+</main>
+<footer>Runs in a small C64 emulator inside this page.</footer>
+<script>window.PROGRAM = {"pad":{"a":"SPACE","b":"RETURN","start":"N","lt":"Q","rt":"P"},"joystick":false,"chords":false,"typing":true,"first":"N","id":"games/gear-train","name":"gear-train","file":"GEAR-TRAIN","disk":[[336,"EQoBCCEIAQCPIEdFQVIgVFJBSU4gLSBDNjQgQkFTSUMgVjIAMwgCAElEsjQyMjqJIDIwMDAAXghkAE6yM6q1KExWrTcpOoEgSbIxIKQgNjpUKEkpsjKqpVIoNik6giBJAIsIaQBYsjE6WbIxOoEgSbIxIKQgTjpKsjGqpVIoNik6WLJYrFQoSik6giBJALEIcwCZICJCT1g6Ijs6gSBJsjEgpCA2OpkgVChJKTs6giBJOpkA3wh0AJkgIk1BS0UgVEhFIFBST0RVQ1QgT0YiO047IkdFQVJTIEVRVUFMIjtYAOsIeABTsjE6S7IwABMJfQCZICJHRUFSIjtLqjE7Ig=="],[338,"EQwRoRNWKDcpsrUoQ60xNik6Vig4KbJDqzE2rFYoNykAOxGmE1BXJLIiIjpQsjA6gSBJsjAgpCA4OlCyKFYoSSmqSUSqSaw1qlApryAxNQBZEbATUFckslBXJKrKKEEkLFCqMSwxKTqCIEk6jgBxEXAXQkSyMTqLIMMoUSQps7E5IKcgjgCNEXoXQkSyMDpQsjA6gSBJsjAgpCA4OkOyqzEAvBGEF4EgSrIwIKQgMTU6iyDKKFEkLEmqMSwxKbLKKEEkLEqqMSwxKSCnIEOySgDVEY4XgiBKOosgQ7MwIKcgQkSyMTpDsjAA9xGYF1YoSSmyKEOrSUSrSaw1q1Aprw=="],[340,"EQ5USDoiOpk6mSAiICAiO1BXJAA5D1YJmTqZICJQUkVTUyBBIEtFWSI6gSBEWrIxIKQgNjAwOoIgRFo6jSAxMTAwOokgMjEwMABfD8QJU0OyU0OqTFasMTA6iyBTQ7E2NTAwMCCnIFNDsjY1MDAwAJsPzgmZOpkgIkxFVkVMIENMRUFSISBQUkVTUyBBIEtFWSI6gSBEWrIxIKQgMzAwOoIgRFo6jSAxMTAwALcP0wlMVrJMVqoxOosgTFazsjIwIKcgMjMxMADuD9gJTFayMjA6jSA1MDAwOo0gMTAwMDqZICIqKiogWU9VIE1BU1RFUkVEIElUISAqKioiOpkAGA=="],[342,"ERCyIlEiIKcgmSDHKDE0Nyk6gAAcDaIIiyBLJLOxIlAiIKcgMjE5MABFDawIUSSyIiI6lyAxOTgsMDqFICJQQVNTV09SRCI7USQ6jSA2MDAwAIANtgiLIEJEsjEgpyBNJLIiVEhBVCBQQVNTV09SRCBJUyBOT1QgVkFMSUQiOo0gMTIwMDqJIDIxMDAAkg38CExJsjM6WLK7KKtUSSkAtw0GCY0gNTAwMDqNIDEwMDA6mSAiUEFTU1dPUkQ6ICI7UFckAN4NEAmZOpkgIlBSRVNTIEEgS0VZIChRPVRJVExFKSI6jSAxMTAwAPINGgmLIEsksiJRIiCnIDIxMDAAHQ=="],[344,"ERIgOTAwOoIgRFo6jgA4C9AHlyA1MzI4MCwwOpcgNTMyODEsMDqXIDY0NiwxOpcgNjUwLDEyODpYsrsoq1RJKQBqC9oHhiBWKDgpOkEksiJCQ0RGR0hKS0xNTlBSU1RYIjpUVCSyIkdFQVIgVFJBSU4iAIAL5AeWIKVSKE4psrUouygxKaxOKQCLC+4HhiBUKDkpAJ4LNAiZIMcoMTQ3KTtUVCQ6mQDOCz4ImSAiUElDSyBHRUFSUyBGUk9NIFRIRSBCT1ggQlkgVFlQSU5HIFRIRUlSIgD8C0AImSAiTlVNQkVSIE9GIFRFRVRILiBUSEUgVFJBSU4nUyBSQVRJTw=="],[346,"ERRPRiI7Tjs6jSA5MTA6iyBRVCCnII4ANAmCAEayMDqBIEmyMSCkIDY6iyBUKEkpskEgpyBGsjEAPAmEAIIgSQBiCYcAiyBGsjAgpyCZICJOT1QgSU4gVEhFIEJPWC4iOokgMTI1AH4JjABTslOsQTpLskuqMTqLIEuzTiCnIDEyNQCrCZEAiyBTslggpyBXTrIxOpkgIlRIRSBUUkFJTiBUVVJOUyBUUlVFISI6jgDACZYAmSAiT1VUIEJZIjtTq1g6jgDLCYQDUVSyMDqOAPIJjgNRJLIiIjqXIDE5OCwwOoUgUSQ6iyBRJLIiUSIgpyBRVLIxACMKjwOBIFpasg=="],[348,"AKogMTU6ULJDOoIgSQAuEqIXTFayVigwKawxNqpWKDEpOlNDslYoMimsNDA5NqpWKDMprDI1NqpWKDQprDE2qlYoNSkAVxKsF0OyTFasN6pTQ6wzqklErDExOkOyQ6s0MDk2rLUoQ600MDk2KQCMErYXiyBDs7FWKDYprDI1NqpWKDcprDE2qlYoOCkgsCBMVrMxILAgTFaxMjAgpyBCRLIxAJISwBeOAAAAIKQgMTU6iyDKKFEkLEmqMSwxKbLKKEEkLEqqMSwxKSCnIEOySgDVEY4XgiBKOosgQ7MwIKcgQkSyMTpDsjAA9xGYF1YoSSmyKEOrSUSrSaw1q1Aprw=="],[350,"EQIQ4gmZICJGSU5BTCBTQ09SRSI7U0M6mSAiUEFTU1dPUkQ6ICI7UFckAE4Q7AmZOpkgIlBSRVNTIEEgS0VZIjqBIERasjEgpCA5MDA6giBEWjqNIDExMDA6iSAyMTAwAHUQiBNWKDApsrUoTFatMTYpOlYoMSmyTFarMTasVigwKTpUslNDAKgQkhOBIEmyNSCkIDIgqSCrMTpWKEkpslSrMTastShUrTE2KTpUsrUoVK0xNik6giBJAOwQnBNDskxWrDeqU0OsM6pJRKwxMTpDskOrNDA5Nqy1KEOtNDA5Nik6Vig2KbK1KEOtMjU2KTpDskOrMjU2rFYoNikADA=="],[352,"EQQOJAlXTrIwOlFUsjA6jSAxMDAwOpcgMTk4LDA6jSAxMDA6lyA2NDYsMQAvDi4JiyBXTrIxIKcgMjUwMABJDjgJTEmyTEmrMTqLIExJsjAgpyAyMzcwAI4OOgmZOpkgIk5PVCBUSElTIFRJTUUuIFBSRVNTIEEgS0VZIjqBIERasjEgpCAzMDA6giBEWjqNIDExMDA6iSAyMzEwAMgOQgmZOpkgIkdBTUUgT1ZFUi4gUFJFU1MgQSBLRVkiOoEgRFqyMSCkIDMwMDqCIERaOo0gMTEwMAADD0cJjSA1MDAwOo0gMTAwMDqZICJDT05USU5VRSBBTlkgVElNRSBXSQ=="],[354,"EQYgSVMiACsMQgiZICJBTEwgSVRTIFRFRVRIIE1VTFRJUExJRUQgVE9HRVRIRVIuIEhJVCIAWQxECJkgIlRIRSBUQVJHRVQgRVhBQ1RMWSBXSVRIIFRIRSBOVU1CRVIgT0YiAIUMRgiZICJHRUFSUyBBU0tFRCBGT1IuIEEgR0VBUiBNQVkgQkUgVVNFRCIAnQxICJkgIk1PUkUgVEhBTiBPTkNFLiIAxgyECJk6mSAiTj1ORVcgR0FNRSAgUD1QQVNTV09SRCAgUT1RVUlUIgDtDI4IjSAxMTAwOosgSySyIk4iIKcgTFayMTpTQ7IwOokgMjMwMAAHDZgIiyBLJA=="],[356,"EQgxIKQgwyhRJCk6iyBaWrMxMCCvIMooUSQsWlosMSmzsSJFIiCnIIIANwqQA0GyxSjIKFEkLFpaqzEpKQA9CpgDjgBJCqIDlyAxOTgsMABgCqMDoSBLJDqLIEsksiIiIKcgOTMxAHQKpAOLIEsksiJRIiCnIFFUsjEAegqlA44AiwroA5kgxygxNDcpO1RUJAC0CvIDmSAiTEVWRUwiO0xWOyIgTElWRVMiO0xJOyIgU0NPUkUiO1NDALwK/AOZOo4AyApMBJcgMTk4LDAA4ApWBKEgSyQ6iyBLJLIiIiCnIDExMTAA5gpgBI4ABQuwBJk6mSBNJDqBIERasjEgpBIBQQAV//8fFf//HxX//x8V//8fFf//HxX//x8V//8fFf//HxX//x8V//8fFf//HxX//x8V//8fFf//HxX//x8V//8fCqqqChH8/wcT//8HE///BxP//wcT//8HE///BxP//wcS//8DEv//AxL//wMS//8DEv//AxL//wMR//8BEf//ARH//wER//8BEf//AUdFQVItVFJBSU6goKCgoKCgoDAxoDJBoKCgoAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/4IRAEdFQVItVFJBSU6goKCgoKAAAAAAAAAAAAALAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"]]};</script>
+<script src="../_web/c64.js"></script>
+<script src="../_web/drive.js"></script>
+<script src="../_web/roms.js"></script>
+<script src="../_web/page.js"></script>
+</body>
+</html>

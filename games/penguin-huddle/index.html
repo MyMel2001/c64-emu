@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Penguin Huddle</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../_web/style.css">
+</head>
+<body>
+<header>
+<a class="back" href="../index.html">All games</a>
+<h1>Penguin Huddle</h1>
+<p class="lead">Rotate penguins so none freezes at the edge.</p>
+</header>
+<main>
+<div id="stage">
+<div id="view">
+<canvas id="screen" width="384" height="272" tabindex="0" aria-label="C64 screen"></canvas>
+<button id="play" type="button">Start</button>
+<div class="badge" id="loading" hidden>Loading</div>
+<div class="badge" id="paused" hidden>Paused</div>
+</div>
+<div id="keyboard" role="group" aria-label="C64 keyboard" hidden></div>
+</div>
+<div class="bar">
+<button id="pause" type="button" aria-pressed="false">Pause</button>
+<button id="fast" type="button" aria-pressed="false">Fast forward</button>
+<button id="reset" type="button">Restart</button>
+<button id="mute" type="button" aria-pressed="false">Sound is on</button>
+<button id="keys" type="button" aria-pressed="false">C64 keyboard</button>
+<button id="full" type="button">Full screen</button>
+<a class="button main" href="penguin-huddle.d64" download>Download disk image (.d64)</a>
+</div>
+<p id="note" role="status"></p>
+<div class="bar" id="saves" hidden>
+<span>This game saved files in this browser.</span>
+<button id="get-saves" type="button">Disk with your files</button>
+<button id="drop-saves" type="button">Erase them</button>
+</div>
+<h2>How to play</h2>
+<pre>SIX PENGUINS HUDDLE. THE OUTER TWO
+LOSE HEAT, THE MIDDLE TWO GAIN, OTHERS
+HOLD. PRESS 1-5 TO SWAP THAT PLACE
+WITH THE NEXT. KEEP ALL ALIVE UNTIL
+DAWN.</pre>
+<h2>Levels and passwords</h2>
+<p>There are 20 levels, each harder than the last, and 3 lives per sitting. A 9-letter password is shown before every level and on game over. It stores your level and score, so no disk is needed.</p>
+<p>On the title screen press <strong>N</strong> for a new game, <strong>P</strong> to type a password, or <strong>Q</strong> to quit. During a level, <strong>Q</strong> gives up and returns to the title.</p>
+<h2>Keyboard</h2>
+<p>Type as you would on a C64. The arrow keys are the cursor keys. <kbd>Esc</kbd> is RUN/STOP, <kbd>Backspace</kbd> is DEL, <kbd>Alt</kbd> is the Commodore key and <kbd>Page Up</kbd> is RESTORE.</p>
+<h2>Controller</h2>
+<p id="pad-state" role="status"></p>
+<p>Back (Select, Share) switches between playing and typing. When typing, the D-pad picks a key on the on-screen keyboard, A presses it, B is DEL, X is Space, Y is SHIFT and Start is RETURN. </p>
+<details>
+<summary>Buttons, and how to change them</summary>
+<table><tbody id="binds"></tbody></table>
+<p><button id="pad-reset" type="button" hidden>Back to the original buttons</button></p>
+</details>
+</main>
+<footer>Runs in a small C64 emulator inside this page.</footer>
+<script>window.PROGRAM = {"pad":{"a":"SPACE","b":"RETURN","start":"N","lt":"Q","rt":"P"},"joystick":false,"chords":false,"typing":true,"first":"N","id":"games/penguin-huddle","name":"penguin-huddle","file":"PENGUIN-HUDDLE","disk":[[336,"EQoBCCUIAQCPIFBFTkdVSU4gSFVERExFIC0gQzY0IEJBU0lDIFYyADcIAgBJRLIzNjg6iSAyMDAwAGIIZACBIEmyMSCkIDY6SChJKbI2qqVSKDMpOoIgSTpOsjEwqkxWOleyMQCUCGkAmSAiSEVBVDoiOzqBIEmyMSCkIDY6mSBIKEkpOzqCIEk6mSAiIEhPVVJTIjtOAKcIbgCNIDkzMDqLIFFUIKcgjgDdCHMAS7LFKEskKTqLIEuxMCCvIEuzNiCnIFiySChLKTpIKEspskgoS6oxKTpIKEuqMSmyWAAVCXgASCgxKbJIKDEpq1c6SCg2KbJIKDYpq1c6SCgzKQ=="],[338,"EQwRphNQVySyIiI6ULIwOoEgSbIwIKQgODpQsihWKEkpqklEqkmsNapQKa8gMTUAORGwE1BXJLJQVySqyihBJCxQqjEsMSk6giBJOo4AURFwF0JEsjE6iyDDKFEkKbOxOSCnII4AbRF6F0JEsjA6ULIwOoEgSbIwIKQgODpDsqsxAJwRhBeBIEqyMCCkIDE1OosgyihRJCxJqjEsMSmyyihBJCxKqjEsMSkgpyBDskoAtRGOF4IgSjqLIEOzMCCnIEJEsjE6Q7IwANcRmBdWKEkpsihDq0lEq0msNatQKa8gMTU6ULJDOoIgSQAOEqIXTFayVigwKawxNqpWKDEpOg=="],[340,"EQ4gQSBLRVkiOoEgRFqyMSCkIDYwMDqCIERaOo0gMTEwMDqJIDIxMDAAPw/ECVNDslNDqkxWrDEwOosgU0OxNjUwMDAgpyBTQ7I2NTAwMAB7D84JmTqZICJMRVZFTCBDTEVBUiEgUFJFU1MgQSBLRVkiOoEgRFqyMSCkIDMwMDqCIERaOo0gMTEwMACXD9MJTFayTFaqMTqLIExWs7IyMCCnIDIzMTAAzg/YCUxWsjIwOo0gNTAwMDqNIDEwMDA6mSAiKioqIFlPVSBNQVNURVJFRCBJVCEgKioqIjqZAPgP4gmZICJGSU5BTCBTQ09SRSI7U0M6mSAiUEFTU1dPUg=="],[342,"ERCnIDIxOTAAJQ2sCFEksiIiOpcgMTk4LDA6hSAiUEFTU1dPUkQiO1EkOo0gNjAwMABgDbYIiyBCRLIxIKcgTSSyIlRIQVQgUEFTU1dPUkQgSVMgTk9UIFZBTElEIjqNIDEyMDA6iSAyMTAwAHIN/AhMSbIzOliyuyirVEkpAJcNBgmNIDUwMDA6jSAxMDAwOpkgIlBBU1NXT1JEOiAiO1BXJAC+DRAJmTqZICJQUkVTUyBBIEtFWSAoUT1USVRMRSkiOo0gMTEwMADSDRoJiyBLJLIiUSIgpyAyMTAwAP0NJAlXTrIwOlFUsjA6jSAxMDAwOpcgMTk4LDA6jSAxMA=="],[344,"ERIxMAACC2AEjgAhC7AEmTqZIE0kOoEgRFqyMSCkIDkwMDqCIERaOo4AVAvQB5cgNTMyODAsMDqXIDUzMjgxLDA6lyA2NDYsMTqXIDY1MCwxMjg6WLK7KKtUSSkAigvaB4YgVig4KTpBJLIiQkNERkdISktMTU5QUlNUWCI6VFQksiJQRU5HVUlOIEhVRERMRSIAoAvkB5YgpVIoTimytSi7KDEprE4pAKsL7geGIEgoNikAvgs0CJkgxygxNDcpO1RUJDqZAOkLPgiZICJTSVggUEVOR1VJTlMgSFVERExFLiBUSEUgT1VURVIgVFdPIgAYDEAImSAiTE9TRSBIRQ=="],[346,"ERSySCgzKaoxqlc6SCg0KbJIKDQpqjGqVwBMCX0AiyC7KDEps0xWrTMwIKcgWLIxqqVSKDYpOkgoWCmySChYKasxOpkgIkdVU1QgQVQiO1gAcAmCAEayMDqBIEmyMSCkIDY6iyBIKEkpsTkgpyBIKEkpsjkAgwmHAIsgSChJKbMxIKcgRrIxAKgJjACCIEk6iyBGIKcgmSAiQSBQRU5HVUlOIEZST1pFLiI6jgC+CZEATrJOqzE6iyBOsTAgpyAxMDUA3AmWAFdOsjE6mSAiVEhFIFNVTiBJUyBVUCEiOo4A5wmEA1FUsjA6jgAOCo4DUSSyIiI6lyAxOTgsMDqFIA=="],[348,"AIpTQ7JWKDIprDQwOTaqVigzKawyNTaqVig0KawxNqpWKDUpADcSrBdDskxWrDeqU0OsM6pJRKwxMTpDskOrNDA5Nqy1KEOtNDA5NikAbBK2F4sgQ7OxVig2KawyNTaqVig3KawxNqpWKDgpILAgTFazMSCwIExWsTIwIKcgQkSyMQByEsAXjgAAACCkIDE1OosgyihRJCxJqjEsMSmyyihBJCxKqjEsMSkgpyBDskoAtRGOF4IgSjqLIEOzMCCnIEJEsjE6Q7IwANcRmBdWKEkpsihDq0lEq0msNatQKa8gMTU6ULJDOoIgSQAOEqIXTFayVigwKawxNqpWKDEpOg=="],[350,"EQJEOiAiO1BXJAAuEOwJmTqZICJQUkVTUyBBIEtFWSI6gSBEWrIxIKQgOTAwOoIgRFo6jSAxMTAwOokgMjEwMABVEIgTVigwKbK1KExWrTE2KTpWKDEpskxWqzE2rFYoMCk6VLJTQwCIEJITgSBJsjUgpCAyIKkgqzE6VihJKbJUqzE2rLUoVK0xNik6VLK1KFStMTYpOoIgSQDMEJwTQ7JMVqw3qlNDrDOqSUSsMTE6Q7JDqzQwOTastShDrTQwOTYpOlYoNimytShDrTI1Nik6Q7JDqzI1NqxWKDYpAOwQoRNWKDcpsrUoQ60xNik6Vig4KbJDqzE2rFYoNykAGw=="],[352,"EQQwOpcgNjQ2LDEADw4uCYsgV06yMSCnIDI1MDAAKQ44CUxJskxJqzE6iyBMSbIwIKcgMjM3MABuDjoJmTqZICJOT1QgVEhJUyBUSU1FLiBQUkVTUyBBIEtFWSI6gSBEWrIxIKQgMzAwOoIgRFo6jSAxMTAwOokgMjMxMACoDkIJmTqZICJHQU1FIE9WRVIuIFBSRVNTIEEgS0VZIjqBIERasjEgpCAzMDA6giBEWjqNIDExMDAA4w5HCY0gNTAwMDqNIDEwMDA6mSAiQ09OVElOVUUgQU5ZIFRJTUUgV0lUSDoiOpk6mSAiICAiO1BXJAAZD1YJmTqZICJQUkVTUw=="],[354,"EQZBVCwgVEhFIE1JRERMRSBUV08gR0FJTiwgT1RIRVJTIgBDDEIImSAiSE9MRC4gUFJFU1MgMS01IFRPIFNXQVAgVEhBVCBQTEFDRSIAbwxECJkgIldJVEggVEhFIE5FWFQuIEtFRVAgQUxMIEFMSVZFIFVOVElMIgB9DEYImSAiREFXTi4iAKYMhAiZOpkgIk49TkVXIEdBTUUgIFA9UEFTU1dPUkQgIFE9UVVJVCIAzQyOCI0gMTEwMDqLIEsksiJOIiCnIExWsjE6U0OyMDqJIDIzMDAA5wyYCIsgSySyIlEiIKcgmSDHKDE0Nyk6gAD8DKIIiyBLJLOxIlAiIA=="],[356,"EQhRJDqLIFEksiJRIiCnIFFUsjEAPwqPA4EgWlqyMSCkIMMoUSQpOosgWlqzMTAgryDKKFEkLFpaLDEps7EiRSIgpyCCAFMKkANBssUoyChRJCxaWqsxKSkAWQqYA44AZQqiA5cgMTk4LDAAfAqjA6EgSyQ6iyBLJLIiIiCnIDkzMQCQCqQDiyBLJLIiUSIgpyBRVLIxAJYKpQOOAKcK6AOZIMcoMTQ3KTtUVCQA0AryA5kgIkxFVkVMIjtMVjsiIExJVkVTIjtMSTsiIFNDT1JFIjtTQwDYCvwDmTqOAOQKTASXIDE5OCwwAPwKVgShIEskOosgSySyIiIgpyAxMRIBQQAV//8fFf//HxX//x8V//8fFf//HxX//x8V//8fFf//HxX//x8V//8fFf//HxX//x8V//8fFf//HxX//x8V//8fCqqqChH8/wcT//8HE///BxP//wcT//8HE///BxP//wcS//8DEv//AxL//wMS//8DEv//AxL//wMR//8BEf//ARH//wER//8BEf//AVBFTkdVSU4tSFVERExFoKCgoDAxoDJBoKCgoAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/4IRAFBFTkdVSU4tSFVERExFoKAAAAAAAAAAAAALAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"]]};</script>
+<script src="../_web/c64.js"></script>
+<script src="../_web/drive.js"></script>
+<script src="../_web/roms.js"></script>
+<script src="../_web/page.js"></script>
+</body>
+</html>

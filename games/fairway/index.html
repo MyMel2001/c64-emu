@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fairway</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../_web/style.css">
+</head>
+<body>
+<header>
+<a class="back" href="../index.html">All games</a>
+<h1>Fairway</h1>
+<p class="lead">Choose your power and sink each hole.</p>
+</header>
+<main>
+<div id="stage">
+<div id="view">
+<canvas id="screen" width="384" height="272" tabindex="0" aria-label="C64 screen"></canvas>
+<button id="play" type="button">Start</button>
+<div class="badge" id="loading" hidden>Loading</div>
+<div class="badge" id="paused" hidden>Paused</div>
+</div>
+<div id="keyboard" role="group" aria-label="C64 keyboard" hidden></div>
+</div>
+<div class="bar">
+<button id="pause" type="button" aria-pressed="false">Pause</button>
+<button id="fast" type="button" aria-pressed="false">Fast forward</button>
+<button id="reset" type="button">Restart</button>
+<button id="mute" type="button" aria-pressed="false">Sound is on</button>
+<button id="keys" type="button" aria-pressed="false">C64 keyboard</button>
+<button id="full" type="button">Full screen</button>
+<a class="button main" href="fairway.d64" download>Download disk image (.d64)</a>
+</div>
+<p id="note" role="status"></p>
+<div class="bar" id="saves" hidden>
+<span>This game saved files in this browser.</span>
+<button id="get-saves" type="button">Disk with your files</button>
+<button id="drop-saves" type="button">Erase them</button>
+</div>
+<h2>How to play</h2>
+<pre>A/D SET POWER, 10S WITH W/S.
+SPACE SWINGS. FINISH 3 HOLES IN PAR.</pre>
+<h2>Levels and passwords</h2>
+<p>There are 20 levels, each harder than the last, and 3 lives per sitting. An 8-letter password is shown before every level and on game over. It stores your level and score, so no disk is needed.</p>
+<p>On the title screen press <strong>N</strong> for a new game, <strong>P</strong> to type a password, or <strong>Q</strong> to quit. Between levels, <strong>Q</strong> returns to the title.</p>
+<h2>Keyboard</h2>
+<p>Type as you would on a C64. The arrow keys are the cursor keys. <kbd>Esc</kbd> is RUN/STOP, <kbd>Backspace</kbd> is DEL, <kbd>Alt</kbd> is the Commodore key and <kbd>Page Up</kbd> is RESTORE.</p>
+<h2>Controller</h2>
+<p id="pad-state" role="status"></p>
+<p>Back (Select, Share) switches between playing and typing. When typing, the D-pad picks a key on the on-screen keyboard, A presses it, B is DEL, X is Space, Y is SHIFT and Start is RETURN. </p>
+<details>
+<summary>Buttons, and how to change them</summary>
+<table><tbody id="binds"></tbody></table>
+<p><button id="pad-reset" type="button" hidden>Back to the original buttons</button></p>
+</details>
+</main>
+<footer>Runs in a small C64 emulator inside this page.</footer>
+<script>window.PROGRAM = {"pad":{"up":"W","left":"A","down":"S","right":"D","a":"SPACE","b":"RETURN","start":"N","lt":"Q","rt":"P"},"joystick":false,"chords":false,"typing":false,"first":"N","id":"games/fairway","name":"fairway","file":"FAIRWAY","disk":[[336,"EQoBCB4IAQCPIEZBSVJXQVkgLSBDNjQgQkFTSUMgVjIANQgCAElEsjEyNzpNRLIwOokgMjAwMABOCGQASLIxOlSyMDpHsjEyq7UoTFatNCkAlwhuAEyyOTCqtSi7KDEprDIwMCk6QrIwOlOyMDpQsjUwOleyMDpasqs5OTqLIE1EsjEgpyBasjQwqrUouygxKawoTKs3MCkpAMQIeACNIDEwMDA6iyBNRLIyIKcgV7K1KLsoMSmsKDExqkxWrDIpKas1q0xWAPMIggCZICJIT0xFIjtIOyJPRiAzICBTVFJPS0VTIjtUqlM7IkxJTUlUIjtHOpkANwmMAJkgIlBJTgBxKDMprDI1NqpWKDQprDE2qlYoNSkAJROsF0OyTFasN6pTQ6wzqklErDExOkOyQ6syNTastShDrTI1NikAURO2F4sgQ7OxVig2KawxNqpWKDcpILAgTFazMSCwIExWsTIwIKcgQkSyMQBXE8AXjgAAADEAjBKEF4EgSrIwIKQgMTU6iyDKKFEkLEmqMSwxKbLKKEEkLEqqMSwxKSCnIEOySgClEo4XgiBKOosgQ7MwIKcgQkSyMTpDsjAAxxKYF1YoSSmyKEOrSUSrSaw1q1ApryAxNTpQskM6giBJAP4SohdMVrJWKDAprDE2qlYoMSk6U0OyVigyKaw0MDk2qlYRDENPUkUiO1NDOpkgIlBBU1NXT1JEOiAiO1BXJAA/EewJmTqZICJQUkVTUyBBIEtFWSI6gSBEWrIxIKQgOTAwOoIgRFo6jSAxMTAwOokgMjEwMABmEYgTVigwKbK1KExWrTE2KTpWKDEpskxWqzE2rFYoMCk6VLJTQwCZEZITgSBJsjUgpCAyIKkgqzE6VihJKbJUqzE2rLUoVK0xNik6VLK1KFStMTYpOoIgSQDcEZwTQ7JMVqw3qlNDrDOqSUSsMTE6Q7JDqzI1Nqy1KEOtMjU2KTpWKDYpsrUoQ60xNik6Vig3KbJDqzE2rFYoNikACxKmE1BXJLIiIjpQsjA6"],[340,"EQ6yMzpYsrsoq1RJKQAiDwYJjSA1MDAwOo0gMTAwMDqZICJQQVNTV09SRDogIjtQVyQASQ8QCZk6mSAiUFJFU1MgQSBLRVkgKFE9VElUTEUpIjqNIDExMDAAXQ8aCYsgSySyIlEiIKcgMjEwMACDDyQJV06yMDqNIDEwMDA6lyAxOTgsMDqNIDEwMDqXIDY0NiwxAJUPLgmLIFdOsjEgpyAyNTAwAMgPOAlMSbJMSasxOosgTEmxMCCnIE0ksiJUUlkgQUdBSU4hIjqNIDEyMDA6iSAyMzEwAOoPQgmNIDUwMDA6jSAxMDAwOpkgIkdBTUUgT1ZFUiI6mQAXEEwJmQ=="],[342,"ERA2NDYsMTqXIDY1MCwxMjg6WLK7KKtUSSkANg3VB0myMDpKsjA6ULIwOk+yMDpYsjA6WbIwOkOyMDpRsjA6S7IwAGUN2geGIFYoNyk6QSSyIkJDREZHSEpLTE1OUFJTVFgiOlRUJLIiRkFJUldBWSIAbw3kB40gOTAwAIINNAiZIMcoMTQ3KTtUVCQ6mQCnDT4ImSAiQS9EIFNFVCBQT1dFUiwgMTBTIFdJVEggVy9TLiIA1A1ACJkgIlNQQUNFIFNXSU5HUy4gRklOSVNIIDMgSE9MRVMgSU4gUEFSLiIA2g1CCJkACA5ECJkgIkNIT09TRSBZT1VSIFBPV0VSIA=="],[344,"ERI6iyBFszAgpyBFsjAAIgssAU+yQjqLIEKzTCCnIEKyQqpFOokgMzIwACwLNgFCskKrRQBnC0ABiyBNRLIxIK8gQrGyWiCvIEKzWqoyNSCnIFOyU6oxOkKyTzpNJLIiU1BMQVNIISI6jSAxMjAwAIULSgGLILYoQqtMKbOyNqu1KExWrTYpIKcgMzcwAJULVAGLIEKzMCCnIEKyMADBC14BiyBUqlOxskcgpyBNJLIiT1VUIE9GIFNUUk9LRVMiOo0gMTIwMDqOAMsLaAGJIDEyMAAKDHIBVLJUqlM6TSSyIklOIFRIRSBIT0xFISI6jSAxMjAwOlNDslNDqjIwOg=="],[346,"ERQgQVQiO0w7IiAgIEJBTEwgQVQiO0I6iyBNRLIxIKcgmSAiV0FURVIgRlJPTSI7WjsiVE8iO1qqMjUATwmWAIsgTUSyMiCnIJkgIldJTkQiO1cAhwmgAIEgSbIwIKQgMzc6Q7I0NTpRskmsODqLIE1EsjEgryBRsbJaIK8gUbNaqjI1IKcgQ7I4NwC8CaoAlyAxMDI0qjE2rDQwqkksQzqXIDU1Mjk2qjE2rDQwqkksNaooQ7I4NymsqzE6giBJAOMJtABJsrUoTK04KTqLIEmzMzggpyCXIDEwMjSqMTWsNDCqSSw2ABIKvgBJsrUoQq04KTqLIEmxsjAgryBJsw=="],[348,"EQGBIEmyMCCkIDc6ULIoVihJKapJRKpJrDWqUCmvIDE1ACkSsBNQVySyUFckqsooQSQsUKoxLDEpOoIgSTqOAEEScBdCRLIxOosgwyhRJCmzsTggpyCOAF0SehdCRLIwOlCyMDqBIEmyMCCkIDc6Q7KrMQCMEoQXgSBKsjAgpCAxNTqLIMooUSQsSaoxLDEpssooQSQsSqoxLDEpIKcgQ7JKAKUSjheCIEo6iyBDszAgpyBCRLIxOkOyMADHEpgXVihJKbIoQ6tJRKtJrDWrUCmvIDE1OlCyQzqCIEkA/hKiF0xWslYoMCmsMTaqVigxKTpTQ7JWKDIprDQwOTaqVg=="],[350,"EQIgIkNPTlRJTlVFIEFOWSBUSU1FIFdJVEg6IjqZOpkgIiAgIjtQVyQATRBWCZk6mSAiUFJFU1MgQSBLRVkiOoEgRFqyMSCkIDYwMDqCIERaOo0gMTEwMDqJIDIxMDAAcxDECVNDslNDqkxWrDEwOosgU0OxNjUwMDAgpyBTQ7I2NTAwMACoEM4JTSSyIkxFVkVMIENMRUFSISI6jSAxMjAwOkxWskxWqjE6iyBMVrOyMjAgpyAyMzEwAN8Q2AlMVrIyMDqNIDUwMDA6jSAxMDAwOpkgIioqKiBZT1UgTUFTVEVSRUQgSVQhICoqKiI6mQAJEeIJmSAiRklOQUwgUw=="],[352,"EQRBTkQgU0lOSyBFQUNIIEhPTEUuIgAxDoQImTqZICJOPU5FVyBHQU1FICBQPVBBU1NXT1JEICBRPVFVSVQiAFgOjgiNIDExMDA6iyBLJLIiTiIgpyBMVrIxOlNDsjA6iSAyMzAwAHIOmAiLIEsksiJRIiCnIJkgxygxNDcpOoAAhw6iCIsgSySzsSJQIiCnIDIxOTAAsA6sCFEksiIiOpcgMTk4LDA6hSAiUEFTU1dPUkQiO1EkOo0gNjAwMADrDrYIiyBCRLIxIKcgTSSyIlRIQVQgUEFTU1dPUkQgSVMgTk9UIFZBTElEIjqNIDEyMDA6iSAyMTAwAP0O/AhMSQ=="],[354,"EQZIskiqMTqLIEizsjMgpyAxMTAAJAx8AVNDslNDqihHq1QprDE1OldOsjE6jgAqDIQDjgA7DOgDmSDHKDE0Nyk7VFQkAGQM8gOZICJMRVZFTCI7TFY7IiBMSVZFUyI7TEk7IiBTQ09SRSI7U0MAbAz8A5k6jgB4DEwElyAxOTgsMACQDFYEoSBLJDqLIEsksiIiIKcgMTExMACWDGAEjgC1DLAEmTqZIE0kOoEgRFqyMSCkIDkwMDqCIERaOo4A2wwUBZcgNzgxLFk6lyA3ODIsWDqXIDc4MywwOp4gNjU1MjA6jgAODdAHlyA1MzI4MCwwOpcgNTMyODEsMDqXIA=="],[356,"EQgzOCCnIJcgMTAyNKoxNaw0MKpJLDgxADgKyABYsjA6WbIxOTqNIDEzMDA6mSAiUE9XRVIiO1A7IiAgICIAUArSAI0gMTEwMDqLIEsksiJRIiCnII4AZQrcAIsgSySyIkQiIKcgULJQqjEAegrmAIsgSySyIkEiIKcgULJQqzEAkArwAIsgSySyIlciIKcgULJQqjEwAKYK+gCLIEsksiJTIiCnIFCyUKsxMAC2CgQBiyBQszEgpyBQsjEAygoOAYsgULExNTAgpyBQsjE1MADeChgBiyBLJLOxIiAiIKcgMjAwAAYLIgFTslOqMTpFslCqV6q1KLsoMSmsNymrMxIBQQAV//8fFf//HxX//x8V//8fFf//HxX//x8V//8fFf//HxX//x8V//8fFf//HxX//x8V//8fFf//HxX//x8V//8fCaiqChH8/wcT//8HE///BxP//wcT//8HE///BxP//wcS//8DEv//AxL//wMS//8DEv//AxL//wMR//8BEf//ARH//wER//8BEf//AUZBSVJXQVmgoKCgoKCgoKCgoDAxoDJBoKCgoAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/4IRAEZBSVJXQVmgoKCgoKCgoKAAAAAAAAAAAAAMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"]]};</script>
+<script src="../_web/c64.js"></script>
+<script src="../_web/drive.js"></script>
+<script src="../_web/roms.js"></script>
+<script src="../_web/page.js"></script>
+</body>
+</html>

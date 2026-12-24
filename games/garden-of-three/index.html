@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Garden Of Three</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../_web/style.css">
+</head>
+<body>
+<header>
+<a class="back" href="../index.html">All games</a>
+<h1>Garden Of Three</h1>
+<p class="lead">Plant flowers so no two neighbours share a colour.</p>
+</header>
+<main>
+<div id="stage">
+<div id="view">
+<canvas id="screen" width="384" height="272" tabindex="0" aria-label="C64 screen"></canvas>
+<button id="play" type="button">Start</button>
+<div class="badge" id="loading" hidden>Loading</div>
+<div class="badge" id="paused" hidden>Paused</div>
+</div>
+<div id="keyboard" role="group" aria-label="C64 keyboard" hidden></div>
+</div>
+<div class="bar">
+<button id="pause" type="button" aria-pressed="false">Pause</button>
+<button id="fast" type="button" aria-pressed="false">Fast forward</button>
+<button id="reset" type="button">Restart</button>
+<button id="mute" type="button" aria-pressed="false">Sound is on</button>
+<button id="keys" type="button" aria-pressed="false">C64 keyboard</button>
+<button id="full" type="button">Full screen</button>
+<a class="button main" href="garden-of-three.d64" download>Download disk image (.d64)</a>
+</div>
+<p id="note" role="status"></p>
+<div class="bar" id="saves" hidden>
+<span>This game saved files in this browser.</span>
+<button id="get-saves" type="button">Disk with your files</button>
+<button id="drop-saves" type="button">Erase them</button>
+</div>
+<h2>How to play</h2>
+<pre>BEDS FORM A RING. SOME ARE PLANTED.
+FILL THE DOTS WITH R, G OR B SO NO TWO
+NEIGHBOURS MATCH (THE ENDS TOUCH).
+TYPE A BED, THEN A COLOUR. BED 0
+UPROOTS YOUR PLANTING AND COSTS TIME.</pre>
+<h2>Levels and passwords</h2>
+<p>There are 20 levels, each harder than the last, and 3 lives per sitting. A 9-letter password is shown before every level and on game over. It stores your level and score, so no disk is needed.</p>
+<p>On the title screen press <strong>N</strong> for a new game, <strong>P</strong> to type a password, or <strong>Q</strong> to quit. During a level, <strong>Q</strong> gives up and returns to the title.</p>
+<h2>Keyboard</h2>
+<p>Type as you would on a C64. The arrow keys are the cursor keys. <kbd>Esc</kbd> is RUN/STOP, <kbd>Backspace</kbd> is DEL, <kbd>Alt</kbd> is the Commodore key and <kbd>Page Up</kbd> is RESTORE.</p>
+<h2>Controller</h2>
+<p id="pad-state" role="status"></p>
+<p>Back (Select, Share) switches between playing and typing. When typing, the D-pad picks a key on the on-screen keyboard, A presses it, B is DEL, X is Space, Y is SHIFT and Start is RETURN. </p>
+<details>
+<summary>Buttons, and how to change them</summary>
+<table><tbody id="binds"></tbody></table>
+<p><button id="pad-reset" type="button" hidden>Back to the original buttons</button></p>
+</details>
+</main>
+<footer>Runs in a small C64 emulator inside this page.</footer>
+<script>window.PROGRAM = {"pad":{"a":"SPACE","b":"RETURN","start":"N","x":"B","y":"G","rb":"R","lt":"Q","rt":"P"},"joystick":false,"chords":false,"typing":true,"first":"N","id":"games/garden-of-three","name":"garden-of-three","file":"GARDEN-OF-THREE","disk":[[336,"EQoBCCYIAQCPIEdBUkRFTiBPRiBUSFJFRSAtIEM2NCBCQVNJQyBWMgA4CAIASUSyMzY1OokgMjAwMABWCGQATrI2qrUoTFatMyk6iyBOsTEyIKcgTrIxMgByCGkAgSBJsjEgpCBOOkIkKEkpsiIuIjqCIEkAeghuAFiyMQCkCG8AQySyyigiUkdCIiwxqqVSKDMpLDEpOo0gMzAwOosgRiCnIDExMQDECHAAQiQoWCmyQyQ6WLJYqjE6iyBYs7JOIKcgMTExAOIIcgCBIEmyMSCkIE46UyQoSSmyQiQoSSk6giBJAOwIdgBUsk6sMwAICXcAgSBJsjEgpCBOOkIkKBELryAxNQAME7ATUFckslBXJKrKKEEkLFCqMSwxKTqCIEk6jgAkE3AXQkSyMTqLIMMoUSQps7E5IKcgjgBAE3oXQkSyMDpQsjA6gSBJsjAgpCA4OkOyqzEAbxOEF4EgSrIwIKQgMTU6iyDKKFEkLEmqMSwxKbLKKEEkLEqqMSwxKSCnIEOySgCIE44XgiBKOosgQ7MwIKcgQkSyMTpDsjAAqhOYF1YoSSmyKEOrSUSrSaw1q1ApryAxNTpQskM6giBJAOETohdMVrJWKDAprDE2qlYoMSk6U0OyVigyKaw0MDk2qlYoMymsMjU2qlYoNCmsMTaqVig1KQAKFKwXQ7IRDBHECVNDslNDqkxWrDEwOosgU0OxNjUwMDAgpyBTQ7I2NTAwMABOEc4JmTqZICJMRVZFTCBDTEVBUiEgUFJFU1MgQSBLRVkiOoEgRFqyMSCkIDMwMDqCIERaOo0gMTEwMABqEdMJTFayTFaqMTqLIExWs7IyMCCnIDIzMTAAoRHYCUxWsjIwOo0gNTAwMDqNIDEwMDA6mSAiKioqIFlPVSBNQVNURVJFRCBJVCEgKioqIjqZAMsR4gmZICJGSU5BTCBTQ09SRSI7U0M6mSAiUEFTU1dPUkQ6ICI7UFckAAES7AmZOpkgIlBSRVNTIEEgS0VZIjqBIERasjEgpCA5"],[340,"EQ6NIDYwMDAAMw+2CIsgQkSyMSCnIE0ksiJUSEFUIFBBU1NXT1JEIElTIE5PVCBWQUxJRCI6jSAxMjAwOokgMjEwMABFD/wITEmyMzpYsrsoq1RJKQBqDwYJjSA1MDAwOo0gMTAwMDqZICJQQVNTV09SRDogIjtQVyQAkQ8QCZk6mSAiUFJFU1MgQSBLRVkgKFE9VElUTEUpIjqNIDExMDAApQ8aCYsgSySyIlEiIKcgMjEwMADQDyQJV06yMDpRVLIwOo0gMTAwMDqXIDE5OCwwOo0gMTAwOpcgNjQ2LDEA4g8uCYsgV06yMSCnIDI1MDAA/A84CUxJskxJqzE6iw=="],[342,"ERA6WLK7KKtUSSkANg3aB4YgVig4KTpBJLIiQkNERkdISktMTU5QUlNUWCI6VFQksiJHQVJERU4gT0YgVEhSRUUiAEwN5AeWIKVSKE4psrUouygxKaxOKQBgDe4HhiBCJCgxMiksUyQoMTIpAHMNNAiZIMcoMTQ3KTtUVCQ6mQCfDT4ImSAiQkVEUyBGT1JNIEEgUklORy4gU09NRSBBUkUgUExBTlRFRC4iAM4NQAiZICJGSUxMIFRIRSBET1RTIFdJVEggUiwgRyBPUiBCIFNPIE5PIFRXTyIA+Q1CCJkgIk5FSUdIQk9VUlMgTUFUQ0ggKFRIRSBFTkRTIFRPVQ=="],[344,"ERJMTCBCTE9PTSEiOo4AFguqAIsgVLEwIKcgMTI1ADELrwCZICJUSEUgU0VBU09OIEVORFMuIjqOAEcLLAFQslirMTqLIFCzMSCnIFCyTgBdCzEBUbJYqjE6iyBRsU4gpyBRsjEAgQs2AUayMDqLIEIkKFApskMkILAgQiQoUSmyQyQgpyBGsjEAhws7AY4AkguEA1FUsjA6jgC5C44DUSSyIiI6lyAxOTgsMDqFIFEkOosgUSSyIlEiIKcgUVSyMQDqC48DgSBaWrIxIKQgwyhRJCk6iyBaWrMxMCCvIMooUSQsWlosMSmzsSJFIiCnIIIA/guQA0GyxSjIKFEkLA=="],[346,"ERRJKbIiLiI6giBJADAJeABIsjKqtShMVq00KTqBIEmyMSCkIE46QiQoSSmyIi4iOoIgSQBYCXoAgSBJsjEgpCBIOkqyMaqlUihOKTpCJChKKbJTJChKKTqCIEkAhgl9AJk6gSBJsjEgpCBOOpkgQiQoSSk7IiAiOzqCIEk6mSAiIE1PVkVTIjtUAK0JfwCZICJCRUQgKDA9VVBST09UKSI7Oo0gOTEwOosgUVQgpyCOAMsJggCLIEGyMCCnIFSyVKszOosgVLEwIKcgMTE5AOoJhACLIEGyMCCnIJkgIk9VVCBPRiBUSU1FLiI6jgAHCocAWLK1KEEpOosgWLMxIABhTFasN6pTQ6wzqklErDExOkOyQ6s0MDk2rLUoQ600MDk2KQA/FLYXiyBDs7FWKDYprDI1NqpWKDcprDE2qlYoOCkgsCBMVrMxILAgTFaxMjAgpyBCRLIxAEUUwBeOAAAAIKQgMTU6iyDKKFEkLEmqMSwxKbLKKEEkLEqqMSwxKSCnIEOySgCIE44XgiBKOosgQ7MwIKcgQkSyMTpDsjAAqhOYF1YoSSmyKEOrSUSrSaw1q1ApryAxNTpQskM6giBJAOETohdMVrJWKDAprDE2qlYoMSk6U0OyVigyKaw0MDk2qlYoMymsMjU2qlYoNCmsMTaqVig1KQAKFKwXQ7IRATAwOoIgRFo6jSAxMTAwOokgMjEwMAAoEogTVigwKbK1KExWrTE2KTpWKDEpskxWqzE2rFYoMCk6VLJTQwBbEpITgSBJsjUgpCAyIKkgqzE6VihJKbJUqzE2rLUoVK0xNik6VLK1KFStMTYpOoIgSQCfEpwTQ7JMVqw3qlNDrDOqSUSsMTE6Q7JDqzQwOTastShDrTQwOTYpOlYoNimytShDrTI1Nik6Q7JDqzI1NqxWKDYpAL8SoRNWKDcpsrUoQ60xNik6Vig4KbJDqzE2rFYoNykA7hKmE1BXJLIiIjpQsjA6gSBJsjAgpCA4OlCyKFYoSSmqSUSqSaw1qlAp"],[350,"EQIgTEmyMCCnIDIzNzAAQRA6CZk6mSAiTk9UIFRISVMgVElNRS4gUFJFU1MgQSBLRVkiOoEgRFqyMSCkIDMwMDqCIERaOo0gMTEwMDqJIDIzMTAAexBCCZk6mSAiR0FNRSBPVkVSLiBQUkVTUyBBIEtFWSI6gSBEWrIxIKQgMzAwOoIgRFo6jSAxMTAwALYQRwmNIDUwMDA6jSAxMDAwOpkgIkNPTlRJTlVFIEFOWSBUSU1FIFdJVEg6IjqZOpkgIiAgIjtQVyQA7BBWCZk6mSAiUFJFU1MgQSBLRVkiOoEgRFqyMSCkIDYwMDqCIERaOo0gMTEwMDqJIDIxMDAAEg=="],[352,"EQRDSCkuIgAiDkQImSAiVFlQRSBBIEJFRCwgVEhFTiBBIENPTE9VUi4gQkVEIDAiAFAORgiZICJVUFJPT1RTIFlPVVIgUExBTlRJTkcgQU5EIENPU1RTIFRJTUUuIgB5DoQImTqZICJOPU5FVyBHQU1FICBQPVBBU1NXT1JEICBRPVFVSVQiAKAOjgiNIDExMDA6iyBLJLIiTiIgpyBMVrIxOlNDsjA6iSAyMzAwALoOmAiLIEsksiJRIiCnIJkgxygxNDcpOoAAzw6iCIsgSySzsSJQIiCnIDIxOTAA+A6sCFEksiIiOpcgMTk4LDA6hSAiUEFTU1dPUkQiO1EkOg=="],[354,"EQZaWqsxKSkABAyYA44AEAyiA5cgMTk4LDAAJwyjA6EgSyQ6iyBLJLIiIiCnIDkzMQA7DKQDiyBLJLIiUSIgpyBRVLIxAEEMpQOOAFIM6AOZIMcoMTQ3KTtUVCQAewzyA5kgIkxFVkVMIjtMVjsiIExJVkVTIjtMSTsiIFNDT1JFIjtTQwCDDPwDmTqOAI8MTASXIDE5OCwwAKcMVgShIEskOosgSySyIiIgpyAxMTEwAK0MYASOAMwMsASZOpkgTSQ6gSBEWrIxIKQgOTAwOoIgRFo6jgD/DNAHlyA1MzI4MCwwOpcgNTMyODEsMDqXIDY0NiwxOpcgNjUwLDEyOA=="],[356,"EQiwIFixTiCnIDEyNwArCowAiyBCJChYKbOxIi4iIKcgmSAiVEFLRU4uIjqJIDEyNwBNCpEAmSAiUiwgRyBPUiBCIjs6jSA5MzA6iyBRVCCnII4AewqWAEMkskskOosgQySzsSJSIiCvIEMks7EiRyIgryBDJLOxIkIiIKcgMTQ1AKkKmwCZOo0gMzAwOosgRiCnIJkgIlRIQVQgV09VTEQgQ0xBU0guIjqJIDEyNwDcCqAAQiQoWCmyQyQ6VLJUqzE6RrIwOoEgSbIxIKQgTjqLIEIkKEkpsiIuIiCnIEayMQAGC6UAgiBJOosgRrIwIKcgV06yMTqZICJJTiBGVRIBQQAV//8fFf//HxX//x8V//8fFf//HxX//x8V//8fFf//HxX//x8V//8fFf//HxX//x8V//8fFf//HxX//x8V//8fCKiiChH8/wcT//8HE///BxP//wcT//8HE///BxP//wcS//8DEv//AxL//wMS//8DEv//AxL//wMR//8BEf//ARH//wER//8BEf//AUdBUkRFTi1PRi1USFJFRaCgoDAxoDJBoKCgoAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/4IRAEdBUkRFTi1PRi1USFJFRaAAAAAAAAAAAAANAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"]]};</script>
+<script src="../_web/c64.js"></script>
+<script src="../_web/drive.js"></script>
+<script src="../_web/roms.js"></script>
+<script src="../_web/page.js"></script>
+</body>
+</html>

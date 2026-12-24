@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wind Layers</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../_web/style.css">
+</head>
+<body>
+<header>
+<a class="back" href="../index.html">All games</a>
+<h1>Wind Layers</h1>
+<p class="lead">Pick a balloon altitude each turn to drift onto the field.</p>
+</header>
+<main>
+<div id="stage">
+<div id="view">
+<canvas id="screen" width="384" height="272" tabindex="0" aria-label="C64 screen"></canvas>
+<button id="play" type="button">Start</button>
+<div class="badge" id="loading" hidden>Loading</div>
+<div class="badge" id="paused" hidden>Paused</div>
+</div>
+<div id="keyboard" role="group" aria-label="C64 keyboard" hidden></div>
+</div>
+<div class="bar">
+<button id="pause" type="button" aria-pressed="false">Pause</button>
+<button id="fast" type="button" aria-pressed="false">Fast forward</button>
+<button id="reset" type="button">Restart</button>
+<button id="mute" type="button" aria-pressed="false">Sound is on</button>
+<button id="keys" type="button" aria-pressed="false">C64 keyboard</button>
+<button id="full" type="button">Full screen</button>
+<a class="button main" href="wind-layers.d64" download>Download disk image (.d64)</a>
+</div>
+<p id="note" role="status"></p>
+<div class="bar" id="saves" hidden>
+<span>This game saved files in this browser.</span>
+<button id="get-saves" type="button">Disk with your files</button>
+<button id="drop-saves" type="button">Erase them</button>
+</div>
+<h2>How to play</h2>
+<pre>EACH TURN CHOOSE A LAYER (1-4). THE
+WIND THERE PUSHES YOU BY THE NUMBER
+SHOWN. LAND EXACTLY ON THE FIELD AFTER
+THE LAST TURN. THE TABLE IS GIVEN IN
+ADVANCE.</pre>
+<h2>Levels and passwords</h2>
+<p>There are 20 levels, each harder than the last, and 3 lives per sitting. A 9-letter password is shown before every level and on game over. It stores your level and score, so no disk is needed.</p>
+<p>On the title screen press <strong>N</strong> for a new game, <strong>P</strong> to type a password, or <strong>Q</strong> to quit. During a level, <strong>Q</strong> gives up and returns to the title.</p>
+<h2>Keyboard</h2>
+<p>Type as you would on a C64. The arrow keys are the cursor keys. <kbd>Esc</kbd> is RUN/STOP, <kbd>Backspace</kbd> is DEL, <kbd>Alt</kbd> is the Commodore key and <kbd>Page Up</kbd> is RESTORE.</p>
+<h2>Controller</h2>
+<p id="pad-state" role="status"></p>
+<p>Back (Select, Share) switches between playing and typing. When typing, the D-pad picks a key on the on-screen keyboard, A presses it, B is DEL, X is Space, Y is SHIFT and Start is RETURN. </p>
+<details>
+<summary>Buttons, and how to change them</summary>
+<table><tbody id="binds"></tbody></table>
+<p><button id="pad-reset" type="button" hidden>Back to the original buttons</button></p>
+</details>
+</main>
+<footer>Runs in a small C64 emulator inside this page.</footer>
+<script>window.PROGRAM = {"pad":{"a":"SPACE","b":"RETURN","start":"N","lt":"Q","rt":"P"},"joystick":false,"chords":false,"typing":true,"first":"N","id":"games/wind-layers","name":"wind-layers","file":"WIND-LAYERS","disk":[[336,"EQoBCCIIAQCPIFdJTkQgTEFZRVJTIC0gQzY0IEJBU0lDIFYyADQIAgBJRLI0NDY6iSAyMDAwAHMIZABOsjSqtShMVq00KTpQsjA6VLIwOoEgUrIxIKQgTjqBIEyyMSCkIDQ6VyhSLEwpsqVSKDcpqzM6giBMAJAIZgBMsjGqpVIoNCk6VLJUqlcoUixMKTqCIFIApAhoAFKyMTqLIFSyMCCnIDEwMADUCGoAmSAiRklFTEQgQVQiO1Q7IiBZT1UgQVQiO1A7IiBUVVJOIjtSOyJPRiI7TgAhCWwAmSAiV0lORFM6IjqBIFGyUiCkIE46mSAiVFVSTiI7UTsiOiI7Og=="],[338,"EQxJKapJRKpJrDWqUCmvIDE1ABwRsBNQVySyUFckqsooQSQsUKoxLDEpOoIgSTqOADQRcBdCRLIxOosgwyhRJCmzsTkgpyCOAFARehdCRLIwOlCyMDqBIEmyMCCkIDg6Q7KrMQB/EYQXgSBKsjAgpCAxNTqLIMooUSQsSaoxLDEpssooQSQsSqoxLDEpIKcgQ7JKAJgRjheCIEo6iyBDszAgpyBCRLIxOkOyMAC6EZgXVihJKbIoQ6tJRKtJrDWrUCmvIDE1OlCyQzqCIEkA8RGiF0xWslYoMCmsMTaqVigxKTpTQ7JWKDIprDQwOTaqVigzKawyNTaqVig0KawxNg=="],[340,"EQ4xMDA6iSAyMTAwACIPxAlTQ7JTQ6pMVqwxMDqLIFNDsTY1MDAwIKcgU0OyNjUwMDAAXg/OCZk6mSAiTEVWRUwgQ0xFQVIhIFBSRVNTIEEgS0VZIjqBIERasjEgpCAzMDA6giBEWjqNIDExMDAAeg/TCUxWskxWqjE6iyBMVrOyMjAgpyAyMzEwALEP2AlMVrIyMDqNIDUwMDA6jSAxMDAwOpkgIioqKiBZT1UgTUFTVEVSRUQgSVQhICoqKiI6mQDbD+IJmSAiRklOQUwgU0NPUkUiO1NDOpkgIlBBU1NXT1JEOiAiO1BXJAAREOwJmTqZICJQUkVTUyBBIEtFWQ=="],[342,"ERBBU1NXT1JEIjtRJDqNIDYwMDAAQw22CIsgQkSyMSCnIE0ksiJUSEFUIFBBU1NXT1JEIElTIE5PVCBWQUxJRCI6jSAxMjAwOokgMjEwMABVDfwITEmyMzpYsrsoq1RJKQB6DQYJjSA1MDAwOo0gMTAwMDqZICJQQVNTV09SRDogIjtQVyQAoQ0QCZk6mSAiUFJFU1MgQSBLRVkgKFE9VElUTEUpIjqNIDExMDAAtQ0aCYsgSySyIlEiIKcgMjEwMADgDSQJV06yMDpRVLIwOo0gMTAwMDqXIDE5OCwwOo0gMTAwOpcgNjQ2LDEA8g0uCYsgV06yMSCnIDI1MDAADA=="],[344,"ERJEWjqOADEL0AeXIDUzMjgwLDA6lyA1MzI4MSwwOpcgNjQ2LDE6lyA2NTAsMTI4OliyuyirVEkpAGQL2geGIFYoOCk6QSSyIkJDREZHSEpLTE1OUFJTVFgiOlRUJLIiV0lORCBMQVlFUlMiAHoL5AeWIKVSKE4psrUouygxKaxOKQCIC+4HhiBXKDEwLDQpAJsLNAiZIMcoMTQ3KTtUVCQ6mQDHCz4ImSAiRUFDSCBUVVJOIENIT09TRSBBIExBWUVSICgxLTQpLiBUSEUiAPMLQAiZICJXSU5EIFRIRVJFIFBVU0hFUyBZT1UgQlkgVEhFIE5VTUJFUiIAIgxCCA=="],[346,"ERSBIEyyMSCkIDQ6mSBMOyI9IjtXKFEsTCk7OoIgTDqZOoIgUQA0CW4AjSA5MzA6iyBRVCCnII4AUglwAEuyxShLJCk6iyBLszEgsCBLsTQgpyAxMTAAdAlyAFCyUKpXKFIsSyk6UrJSqjE6iyBSs7JOIKcgMTA2AKMJdACLIFCyVCCnIFdOsjE6mSAiVE9VQ0hET1dOIE9OIFRIRSBGSUVMRCEiOo4AuQl2AJkgIkxBTkRFRCBBVCI7UDqOAMQJhANRVLIwOo4A6wmOA1EksiIiOpcgMTk4LDA6hSBRJDqLIFEksiJRIiCnIFFUsjEAHAqPA4EgWlqyMSCkIMMoUQ=="],[348,"AG2qVig1KQAaEqwXQ7JMVqw3qlNDrDOqSUSsMTE6Q7JDqzQwOTastShDrTQwOTYpAE8StheLIEOzsVYoNimsMjU2qlYoNymsMTaqVig4KSCwIExWszEgsCBMVrEyMCCnIEJEsjEAVRLAF44AAAAgpCAxNTqLIMooUSQsSaoxLDEpssooQSQsSqoxLDEpIKcgQ7JKAJgRjheCIEo6iyBDszAgpyBCRLIxOkOyMAC6EZgXVihJKbIoQ6tJRKtJrDWrUCmvIDE1OlCyQzqCIEkA8RGiF0xWslYoMCmsMTaqVigxKTpTQ7JWKDIprDQwOTaqVigzKawyNTaqVig0KawxNg=="],[350,"EQIiOoEgRFqyMSCkIDkwMDqCIERaOo0gMTEwMDqJIDIxMDAAOBCIE1YoMCmytShMVq0xNik6VigxKbJMVqsxNqxWKDApOlSyU0MAaxCSE4EgSbI1IKQgMiCpIKsxOlYoSSmyVKsxNqy1KFStMTYpOlSytShUrTE2KTqCIEkArxCcE0OyTFasN6pTQ6wzqklErDExOkOyQ6s0MDk2rLUoQ600MDk2KTpWKDYpsrUoQ60yNTYpOkOyQ6syNTasVig2KQDPEKETVig3KbK1KEOtMTYpOlYoOCmyQ6sxNqxWKDcpAP4QphNQVySyIiI6ULIwOoEgSbIwIKQgODpQsihWKA=="],[352,"EQQOOAlMSbJMSasxOosgTEmyMCCnIDIzNzAAUQ46CZk6mSAiTk9UIFRISVMgVElNRS4gUFJFU1MgQSBLRVkiOoEgRFqyMSCkIDMwMDqCIERaOo0gMTEwMDqJIDIzMTAAiw5CCZk6mSAiR0FNRSBPVkVSLiBQUkVTUyBBIEtFWSI6gSBEWrIxIKQgMzAwOoIgRFo6jSAxMTAwAMYORwmNIDUwMDA6jSAxMDAwOpkgIkNPTlRJTlVFIEFOWSBUSU1FIFdJVEg6IjqZOpkgIiAgIjtQVyQA/A5WCZk6mSAiUFJFU1MgQSBLRVkiOoEgRFqyMSCkIDYwMDqCIERaOo0gMQ=="],[354,"EQaZICJTSE9XTi4gTEFORCBFWEFDVExZIE9OIFRIRSBGSUVMRCBBRlRFUiIATwxECJkgIlRIRSBMQVNUIFRVUk4uIFRIRSBUQUJMRSBJUyBHSVZFTiBJTiIAYAxGCJkgIkFEVkFOQ0UuIgCJDIQImTqZICJOPU5FVyBHQU1FICBQPVBBU1NXT1JEICBRPVFVSVQiALAMjgiNIDExMDA6iyBLJLIiTiIgpyBMVrIxOlNDsjA6iSAyMzAwAMoMmAiLIEsksiJRIiCnIJkgxygxNDcpOoAA3wyiCIsgSySzsSJQIiCnIDIxOTAACA2sCFEksiIiOpcgMTk4LDA6hSAiUA=="],[356,"EQgkKTqLIFpaszEwIK8gyihRJCxaWiwxKbOxIkUiIKcgggAwCpADQbLFKMgoUSQsWlqrMSkpADYKmAOOAEIKogOXIDE5OCwwAFkKowOhIEskOosgSySyIiIgpyA5MzEAbQqkA4sgSySyIlEiIKcgUVSyMQBzCqUDjgCECugDmSDHKDE0Nyk7VFQkAK0K8gOZICJMRVZFTCI7TFY7IiBMSVZFUyI7TEk7IiBTQ09SRSI7U0MAtQr8A5k6jgDBCkwElyAxOTgsMADZClYEoSBLJDqLIEsksiIiIKcgMTExMADfCmAEjgD+CrAEmTqZIE0kOoEgRFqyMSCkIDkwMDqCIBIBQQAV//8fFf//HxX//x8V//8fFf//HxX//x8V//8fFf//HxX//x8V//8fFf//HxX//x8V//8fFf//HxX//x8V//8fCqqqChH8/wcT//8HE///BxP//wcT//8HE///BxP//wcS//8DEv//AxL//wMS//8DEv//AxL//wMR//8BEf//ARH//wER//8BEf//AVdJTkQtTEFZRVJToKCgoKCgoDAxoDJBoKCgoAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/4IRAFdJTkQtTEFZRVJToKCgoKAAAAAAAAAAAAALAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"]]};</script>
+<script src="../_web/c64.js"></script>
+<script src="../_web/drive.js"></script>
+<script src="../_web/roms.js"></script>
+<script src="../_web/page.js"></script>
+</body>
+</html>

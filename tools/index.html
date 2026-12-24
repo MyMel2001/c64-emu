@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>C64 tools</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="_web/style.css">
+</head>
+<body>
+<header>
+<h1>C64 tools</h1>
+<p class="lead">148 tools to run in your browser, with a keyboard or a controller.</p>
+</header>
+<main>
+<div class="find">
+<input id="find" type="search" placeholder="Find a tool" aria-label="Find a tool" autocomplete="off">
+<button id="any" type="button">Surprise me</button>
+<span id="found" role="status"></span>
+</div>
+<ul class="list" id="list">
+<li><a class="name" href="budget/index.html">50 30 20 Budget</a><p>Splits take-home pay into needs, wants, savings.</p><a class="disk" href="budget/budget.d64" download aria-label="Download the 50 30 20 Budget disk image">Download .d64</a></li>
+<li><a class="name" href="timer-555/index.html">555 Timer</a><p>Frequency and pulse width, astable mode.</p><a class="disk" href="timer-555/timer-555.d64" download aria-label="Download the 555 Timer disk image">Download .d64</a></li>
+<li><a class="name" href="poke-address/index.html">Address Calculator</a><p>Low and high bytes for any address.</p><a class="disk" href="poke-address/poke-address.d64" download aria-label="Download the Address Calculator disk image">Download .d64</a></li>
+<li><a class="name" href="age/index.html">Age Calculator</a><p>Your age in years, months and days.</p><a class="disk" href="age/age.d64" download aria-label="Download the Age Calculator disk image">Download .d64</a></li>
+<li><a class="name" href="anagram/index.html">Anagram Checker</a><p>Are two words or phrases anagrams?</p><a class="disk" href="anagram/anagram.d64" download aria-label="Download the Anagram Checker disk image">Download .d64</a></li>
+<li><a class="name" href="angle/index.html">Angle Converter</a><p>Degrees, radians and friends.</p><a class="disk" href="angle/angle.d64" download aria-label="Download the Angle Converter disk image">Download .d64</a></li>
+<li><a class="name" href="triangle-sides/index.html">Any Triangle</a><p>Area and angles of a triangle from its three sides.</p><a class="disk" href="triangle-sides/triangle-sides.d64" download aria-label="Download the Any Triangle disk image">Download .d64</a></li>
+<li><a class="name" href="aquarium/index.html">Aquarium</a><p>Water volume, weight and stocking guide.</p><a class="disk" href="aquarium/aquarium.d64" download aria-label="Download the Aquarium disk image">Download .d64</a></li>
+<li><a class="name" href="area/index.html">Area Converter</a><p>Rooms, gardens and fields.</p><a class="disk" href="area/area.d64" download aria-label="Download the Area Converter disk image">Download .d64</a></li>
+<li><a class="name" href="atbash/index.html">Atbash And Rot13</a><p>Two classic letter swaps.</p><a class="disk" href="atbash/atbash.d64" download aria-label="Download the Atbash And Rot13 disk image">Download .d64</a></li>
+<li><a class="name" href="base-converter/index.html">Base Converter</a><p>Shows a decimal number in hex, binary and octal.</p><a class="disk" href="base-converter/base-converter.d64" download aria-label="Download the Base Converter disk image">Download .d64</a></li>
+<li><a class="name" href="battery-life/index.html">Battery Life</a><p>How long a battery will run your gadget.</p><a class="disk" href="battery-life/battery-life.d64" download aria-label="Download the Battery Life disk image">Download .d64</a></li>
+<li><a class="name" href="birthdays/index.html">Birthday List</a><p>Shows how many days until each birthday.</p><a class="disk" href="birthdays/birthdays.d64" download aria-label="Download the Birthday List disk image">Download .d64</a></li>
+<li><a class="name" href="board-feet/index.html">Board Feet</a><p>Lumber volume and cost.</p><a class="disk" href="board-feet/board-feet.d64" download aria-label="Download the Board Feet disk image">Download .d64</a></li>
+<li><a class="name" href="bmi/index.html">Body Mass Index</a><p>BMI and the healthy weight range.</p><a class="disk" href="bmi/bmi.d64" download aria-label="Download the Body Mass Index disk image">Download .d64</a></li>
+<li><a class="name" href="box/index.html">Box</a><p>Volume, surface and diagonal of a rectangular box.</p><a class="disk" href="box/box.d64" download aria-label="Download the Box disk image">Download .d64</a></li>
+<li><a class="name" href="break-even/index.html">Break Even</a><p>Units you must sell to cover fixed costs.</p><a class="disk" href="break-even/break-even.d64" download aria-label="Download the Break Even disk image">Download .d64</a></li>
+<li><a class="name" href="byte-lab/index.html">Byte Calculator</a><p>AND, OR, XOR and shifts on bytes.</p><a class="disk" href="byte-lab/byte-lab.d64" download aria-label="Download the Byte Calculator disk image">Download .d64</a></li>
+<li><a class="name" href="caesar/index.html">Caesar Cipher</a><p>Shifts letters. Use the same shift to decode.</p><a class="disk" href="caesar/caesar.d64" download aria-label="Download the Caesar Cipher disk image">Download .d64</a></li>
+<li><a class="name" href="exercise-burn/index.html">Calories Burned</a><p>Energy used by common activities.</p><a class="disk" href="exercise-burn/exercise-burn.d64" download aria-label="Download the Calories Burned disk image">Download .d64</a></li>
+<li><a class="name" href="card-draw/index.html">Card Deck</a><p>Draws cards from a real 52 card deck.</p><a class="disk" href="card-draw/card-draw.d64" download aria-label="Download the Card Deck disk image">Download .d64</a></li>
+<li><a class="name" href="card-payoff/index.html">Card Payoff</a><p>Time and interest to clear a card balance.</p><a class="disk" href="card-payoff/card-payoff.d64" download aria-label="Download the Card Payoff disk image">Download .d64</a></li>
+<li><a class="name" href="char-viewer/index.html">Character Viewer</a><p>Zooms in on a ROM character.</p><a class="disk" href="char-viewer/char-viewer.d64" download aria-label="Download the Character Viewer disk image">Download .d64</a></li>
+<li><a class="name" href="combinations/index.html">Choose And Arrange</a><p>Factorial, combinations nCr and arrangements nPr.</p><a class="disk" href="combinations/combinations.d64" download aria-label="Download the Choose And Arrange disk image">Download .d64</a></li>
+<li><a class="name" href="chord-finder/index.html">Chord Finder</a><p>Notes in a chord, with a strum.</p><a class="disk" href="chord-finder/chord-finder.d64" download aria-label="Download the Chord Finder disk image">Download .d64</a></li>
+<li><a class="name" href="transposer/index.html">Chord Transposer</a><p>Moves a chord sequence to a new key.</p><a class="disk" href="transposer/transposer.d64" download aria-label="Download the Chord Transposer disk image">Download .d64</a></li>
+<li><a class="name" href="circle/index.html">Circle</a><p>Everything about a circle from its radius.</p><a class="disk" href="circle/circle.d64" download aria-label="Download the Circle disk image">Download .d64</a></li>
+<li><a class="name" href="coin-flip/index.html">Coin Flipper</a><p>Heads or tails, with a running count.</p><a class="disk" href="coin-flip/coin-flip.d64" download aria-label="Download the Coin Flipper disk image">Download .d64</a></li>
+<li><a class="name" href="colour-chart/index.html">Colour Chart</a><p>The 16 colours, their numbers and names.</p><a class="disk" href="colour-chart/colour-chart.d64" download aria-label="Download the Colour Chart disk image">Download .d64</a></li>
+<li><a class="name" href="comix64/index.html">comix64</a><p>A small Unix-like environment for the Commodore 64, written in BASIC V2, that keeps its files (folders included) on the boot floppy.</p><a class="disk" href="comix64/comix64.d64" download aria-label="Download the comix64 disk image">Download .d64</a></li>
+<li><a class="name" href="compound-interest/index.html">Compound Interest</a><p>Growth of savings with monthly deposits.</p><a class="disk" href="compound-interest/compound-interest.d64" download aria-label="Download the Compound Interest disk image">Download .d64</a></li>
+<li><a class="name" href="concrete/index.html">Concrete</a><p>Volume and bags for a slab or post holes.</p><a class="disk" href="concrete/concrete.d64" download aria-label="Download the Concrete disk image">Download .d64</a></li>
+<li><a class="name" href="cone/index.html">Cone</a><p>Volume, slant height and surface area of a cone.</p><a class="disk" href="cone/cone.d64" download aria-label="Download the Cone disk image">Download .d64</a></li>
+<li><a class="name" href="countdown/index.html">Countdown Timer</a><p>Counts down, then beeps.</p><a class="disk" href="countdown/countdown.d64" download aria-label="Download the Countdown Timer disk image">Download .d64</a></li>
+<li><a class="name" href="currency/index.html">Currency Converter</a><p>Convert money at a rate you enter.</p><a class="disk" href="currency/currency.d64" download aria-label="Download the Currency Converter disk image">Download .d64</a></li>
+<li><a class="name" href="cylinder/index.html">Cylinder</a><p>Volume and surface area of a cylinder, can or pipe.</p><a class="disk" href="cylinder/cylinder.d64" download aria-label="Download the Cylinder disk image">Download .d64</a></li>
+<li><a class="name" href="daily-calories/index.html">Daily Calories</a><p>Energy needs by the Mifflin-St Jeor formula.</p><a class="disk" href="daily-calories/daily-calories.d64" download aria-label="Download the Daily Calories disk image">Download .d64</a></li>
+<li><a class="name" href="data-size/index.html">Data Size Converter</a><p>Binary units, plus 1541 disks and C64s.</p><a class="disk" href="data-size/data-size.d64" download aria-label="Download the Data Size Converter disk image">Download .d64</a></li>
+<li><a class="name" href="date-difference/index.html">Date Difference</a><p>Days and weeks between two dates.</p><a class="disk" href="date-difference/date-difference.d64" download aria-label="Download the Date Difference disk image">Download .d64</a></li>
+<li><a class="name" href="day-of-week/index.html">Day Of The Week</a><p>Which weekday a date falls on.</p><a class="disk" href="day-of-week/day-of-week.d64" download aria-label="Download the Day Of The Week disk image">Download .d64</a></li>
+<li><a class="name" href="day-of-year/index.html">Day Of Year</a><p>Day number, days left and ISO style week.</p><a class="disk" href="day-of-year/day-of-year.d64" download aria-label="Download the Day Of Year disk image">Download .d64</a></li>
+<li><a class="name" href="decibels/index.html">Decibels</a><p>Power and voltage ratios in dB.</p><a class="disk" href="decibels/decibels.d64" download aria-label="Download the Decibels disk image">Download .d64</a></li>
+<li><a class="name" href="dice-roller/index.html">Dice Roller</a><p>Any dice, such as 3D6+2.</p><a class="disk" href="dice-roller/dice-roller.d64" download aria-label="Download the Dice Roller disk image">Download .d64</a></li>
+<li><a class="name" href="discount/index.html">Discount</a><p>Sale price after one or two discounts.</p><a class="disk" href="discount/discount.d64" download aria-label="Download the Discount disk image">Download .d64</a></li>
+<li><a class="name" href="disk-status/index.html">Disk Command</a><p>Drive status, and send DOS commands.</p><a class="disk" href="disk-status/disk-status.d64" download aria-label="Download the Disk Command disk image">Download .d64</a></li>
+<li><a class="name" href="disk-directory/index.html">Disk Directory</a><p>Lists the files on a disk.</p><a class="disk" href="disk-directory/disk-directory.d64" download aria-label="Download the Disk Directory disk image">Download .d64</a></li>
+<li><a class="name" href="easter/index.html">Easter Finder</a><p>The date of Easter Sunday in any year.</p><a class="disk" href="easter/easter.d64" download aria-label="Download the Easter Finder disk image">Download .d64</a></li>
+<li><a class="name" href="energy/index.html">Energy Converter</a><p>Food, electricity and heat energy.</p><a class="disk" href="energy/energy.d64" download aria-label="Download the Energy Converter disk image">Download .d64</a></li>
+<li><a class="name" href="expense-log/index.html">Expense Log</a><p>Track spending in six categories.</p><a class="disk" href="expense-log/expense-log.d64" download aria-label="Download the Expense Log disk image">Download .d64</a></li>
+<li><a class="name" href="floor-tiles/index.html">Floor Tiles</a><p>Tiles and boxes for a floor.</p><a class="disk" href="floor-tiles/floor-tiles.d64" download aria-label="Download the Floor Tiles disk image">Download .d64</a></li>
+<li><a class="name" href="fractions/index.html">Fraction Maths</a><p>Adds, subtracts, multiplies and divides two fractions.</p><a class="disk" href="fractions/fractions.d64" download aria-label="Download the Fraction Maths disk image">Download .d64</a></li>
+<li><a class="name" href="fuel-economy/index.html">Fuel Economy</a><p>MPG and litres per 100 km, both ways.</p><a class="disk" href="fuel-economy/fuel-economy.d64" download aria-label="Download the Fuel Economy disk image">Download .d64</a></li>
+<li><a class="name" href="gcd-lcm/index.html">GCD And LCM</a><p>Greatest common divisor and least common multiple.</p><a class="disk" href="gcd-lcm/gcd-lcm.d64" download aria-label="Download the GCD And LCM disk image">Download .d64</a></li>
+<li><a class="name" href="habit-tracker/index.html">Habit Tracker</a><p>Tick habits off through the week.</p><a class="disk" href="habit-tracker/habit-tracker.d64" download aria-label="Download the Habit Tracker disk image">Download .d64</a></li>
+<li><a class="name" href="heart-zones/index.html">Heart Rate Zones</a><p>Training zones by the Karvonen method.</p><a class="disk" href="heart-zones/heart-zones.d64" download aria-label="Download the Heart Rate Zones disk image">Download .d64</a></li>
+<li><a class="name" href="hex-to-decimal/index.html">Hex Binary To Decimal</a><p>Converts a hex or binary number back to decimal.</p><a class="disk" href="hex-to-decimal/hex-to-decimal.d64" download aria-label="Download the Hex Binary To Decimal disk image">Download .d64</a></li>
+<li><a class="name" href="initiative/index.html">Initiative Tracker</a><p>Rolls turn order for a tabletop fight.</p><a class="disk" href="initiative/initiative.d64" download aria-label="Download the Initiative Tracker disk image">Download .d64</a></li>
+<li><a class="name" href="joystick-test/index.html">Joystick Tester</a><p>Live view of both joystick ports.</p><a class="disk" href="joystick-test/joystick-test.d64" download aria-label="Download the Joystick Tester disk image">Download .d64</a></li>
+<li><a class="name" href="keyboard-codes/index.html">Key Code Viewer</a><p>Shows the codes behind each key.</p><a class="disk" href="keyboard-codes/keyboard-codes.d64" download aria-label="Download the Key Code Viewer disk image">Download .d64</a></li>
+<li><a class="name" href="lc-resonance/index.html">LC Resonance</a><p>Resonant frequency of a coil and capacitor.</p><a class="disk" href="lc-resonance/lc-resonance.d64" download aria-label="Download the LC Resonance disk image">Download .d64</a></li>
+<li><a class="name" href="led-resistor/index.html">LED Resistor</a><p>The series resistor for an LED.</p><a class="disk" href="led-resistor/led-resistor.d64" download aria-label="Download the LED Resistor disk image">Download .d64</a></li>
+<li><a class="name" href="length/index.html">Length Converter</a><p>Converts between metric and imperial lengths.</p><a class="disk" href="length/length.d64" download aria-label="Download the Length Converter disk image">Download .d64</a></li>
+<li><a class="name" href="line-finder/index.html">Line Through 2 Points</a><p>Slope, equation, distance and midpoint of two points.</p><a class="disk" href="line-finder/line-finder.d64" download aria-label="Download the Line Through 2 Points disk image">Download .d64</a></li>
+<li><a class="name" href="loan-payment/index.html">Loan Payment</a><p>Monthly payment and total interest.</p><a class="disk" href="loan-payment/loan-payment.d64" download aria-label="Download the Loan Payment disk image">Download .d64</a></li>
+<li><a class="name" href="margin/index.html">Margin And Markup</a><p>Profit, margin and markup from cost and price.</p><a class="disk" href="margin/margin.d64" download aria-label="Download the Margin And Markup disk image">Download .d64</a></li>
+<li><a class="name" href="memory-viewer/index.html">Memory Viewer</a><p>Hex dump of any address.</p><a class="disk" href="memory-viewer/memory-viewer.d64" download aria-label="Download the Memory Viewer disk image">Download .d64</a></li>
+<li><a class="name" href="metronome/index.html">Metronome</a><p>Keeps time with an accented first beat.</p><a class="disk" href="metronome/metronome.d64" download aria-label="Download the Metronome disk image">Download .d64</a></li>
+<li><a class="name" href="morse/index.html">Morse Code</a><p>Shows and plays your message in Morse.</p><a class="disk" href="morse/morse.d64" download aria-label="Download the Morse Code disk image">Download .d64</a></li>
+<li><a class="name" href="mulch/index.html">Mulch And Soil</a><p>How much to cover a garden bed.</p><a class="disk" href="mulch/mulch.d64" download aria-label="Download the Mulch And Soil disk image">Download .d64</a></li>
+<li><a class="name" href="note-frequency/index.html">Note Frequency</a><p>Pitch and SID value of any note.</p><a class="disk" href="note-frequency/note-frequency.d64" download aria-label="Download the Note Frequency disk image">Download .d64</a></li>
+<li><a class="name" href="notepad/index.html">Notepad</a><p>Six lines of notes that fit in a password.</p><a class="disk" href="notepad/notepad.d64" download aria-label="Download the Notepad disk image">Download .d64</a></li>
+<li><a class="name" href="ohms-law/index.html">Ohms Law</a><p>Enter any two values, leave the others 0.</p><a class="disk" href="ohms-law/ohms-law.d64" download aria-label="Download the Ohms Law disk image">Download .d64</a></li>
+<li><a class="name" href="one-rep-max/index.html">One Rep Max</a><p>Estimated maximum lift from a set.</p><a class="disk" href="one-rep-max/one-rep-max.d64" download aria-label="Download the One Rep Max disk image">Download .d64</a></li>
+<li><a class="name" href="packing-list/index.html">Packing List</a><p>Tick things off as they go in the bag.</p><a class="disk" href="packing-list/packing-list.d64" download aria-label="Download the Packing List disk image">Download .d64</a></li>
+<li><a class="name" href="paint-studio/index.html">Paint 64</a><p>A painting tool that saves PETSCII .seq and .bmp pictures.</p><a class="disk" href="paint-studio/paint-studio.d64" download aria-label="Download the Paint 64 disk image">Download .d64</a></li>
+<li><a class="name" href="paint/index.html">Paint Estimator</a><p>Paint needed for the walls of a room.</p><a class="disk" href="paint/paint.d64" download aria-label="Download the Paint Estimator disk image">Download .d64</a></li>
+<li><a class="name" href="palindrome/index.html">Palindrome Checker</a><p>Reverses text and checks for palindromes.</p><a class="disk" href="palindrome/palindrome.d64" download aria-label="Download the Palindrome Checker disk image">Download .d64</a></li>
+<li><a class="name" href="password-maker/index.html">Password Maker</a><p>Invents random passwords to use elsewhere.</p><a class="disk" href="password-maker/password-maker.d64" download aria-label="Download the Password Maker disk image">Download .d64</a></li>
+<li><a class="name" href="percent-change/index.html">Percent Change</a><p>How much something went up or down, in percent.</p><a class="disk" href="percent-change/percent-change.d64" download aria-label="Download the Percent Change disk image">Download .d64</a></li>
+<li><a class="name" href="percentage/index.html">Percentage</a><p>Percent of a number, and what percent one number is of another.</p><a class="disk" href="percentage/percentage.d64" download aria-label="Download the Percentage disk image">Download .d64</a></li>
+<li><a class="name" href="petscii-viewer/index.html">PETSCII Viewer</a><p>CHR$ codes and what they print.</p><a class="disk" href="petscii-viewer/petscii-viewer.d64" download aria-label="Download the PETSCII Viewer disk image">Download .d64</a></li>
+<li><a class="name" href="phone-book/index.html">Phone Book</a><p>Eight names and numbers, with search.</p><a class="disk" href="phone-book/phone-book.d64" download aria-label="Download the Phone Book disk image">Download .d64</a></li>
+<li><a class="name" href="pig-latin/index.html">Pig Latin</a><p>Turns a sentence into Pig Latin.</p><a class="disk" href="pig-latin/pig-latin.d64" download aria-label="Download the Pig Latin disk image">Download .d64</a></li>
+<li><a class="name" href="pomodoro/index.html">Pomodoro Timer</a><p>Work and break rounds with a beep.</p><a class="disk" href="pomodoro/pomodoro.d64" download aria-label="Download the Pomodoro Timer disk image">Download .d64</a></li>
+<li><a class="name" href="power/index.html">Power Converter</a><p>Engines, appliances and air conditioners.</p><a class="disk" href="power/power.d64" download aria-label="Download the Power Converter disk image">Download .d64</a></li>
+<li><a class="name" href="power-cost/index.html">Power Cost</a><p>What an appliance costs to run.</p><a class="disk" href="power-cost/power-cost.d64" download aria-label="Download the Power Cost disk image">Download .d64</a></li>
+<li><a class="name" href="pressure/index.html">Pressure Converter</a><p>Tyres, weather and engineering.</p><a class="disk" href="pressure/pressure.d64" download aria-label="Download the Pressure Converter disk image">Download .d64</a></li>
+<li><a class="name" href="prime-check/index.html">Prime Checker</a><p>Is it prime? Also finds the next prime up.</p><a class="disk" href="prime-check/prime-check.d64" download aria-label="Download the Prime Checker disk image">Download .d64</a></li>
+<li><a class="name" href="prime-factors/index.html">Prime Factors</a><p>Breaks a whole number into primes and counts its divisors.</p><a class="disk" href="prime-factors/prime-factors.d64" download aria-label="Download the Prime Factors disk image">Download .d64</a></li>
+<li><a class="name" href="proportion/index.html">Proportion Solver</a><p>A is to B as C is to what?</p><a class="disk" href="proportion/proportion.d64" download aria-label="Download the Proportion Solver disk image">Download .d64</a></li>
+<li><a class="name" href="quadratic/index.html">Quadratic Solver</a><p>Solves AX^2 + BX + C = 0, including complex roots.</p><a class="disk" href="quadratic/quadratic.d64" download aria-label="Download the Quadratic Solver disk image">Download .d64</a></li>
+<li><a class="name" href="random-numbers/index.html">Random Numbers</a><p>Draws numbers, like a lottery pick.</p><a class="disk" href="random-numbers/random-numbers.d64" download aria-label="Download the Random Numbers disk image">Download .d64</a></li>
+<li><a class="name" href="random-picker/index.html">Random Picker</a><p>Chooses one of your options for you.</p><a class="disk" href="random-picker/random-picker.d64" download aria-label="Download the Random Picker disk image">Download .d64</a></li>
+<li><a class="name" href="rc-timing/index.html">RC Timing</a><p>Time constant and filter frequency of R and C.</p><a class="disk" href="rc-timing/rc-timing.d64" download aria-label="Download the RC Timing disk image">Download .d64</a></li>
+<li><a class="name" href="reactance/index.html">Reactance</a><p>Reactance of a capacitor and an inductor.</p><a class="disk" href="reactance/reactance.d64" download aria-label="Download the Reactance disk image">Download .d64</a></li>
+<li><a class="name" href="recipe-scaler/index.html">Recipe Scaler</a><p>Resize a recipe for more or fewer people.</p><a class="disk" href="recipe-scaler/recipe-scaler.d64" download aria-label="Download the Recipe Scaler disk image">Download .d64</a></li>
+<li><a class="name" href="resistor-colors/index.html">Resistor Colors</a><p>Color bands to ohms.</p><a class="disk" href="resistor-colors/resistor-colors.d64" download aria-label="Download the Resistor Colors disk image">Download .d64</a></li>
+<li><a class="name" href="right-triangle/index.html">Right Triangle</a><p>Give the two legs.</p><a class="disk" href="right-triangle/right-triangle.d64" download aria-label="Download the Right Triangle disk image">Download .d64</a></li>
+<li><a class="name" href="roman-numerals/index.html">Roman Numerals</a><p>Converts between numbers and Roman numerals.</p><a class="disk" href="roman-numerals/roman-numerals.d64" download aria-label="Download the Roman Numerals disk image">Download .d64</a></li>
+<li><a class="name" href="running-pace/index.html">Running Pace</a><p>Pace, speed and race predictions.</p><a class="disk" href="running-pace/running-pace.d64" download aria-label="Download the Running Pace disk image">Download .d64</a></li>
+<li><a class="name" href="sales-tax/index.html">Sales Tax</a><p>Add tax to a price, or take it back out.</p><a class="disk" href="sales-tax/sales-tax.d64" download aria-label="Download the Sales Tax disk image">Download .d64</a></li>
+<li><a class="name" href="savings-goal/index.html">Savings Goal</a><p>How long until you reach your target?</p><a class="disk" href="savings-goal/savings-goal.d64" download aria-label="Download the Savings Goal disk image">Download .d64</a></li>
+<li><a class="name" href="scorekeeper/index.html">Score Keeper</a><p>Running scores for up to four players.</p><a class="disk" href="scorekeeper/scorekeeper.d64" download aria-label="Download the Score Keeper disk image">Download .d64</a></li>
+<li><a class="name" href="screen-codes/index.html">Screen Code Table</a><p>Every character the VIC chip can show.</p><a class="disk" href="screen-codes/screen-codes.d64" download aria-label="Download the Screen Code Table disk image">Download .d64</a></li>
+<li><a class="name" href="screen-colours/index.html">Screen Colours</a><p>Try border and background combinations.</p><a class="disk" href="screen-colours/screen-colours.d64" download aria-label="Download the Screen Colours disk image">Download .d64</a></li>
+<li><a class="name" href="screen-position/index.html">Screen Position</a><p>Memory addresses for a row and column.</p><a class="disk" href="screen-position/screen-position.d64" download aria-label="Download the Screen Position disk image">Download .d64</a></li>
+<li><a class="name" href="series-parallel/index.html">Series Parallel</a><p>Combine up to five resistors.</p><a class="disk" href="series-parallel/series-parallel.d64" download aria-label="Download the Series Parallel disk image">Download .d64</a></li>
+<li><a class="name" href="bill-settle/index.html">Settle Up</a><p>Who owes what after a shared outing.</p><a class="disk" href="bill-settle/bill-settle.d64" download aria-label="Download the Settle Up disk image">Download .d64</a></li>
+<li><a class="name" href="spreadsheet/index.html">Sheet 64</a><p>A spreadsheet with formulas that saves OpenDocument (.ods) and CSV.</p><a class="disk" href="spreadsheet/spreadsheet.d64" download aria-label="Download the Sheet 64 disk image">Download .d64</a></li>
+<li><a class="name" href="shopping-list/index.html">Shopping List</a><p>List items with prices and get the total.</p><a class="disk" href="shopping-list/shopping-list.d64" download aria-label="Download the Shopping List disk image">Download .d64</a></li>
+<li><a class="name" href="sound-lab/index.html">SID Sound Lab</a><p>Design a sound and get the POKE values.</p><a class="disk" href="sound-lab/sound-lab.d64" download aria-label="Download the SID Sound Lab disk image">Download .d64</a></li>
+<li><a class="name" href="sid-studio/index.html">SID Studio 64</a><p>A three voice music tracker that exports .sid files.</p><a class="disk" href="sid-studio/sid-studio.d64" download aria-label="Download the SID Studio 64 disk image">Download .d64</a></li>
+<li><a class="name" href="sleep-cycles/index.html">Sleep Cycles</a><p>Best bedtimes before your alarm, in 90 min cycles.</p><a class="disk" href="sleep-cycles/sleep-cycles.d64" download aria-label="Download the Sleep Cycles disk image">Download .d64</a></li>
+<li><a class="name" href="slideshow/index.html">Slides 64</a><p>A slideshow maker and presenter that saves OpenDocument (.odp).</p><a class="disk" href="slideshow/slideshow.d64" download aria-label="Download the Slides 64 disk image">Download .d64</a></li>
+<li><a class="name" href="speed/index.html">Speed Converter</a><p>Converts between common speed units.</p><a class="disk" href="speed/speed.d64" download aria-label="Download the Speed Converter disk image">Download .d64</a></li>
+<li><a class="name" href="nato/index.html">Spelling Alphabet</a><p>Spells a word in the NATO alphabet.</p><a class="disk" href="nato/nato.d64" download aria-label="Download the Spelling Alphabet disk image">Download .d64</a></li>
+<li><a class="name" href="sphere/index.html">Sphere</a><p>Volume and surface area of a ball.</p><a class="disk" href="sphere/sphere.d64" download aria-label="Download the Sphere disk image">Download .d64</a></li>
+<li><a class="name" href="sprite-editor/index.html">Sprite Editor</a><p>Draw a sprite and get its DATA numbers.</p><a class="disk" href="sprite-editor/sprite-editor.d64" download aria-label="Download the Sprite Editor disk image">Download .d64</a></li>
+<li><a class="name" href="stairs/index.html">Stair Calculator</a><p>Steps, rise and going for a staircase.</p><a class="disk" href="stairs/stairs.d64" download aria-label="Download the Stair Calculator disk image">Download .d64</a></li>
+<li><a class="name" href="statistics/index.html">Statistics</a><p>Mean, median, range and spread of a list of numbers.</p><a class="disk" href="statistics/statistics.d64" download aria-label="Download the Statistics disk image">Download .d64</a></li>
+<li><a class="name" href="inventory/index.html">Stock Counter</a><p>Quantities of six things, with low stock.</p><a class="disk" href="inventory/inventory.d64" download aria-label="Download the Stock Counter disk image">Download .d64</a></li>
+<li><a class="name" href="stopwatch/index.html">Stopwatch</a><p>Times things, with laps.</p><a class="disk" href="stopwatch/stopwatch.d64" download aria-label="Download the Stopwatch disk image">Download .d64</a></li>
+<li><a class="name" href="system-info/index.html">System Info</a><p>Facts about the machine you are on.</p><a class="disk" href="system-info/system-info.d64" download aria-label="Download the System Info disk image">Download .d64</a></li>
+<li><a class="name" href="tally-counter/index.html">Tally Counter</a><p>Four counters for anything you count.</p><a class="disk" href="tally-counter/tally-counter.d64" download aria-label="Download the Tally Counter disk image">Download .d64</a></li>
+<li><a class="name" href="tap-tempo/index.html">Tap Tempo</a><p>Tap the space bar to find a song tempo.</p><a class="disk" href="tap-tempo/tap-tempo.d64" download aria-label="Download the Tap Tempo disk image">Download .d64</a></li>
+<li><a class="name" href="team-splitter/index.html">Team Splitter</a><p>Shuffles up to eight people into teams.</p><a class="disk" href="team-splitter/team-splitter.d64" download aria-label="Download the Team Splitter disk image">Download .d64</a></li>
+<li><a class="name" href="temperature/index.html">Temperature Converter</a><p>Celsius, Fahrenheit, Kelvin and oven gas mark.</p><a class="disk" href="temperature/temperature.d64" download aria-label="Download the Temperature Converter disk image">Download .d64</a></li>
+<li><a class="name" href="text-stats/index.html">Text Statistics</a><p>Counts letters, words and more.</p><a class="disk" href="text-stats/text-stats.d64" download aria-label="Download the Text Statistics disk image">Download .d64</a></li>
+<li><a class="name" href="text-to-binary/index.html">Text To Codes</a><p>PETSCII codes of text in decimal, hex, binary.</p><a class="disk" href="text-to-binary/text-to-binary.d64" download aria-label="Download the Text To Codes disk image">Download .d64</a></li>
+<li><a class="name" href="time-adder/index.html">Time Adder</a><p>Add or subtract hours and minutes.</p><a class="disk" href="time-adder/time-adder.d64" download aria-label="Download the Time Adder disk image">Download .d64</a></li>
+<li><a class="name" href="time-units/index.html">Time Unit Converter</a><p>How long is that, in other units?</p><a class="disk" href="time-units/time-units.d64" download aria-label="Download the Time Unit Converter disk image">Download .d64</a></li>
+<li><a class="name" href="time-zones/index.html">Time Zones</a><p>Convert a time between UTC offsets.</p><a class="disk" href="time-zones/time-zones.d64" download aria-label="Download the Time Zones disk image">Download .d64</a></li>
+<li><a class="name" href="tip-split/index.html">Tip Splitter</a><p>Adds the tip and splits the bill.</p><a class="disk" href="tip-split/tip-split.d64" download aria-label="Download the Tip Splitter disk image">Download .d64</a></li>
+<li><a class="name" href="todo/index.html">To Do List</a><p>Eight tasks you can tick off.</p><a class="disk" href="todo/todo.d64" download aria-label="Download the To Do List disk image">Download .d64</a></li>
+<li><a class="name" href="trip-cost/index.html">Trip Fuel Cost</a><p>Fuel and cost for a drive.</p><a class="disk" href="trip-cost/trip-cost.d64" download aria-label="Download the Trip Fuel Cost disk image">Download .d64</a></li>
+<li><a class="name" href="tuning-tones/index.html">Tuning Tones</a><p>Reference tones for tuning instruments.</p><a class="disk" href="tuning-tones/tuning-tones.d64" download aria-label="Download the Tuning Tones disk image">Download .d64</a></li>
+<li><a class="name" href="linear-system/index.html">Two Equations</a><p>Solves AX+BY=C and DX+EY=F together.</p><a class="disk" href="linear-system/linear-system.d64" download aria-label="Download the Two Equations disk image">Download .d64</a></li>
+<li><a class="name" href="unit-price/index.html">Unit Price</a><p>Which of two packs is the better buy?</p><a class="disk" href="unit-price/unit-price.d64" download aria-label="Download the Unit Price disk image">Download .d64</a></li>
+<li><a class="name" href="vigenere/index.html">Vigenere Cipher</a><p>A keyword cipher.</p><a class="disk" href="vigenere/vigenere.d64" download aria-label="Download the Vigenere Cipher disk image">Download .d64</a></li>
+<li><a class="name" href="voltage-divider/index.html">Voltage Divider</a><p>Output of a two resistor divider.</p><a class="disk" href="voltage-divider/voltage-divider.d64" download aria-label="Download the Voltage Divider disk image">Download .d64</a></li>
+<li><a class="name" href="volume/index.html">Volume Converter</a><p>Kitchen and tank volumes, US and metric.</p><a class="disk" href="volume/volume.d64" download aria-label="Download the Volume Converter disk image">Download .d64</a></li>
+<li><a class="name" href="wage/index.html">Wage Converter</a><p>Hourly pay to weekly, monthly, yearly.</p><a class="disk" href="wage/wage.d64" download aria-label="Download the Wage Converter disk image">Download .d64</a></li>
+<li><a class="name" href="waist-height/index.html">Waist To Height</a><p>A quick health check: keep waist under half.</p><a class="disk" href="waist-height/waist-height.d64" download aria-label="Download the Waist To Height disk image">Download .d64</a></li>
+<li><a class="name" href="wallpaper/index.html">Wallpaper</a><p>Rolls needed, allowing for pattern repeat.</p><a class="disk" href="wallpaper/wallpaper.d64" download aria-label="Download the Wallpaper disk image">Download .d64</a></li>
+<li><a class="name" href="water-intake/index.html">Water Intake</a><p>A rough daily water target.</p><a class="disk" href="water-intake/water-intake.d64" download aria-label="Download the Water Intake disk image">Download .d64</a></li>
+<li><a class="name" href="wavelength/index.html">Wavelength</a><p>Radio wavelength and antenna lengths.</p><a class="disk" href="wavelength/wavelength.d64" download aria-label="Download the Wavelength disk image">Download .d64</a></li>
+<li><a class="name" href="weight/index.html">Weight Converter</a><p>Converts between metric and imperial weights.</p><a class="disk" href="weight/weight.d64" download aria-label="Download the Weight Converter disk image">Download .d64</a></li>
+<li><a class="name" href="writer/index.html">Writer 64</a><p>A word processor that saves OpenDocument (.odt) and plain text.</p><a class="disk" href="writer/writer.d64" download aria-label="Download the Writer 64 disk image">Download .d64</a></li>
+</ul>
+</main>
+<script>
+(function () {
+  const items = [...document.querySelectorAll('#list li')], box = document.getElementById('find');
+  const text = items.map(li => li.textContent.toLowerCase());
+  const shown = () => items.filter(li => !li.hidden);
+  function filter() {
+    const words = box.value.toLowerCase().split(/\s+/).filter(Boolean);
+    items.forEach((li, i) => { li.hidden = !words.every(w => text[i].includes(w)); });
+    document.getElementById('found').textContent = words.length ? shown().length + ' found' : '';
+  }
+  box.addEventListener('input', filter);
+  document.getElementById('any').addEventListener('click', () => {
+    const list = shown();
+    if (list.length) location.href = list[Math.floor(Math.random() * list.length)].querySelector('a').href;
+  });
+  filter();
+})();
+</script>
+</body>
+</html>

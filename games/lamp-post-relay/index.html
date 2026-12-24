@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lamp Post Relay</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../_web/style.css">
+</head>
+<body>
+<header>
+<a class="back" href="../index.html">All games</a>
+<h1>Lamp Post Relay</h1>
+<p class="lead">Light a street by passing flame along posts of different reach.</p>
+</header>
+<main>
+<div id="stage">
+<div id="view">
+<canvas id="screen" width="384" height="272" tabindex="0" aria-label="C64 screen"></canvas>
+<button id="play" type="button">Start</button>
+<div class="badge" id="loading" hidden>Loading</div>
+<div class="badge" id="paused" hidden>Paused</div>
+</div>
+<div id="keyboard" role="group" aria-label="C64 keyboard" hidden></div>
+</div>
+<div class="bar">
+<button id="pause" type="button" aria-pressed="false">Pause</button>
+<button id="fast" type="button" aria-pressed="false">Fast forward</button>
+<button id="reset" type="button">Restart</button>
+<button id="mute" type="button" aria-pressed="false">Sound is on</button>
+<button id="keys" type="button" aria-pressed="false">C64 keyboard</button>
+<button id="full" type="button">Full screen</button>
+<a class="button main" href="lamp-post-relay.d64" download>Download disk image (.d64)</a>
+</div>
+<p id="note" role="status"></p>
+<div class="bar" id="saves" hidden>
+<span>This game saved files in this browser.</span>
+<button id="get-saves" type="button">Disk with your files</button>
+<button id="drop-saves" type="button">Erase them</button>
+</div>
+<h2>How to play</h2>
+<pre>EACH POST HAS A REACH. TYPE A LIT POST
+AND ITS FLAME JUMPS TO EVERY POST
+WITHIN ITS REACH. TYPE A DARK POST TO
+LIGHT JUST THAT ONE. EITHER WAY IT
+COSTS A MATCH. LIGHT THEM ALL. THE
+FIRST POST STARTS LIT.</pre>
+<h2>Levels and passwords</h2>
+<p>There are 20 levels, each harder than the last, and 3 lives per sitting. A 9-letter password is shown before every level and on game over. It stores your level and score, so no disk is needed.</p>
+<p>On the title screen press <strong>N</strong> for a new game, <strong>P</strong> to type a password, or <strong>Q</strong> to quit. During a level, <strong>Q</strong> gives up and returns to the title.</p>
+<h2>Keyboard</h2>
+<p>Type as you would on a C64. The arrow keys are the cursor keys. <kbd>Esc</kbd> is RUN/STOP, <kbd>Backspace</kbd> is DEL, <kbd>Alt</kbd> is the Commodore key and <kbd>Page Up</kbd> is RESTORE.</p>
+<h2>Controller</h2>
+<p id="pad-state" role="status"></p>
+<p>Back (Select, Share) switches between playing and typing. When typing, the D-pad picks a key on the on-screen keyboard, A presses it, B is DEL, X is Space, Y is SHIFT and Start is RETURN. </p>
+<details>
+<summary>Buttons, and how to change them</summary>
+<table><tbody id="binds"></tbody></table>
+<p><button id="pad-reset" type="button" hidden>Back to the original buttons</button></p>
+</details>
+</main>
+<footer>Runs in a small C64 emulator inside this page.</footer>
+<script>window.PROGRAM = {"pad":{"a":"SPACE","b":"RETURN","start":"N","x":"O","lt":"Q","rt":"P"},"joystick":false,"chords":false,"typing":true,"first":"N","id":"games/lamp-post-relay","name":"lamp-post-relay","file":"LAMP-POST-RELAY","disk":[[336,"EQoBCCYIAQCPIExBTVAgUE9TVCBSRUxBWSAtIEM2NCBCQVNJQyBWMgA4CAIASUSyNDIxOokgMjAwMABqCGQATrI2qrUoTFatMyk6gSBJsjEgpCBOOlAoSSmyMaqlUigzKTpMKEkpsjA6giBJAJIIaQBMKDEpsjE6gSBJsjIgpCBOOkQoSSmyOTk6giBJOkQoMSmyMADPCGoAgSBDsjEgpCBOqzE6gSBYsjEgpCBOOkWyMTqLIFixQyCnIEWyMjqLIFirUChYKbFDqjEgpyAxMDgA6AhrAFmyWKpQKFgpOosgWbFOIKcgWbJOABYJbACLIEQoQymqRbNEKFkpIK8gWACpMTU6ULJDOoIgSQArE6IXTFayVigwKawxNqpWKDEpOlNDslYoMimsNDA5NqpWKDMprDI1NqpWKDQprDE2qlYoNSkAVBOsF0OyTFasN6pTQ6wzqklErDExOkOyQ6s0MDk2rLUoQ600MDk2KQCJE7YXiyBDs7FWKDYprDI1NqpWKDcprDE2qlYoOCkgsCBMVrMxILAgTFaxMjAgpyBCRLIxAI8TwBeOAAAAIKQgMTU6iyDKKFEkLEmqMSwxKbLKKEEkLEqqMSwxKSCnIEOySgDSEo4XgiBKOosgQ7MwIKcgQkSyMTpDsjAA9BKYF1YoSSmyKEOrSUSrSaw1q1ApryARDOIJmSAiRklOQUwgU0NPUkUiO1NDOpkgIlBBU1NXT1JEOiAiO1BXJABLEewJmTqZICJQUkVTUyBBIEtFWSI6gSBEWrIxIKQgOTAwOoIgRFo6jSAxMTAwOokgMjEwMAByEYgTVigwKbK1KExWrTE2KTpWKDEpskxWqzE2rFYoMCk6VLJTQwClEZITgSBJsjUgpCAyIKkgqzE6VihJKbJUqzE2rLUoVK0xNik6VLK1KFStMTYpOoIgSQDpEZwTQ7JMVqw3qlNDrDOqSUSsMTE6Q7JDqzQwOTastShDrTQwOTYpOlYoNimytShDrTI1Nik6Q7JDqzI1NqxWKDYpAAkS"],[340,"EQ4kCVdOsjA6UVSyMDqNIDEwMDA6lyAxOTgsMDqNIDEwMDqXIDY0NiwxACwPLgmLIFdOsjEgpyAyNTAwAEYPOAlMSbJMSasxOosgTEmyMCCnIDIzNzAAiw86CZk6mSAiTk9UIFRISVMgVElNRS4gUFJFU1MgQSBLRVkiOoEgRFqyMSCkIDMwMDqCIERaOo0gMTEwMDqJIDIzMTAAxQ9CCZk6mSAiR0FNRSBPVkVSLiBQUkVTUyBBIEtFWSI6gSBEWrIxIKQgMzAwOoIgRFo6jSAxMTAwAAAQRwmNIDUwMDA6jSAxMDAwOpkgIkNPTlRJTlVFIEFOWSBUSU1FIFdJVA=="],[342,"ERAiACUNQgiZICJXSVRISU4gSVRTIFJFQUNILiBUWVBFIEEgREFSSyBQT1NUIFRPIgBQDUQImSAiTElHSFQgSlVTVCBUSEFUIE9ORS4gRUlUSEVSIFdBWSBJVCIAew1GCJkgIkNPU1RTIEEgTUFUQ0guIExJR0hUIFRIRU0gQUxMLiBUSEUiAJoNSAiZICJGSVJTVCBQT1NUIFNUQVJUUyBMSVQuIgDDDYQImTqZICJOPU5FVyBHQU1FICBQPVBBU1NXT1JEICBRPVFVSVQiAOoNjgiNIDExMDA6iyBLJLIiTiIgpyBMVrIxOlNDsjA6iSAyMzAwAAQOmAiLIEsksg=="],[344,"ERIwIK8gyihRJCxaWiwxKbOxIkUiIKcgggAlC5ADQbLFKMgoUSQsWlqrMSkpACsLmAOOADcLogOXIDE5OCwwAE4LowOhIEskOosgSySyIiIgpyA5MzEAYgukA4sgSySyIlEiIKcgUVSyMQBoC6UDjgB5C+gDmSDHKDE0Nyk7VFQkAKIL8gOZICJMRVZFTCI7TFY7IiBMSVZFUyI7TEk7IiBTQ09SRSI7U0MAqgv8A5k6jgC2C0wElyAxOTgsMADOC1YEoSBLJDqLIEsksiIiIKcgMTExMADUC2AEjgDzC7AEmTqZIE0kOoEgRFqyMSCkIDkwMDqCIERaOo4AJgzQBw=="],[346,"ERSrUChYKbOyQ6oxIKcgRChZKbJEKEMpqkUAMQltAIIgWCxDOk2yRChOKaoyq7UoTFatNykAbQluAJk6gSBJsjEgpCBOOpkgSTs6giBJOpk6gSBJsjEgpCBOOpkgUChJKTs6giBJOpkgIiBSRUFDSCIAkglwAIEgSbIxIKQgTjpDJLIiTyI6iyBMKEkpIKcgQySyIioiALMJcgCZIEMkOyIgIjs6giBJOpkgIiBNQVRDSEVTIjtNAMYJeACNIDkxMDqLIFFUIKcgjgDjCX0AWLK1KEEpOosgWLMxILAgWLFOIKcgMTIwAAUKggCLIEwoWCmyMCCnIEwoWCmyMTpNsg=="],[348,"EQGhE1YoNymytShDrTE2KTpWKDgpskOrMTasVig3KQA4EqYTUFcksiIiOlCyMDqBIEmyMCCkIDg6ULIoVihJKapJRKpJrDWqUCmvIDE1AFYSsBNQVySyUFckqsooQSQsUKoxLDEpOoIgSTqOAG4ScBdCRLIxOosgwyhRJCmzsTkgpyCOAIoSehdCRLIwOlCyMDqBIEmyMCCkIDg6Q7KrMQC5EoQXgSBKsjAgpCAxNTqLIMooUSQsSaoxLDEpssooQSQsSqoxLDEpIKcgQ7JKANISjheCIEo6iyBDszAgpyBCRLIxOkOyMAD0EpgXVihJKbIoQ6tJRKtJrDWrUCmvIA=="],[350,"EQJIOiI6mTqZICIgICI7UFckADYQVgmZOpkgIlBSRVNTIEEgS0VZIjqBIERasjEgpCA2MDA6giBEWjqNIDExMDA6iSAyMTAwAFwQxAlTQ7JTQ6pMVqwxMDqLIFNDsTY1MDAwIKcgU0OyNjUwMDAAmBDOCZk6mSAiTEVWRUwgQ0xFQVIhIFBSRVNTIEEgS0VZIjqBIERasjEgpCAzMDA6giBEWjqNIDExMDAAtBDTCUxWskxWqjE6iyBMVrOyMjAgpyAyMzEwAOsQ2AlMVrIyMDqNIDUwMDA6jSAxMDAwOpkgIioqKiBZT1UgTUFTVEVSRUQgSVQhICoqKiI6mQAVEQ=="],[352,"EQQiUSIgpyCZIMcoMTQ3KTqAABkOogiLIEsks7EiUCIgpyAyMTkwAEIOrAhRJLIiIjqXIDE5OCwwOoUgIlBBU1NXT1JEIjtRJDqNIDYwMDAAfQ62CIsgQkSyMSCnIE0ksiJUSEFUIFBBU1NXT1JEIElTIE5PVCBWQUxJRCI6jSAxMjAwOokgMjEwMACPDvwITEmyMzpYsrsoq1RJKQC0DgYJjSA1MDAwOo0gMTAwMDqZICJQQVNTV09SRDogIjtQVyQA2w4QCZk6mSAiUFJFU1MgQSBLRVkgKFE9VElUTEUpIjqNIDExMDAA7w4aCYsgSySyIlEiIKcgMjEwMAAaDw=="],[354,"EQaXIDUzMjgwLDA6lyA1MzI4MSwwOpcgNjQ2LDE6lyA2NTAsMTI4OliyuyirVEkpAF0M2geGIFYoOCk6QSSyIkJDREZHSEpLTE1OUFJTVFgiOlRUJLIiTEFNUCBQT1NUIFJFTEFZIgBzDOQHliClUihOKbK1KLsoMSmsTikAiwzuB4YgUCgxMiksTCgxMiksRCgxMikAngw0CJkgxygxNDcpO1RUJDqZAM0MPgiZICJFQUNIIFBPU1QgSEFTIEEgUkVBQ0guIFRZUEUgQSBMSVQgUE9TVCIA9wxACJkgIkFORCBJVFMgRkxBTUUgSlVNUFMgVE8gRVZFUlkgUE9TVA=="],[356,"EQhNqzE6iSAxNTAAKwqHAIEgSbIxIKQgTjqLILYoSatYKbOyUChYKSCnIEwoSSmyMQA5CowAgiBJOk2yTasxAFoKlgBGsjE6gSBJsjEgpCBOOosgTChJKbIwIKcgRrIwAIUKmwCCIEk6iyBGIKcgV06yMTqZICJUSEUgU1RSRUVUIEdMT1dTISI6jgCVCqAAiyBNsTAgpyAxMTAArgqlAJkgIk9OTFkgREFSS05FU1MuIjqOALkKhANRVLIwOo4A4AqOA1EksiIiOpcgMTk4LDA6hSBRJDqLIFEksiJRIiCnIFFUsjEAEQuPA4EgWlqyMSCkIMMoUSQpOosgWlqzMRIBQQAV//8fFf//HxX//x8V//8fFf//HxX//x8V//8fFf//HxX//x8V//8fFf//HxX//x8V//8fFf//HxX//x8V//8fCaiqChH8/wcT//8HE///BxP//wcT//8HE///BxP//wcS//8DEv//AxL//wMS//8DEv//AxL//wMR//8BEf//ARH//wER//8BEf//AUxBTVAtUE9TVC1SRUxBWaCgoDAxoDJBoKCgoAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/4IRAExBTVAtUE9TVC1SRUxBWaAAAAAAAAAAAAAMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"]]};</script>
+<script src="../_web/c64.js"></script>
+<script src="../_web/drive.js"></script>
+<script src="../_web/roms.js"></script>
+<script src="../_web/page.js"></script>
+</body>
+</html>

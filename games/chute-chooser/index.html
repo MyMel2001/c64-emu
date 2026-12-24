@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chute Chooser</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../_web/style.css">
+</head>
+<body>
+<header>
+<a class="back" href="../index.html">All games</a>
+<h1>Chute Chooser</h1>
+<p class="lead">Choose each roll yourself to climb ladders and dodge chutes.</p>
+</header>
+<main>
+<div id="stage">
+<div id="view">
+<canvas id="screen" width="384" height="272" tabindex="0" aria-label="C64 screen"></canvas>
+<button id="play" type="button">Start</button>
+<div class="badge" id="loading" hidden>Loading</div>
+<div class="badge" id="paused" hidden>Paused</div>
+</div>
+<div id="keyboard" role="group" aria-label="C64 keyboard" hidden></div>
+</div>
+<div class="bar">
+<button id="pause" type="button" aria-pressed="false">Pause</button>
+<button id="fast" type="button" aria-pressed="false">Fast forward</button>
+<button id="reset" type="button">Restart</button>
+<button id="mute" type="button" aria-pressed="false">Sound is on</button>
+<button id="keys" type="button" aria-pressed="false">C64 keyboard</button>
+<button id="full" type="button">Full screen</button>
+<a class="button main" href="chute-chooser.d64" download>Download disk image (.d64)</a>
+</div>
+<p id="note" role="status"></p>
+<div class="bar" id="saves" hidden>
+<span>This game saved files in this browser.</span>
+<button id="get-saves" type="button">Disk with your files</button>
+<button id="drop-saves" type="button">Erase them</button>
+</div>
+<h2>How to play</h2>
+<pre>NO DICE HERE: EACH TURN YOU PICK A
+MOVE OF 1, 2 OR 3 SQUARES. LANDING ON
+THE START OF A LADDER OR CHUTE SENDS
+YOU TO THE SQUARE SHOWN. REACH THE
+LAST SQUARE IN THE MOVES YOU ARE
+GIVEN.</pre>
+<h2>Levels and passwords</h2>
+<p>There are 20 levels, each harder than the last, and 3 lives per sitting. A 9-letter password is shown before every level and on game over. It stores your level and score, so no disk is needed.</p>
+<p>On the title screen press <strong>N</strong> for a new game, <strong>P</strong> to type a password, or <strong>Q</strong> to quit. During a level, <strong>Q</strong> gives up and returns to the title.</p>
+<h2>Keyboard</h2>
+<p>Type as you would on a C64. The arrow keys are the cursor keys. <kbd>Esc</kbd> is RUN/STOP, <kbd>Backspace</kbd> is DEL, <kbd>Alt</kbd> is the Commodore key and <kbd>Page Up</kbd> is RESTORE.</p>
+<h2>Controller</h2>
+<p id="pad-state" role="status"></p>
+<p>Back (Select, Share) switches between playing and typing. When typing, the D-pad picks a key on the on-screen keyboard, A presses it, B is DEL, X is Space, Y is SHIFT and Start is RETURN. </p>
+<details>
+<summary>Buttons, and how to change them</summary>
+<table><tbody id="binds"></tbody></table>
+<p><button id="pad-reset" type="button" hidden>Back to the original buttons</button></p>
+</details>
+</main>
+<footer>Runs in a small C64 emulator inside this page.</footer>
+<script>window.PROGRAM = {"pad":{"a":"SPACE","b":"RETURN","start":"N","lt":"Q","rt":"P"},"joystick":false,"chords":false,"typing":true,"first":"N","id":"games/chute-chooser","name":"chute-chooser","file":"CHUTE-CHOOSER","disk":[[336,"EQoBCCQIAQCPIENIVVRFIENIT09TRVIgLSBDNjQgQkFTSUMgVjIANggCAElEsjM1NTqJIDIwMDAAbwhkAE5TsjIwqrUoTFatMik6gSBJsjEgpCBOUzpKUChJKbIwOk9DKEkpsjA6RChJKbI5OTqCIEkAhQhlAIEgS7IxIKQgNaq1KExWrTMpAKQIZgBTsjOqpVIoTlOrMyk6iyBPQyhTKSCnIDEwMgDMCGcAWLJTqjSqpVIoOCk6iyClUigzKbIwIKcgWLJTqzOrpVIoNSkA5AhoAIsgWLMyILAgWLGyTlMgpyAxMDIA/AhpAIsgT0MoWCkgsCBYslMgpyAxMDIAHBELMTqLIMMoUSQps7E5IKcgjgAWE3oXQkSyMDpQsjA6gSBJsjAgpCA4OkOyqzEARROEF4EgSrIwIKQgMTU6iyDKKFEkLEmqMSwxKbLKKEEkLEqqMSwxKSCnIEOySgBeE44XgiBKOosgQ7MwIKcgQkSyMTpDsjAAgBOYF1YoSSmyKEOrSUSrSaw1q1ApryAxNTpQskM6giBJALcTohdMVrJWKDAprDE2qlYoMSk6U0OyVigyKaw0MDk2qlYoMymsMjU2qlYoNCmsMTaqVig1KQDgE6wXQ7JMVqw3qlNDrDOqSUSsMTE6Q7JDqzQwOTastShDrTQwOTYpABUUtheLIEMRDDqZICJMRVZFTCBDTEVBUiEgUFJFU1MgQSBLRVkiOoEgRFqyMSCkIDMwMDqCIERaOo0gMTEwMABAEdMJTFayTFaqMTqLIExWs7IyMCCnIDIzMTAAdxHYCUxWsjIwOo0gNTAwMDqNIDEwMDA6mSAiKioqIFlPVSBNQVNURVJFRCBJVCEgKioqIjqZAKER4gmZICJGSU5BTCBTQ09SRSI7U0M6mSAiUEFTU1dPUkQ6ICI7UFckANcR7AmZOpkgIlBSRVNTIEEgS0VZIjqBIERasjEgpCA5MDA6giBEWjqNIDExMDA6iSAyMTAwAP4RiBNWKDApsrUoTFatMTYpOlYo"],[340,"EQ4gMjEwMAAJD/wITEmyMzpYsrsoq1RJKQAuDwYJjSA1MDAwOo0gMTAwMDqZICJQQVNTV09SRDogIjtQVyQAVQ8QCZk6mSAiUFJFU1MgQSBLRVkgKFE9VElUTEUpIjqNIDExMDAAaQ8aCYsgSySyIlEiIKcgMjEwMACmDyQJV06yMDpRVLIwOo0gMTAwMDqZICJTRVRUSU5HIFVQLi4uIjqXIDE5OCwwOo0gMTAwOpcgNjQ2LDEAuA8uCYsgV06yMSCnIDI1MDAA0g84CUxJskxJqzE6iyBMSbIwIKcgMjM3MAAXEDoJmTqZICJOT1QgVEhJUyBUSU1FLiBQUkVTUw=="],[342,"ERBOKQAYDe4HhiBKUCgzMiksT0MoMzIpLEQoMzIpLFEoMzIpACsNNAiZIMcoMTQ3KTtUVCQ6mQBWDT4ImSAiTk8gRElDRSBIRVJFOiBFQUNIIFRVUk4gWU9VIFBJQ0sgQSIAhA1ACJkgIk1PVkUgT0YgMSwgMiBPUiAzIFNRVUFSRVMuIExBTkRJTkcgT04iALENQgiZICJUSEUgU1RBUlQgT0YgQSBMQURERVIgT1IgQ0hVVEUgU0VORFMiANwNRAiZICJZT1UgVE8gVEhFIFNRVUFSRSBTSE9XTi4gUkVBQ0ggVEhFIgAFDkYImSAiTEFTVCBTUVVBUkUgSU4gVA=="],[344,"ERJKUChQKTpQskpQKFApAB0LewBLskurMTqLIEuxMCCnIDExOQA1C3wAmSAiT1VUIE9GIE1PVkVTLiI6jgBAC4QDUVSyMDqOAGcLjgNRJLIiIjqXIDE5OCwwOoUgUSQ6iyBRJLIiUSIgpyBRVLIxAJgLjwOBIFpasjEgpCDDKFEkKTqLIFpaszEwIK8gyihRJCxaWiwxKbOxIkUiIKcgggCsC5ADQbLFKMgoUSQsWlqrMSkpALILmAOOAL4LogOXIDE5OCwwANULowOhIEskOosgSySyIiIgpyA5MzEA6QukA4sgSySyIlEiIKcgUVSyMQDvC6UDjgAADOgDmSDHKA=="],[346,"ERQJagBKUChTKbJYOk9DKFMpsjE6T0MoWCmyMTqCIEsANglrAEQoMSmyMDpRKDEpsjE6SLIxOlSyMQBlCWwAU7JRKEgpOkiySKoxOoEgUrIxIKQgMzpYslOqUjqLIFixTlMgpyBYsk5TAH0JbQCLIEpQKFgpsTAgpyBYskpQKFgpAKYJbgCLIEQoWCmyOTkgpyBEKFgpskQoUymqMTpUslSqMTpRKFQpslgAxglvAIIgUjqLIEizslQgryBEKE5TKbI5OSCnIDEwOADuCXIAiyBEKE5TKbGyOTkgsCBEKE5TKbM0qrUoTFatOCkgpyAxMDAACApzAFCyMTpLskQoTgA3s7FWKDYprDI1NqpWKDcprDE2qlYoOCkgsCBMVrMxILAgTFaxMjAgpyBCRLIxABsUwBeOAAAAIKQgMTU6iyDKKFEkLEmqMSwxKbLKKEEkLEqqMSwxKSCnIEOySgBeE44XgiBKOosgQ7MwIKcgQkSyMTpDsjAAgBOYF1YoSSmyKEOrSUSrSaw1q1ApryAxNTpQskM6giBJALcTohdMVrJWKDAprDE2qlYoMSk6U0OyVigyKaw0MDk2qlYoMymsMjU2qlYoNCmsMTaqVig1KQDgE6wXQ7JMVqw3qlNDrDOqSUSsMTE6Q7JDqzQwOTastShDrTQwOTYpABUUtheLIEMRATEpskxWqzE2rFYoMCk6VLJTQwAxEpITgSBJsjUgpCAyIKkgqzE6VihJKbJUqzE2rLUoVK0xNik6VLK1KFStMTYpOoIgSQB1EpwTQ7JMVqw3qlNDrDOqSUSsMTE6Q7JDqzQwOTastShDrTQwOTYpOlYoNimytShDrTI1Nik6Q7JDqzI1NqxWKDYpAJUSoRNWKDcpsrUoQ60xNik6Vig4KbJDqzE2rFYoNykAxBKmE1BXJLIiIjpQsjA6gSBJsjAgpCA4OlCyKFYoSSmqSUSqSaw1qlApryAxNQDiErATUFckslBXJKrKKEEkLFCqMSwxKTqCIEk6jgD6EnAXQkSy"],[350,"EQIgQSBLRVkiOoEgRFqyMSCkIDMwMDqCIERaOo0gMTEwMDqJIDIzMTAAURBCCZk6mSAiR0FNRSBPVkVSLiBQUkVTUyBBIEtFWSI6gSBEWrIxIKQgMzAwOoIgRFo6jSAxMTAwAIwQRwmNIDUwMDA6jSAxMDAwOpkgIkNPTlRJTlVFIEFOWSBUSU1FIFdJVEg6IjqZOpkgIiAgIjtQVyQAwhBWCZk6mSAiUFJFU1MgQSBLRVkiOoEgRFqyMSCkIDYwMDqCIERaOo0gMTEwMDqJIDIxMDAA6BDECVNDslNDqkxWrDEwOosgU0OxNjUwMDAgpyBTQ7I2NTAwMAAkEc4JmQ=="],[352,"EQRIRSBNT1ZFUyBZT1UgQVJFIgAUDkgImSAiR0lWRU4uIgA9DoQImTqZICJOPU5FVyBHQU1FICBQPVBBU1NXT1JEICBRPVFVSVQiAGQOjgiNIDExMDA6iyBLJLIiTiIgpyBMVrIxOlNDsjA6iSAyMzAwAH4OmAiLIEsksiJRIiCnIJkgxygxNDcpOoAAkw6iCIsgSySzsSJQIiCnIDIxOTAAvA6sCFEksiIiOpcgMTk4LDA6hSAiUEFTU1dPUkQiO1EkOo0gNjAwMAD3DrYIiyBCRLIxIKcgTSSyIlRIQVQgUEFTU1dPUkQgSVMgTk9UIFZBTElEIjqNIDEyMDA6iQ=="],[354,"EQYxNDcpO1RUJAApDPIDmSAiTEVWRUwiO0xWOyIgTElWRVMiO0xJOyIgU0NPUkUiO1NDADEM/AOZOo4APQxMBJcgMTk4LDAAVQxWBKEgSyQ6iyBLJLIiIiCnIDExMTAAWwxgBI4AegywBJk6mSBNJDqBIERasjEgpCA5MDA6giBEWjqOAK0M0AeXIDUzMjgwLDA6lyA1MzI4MSwwOpcgNjQ2LDE6lyA2NTAsMTI4OliyuyirVEkpAOIM2geGIFYoOCk6QSSyIkJDREZHSEpLTE1OUFJTVFgiOlRUJLIiQ0hVVEUgQ0hPT1NFUiIA+AzkB5YgpVIoTimytSi7KDEprA=="],[356,"EQhTKaoyq7UoTFatNykAVgp0AJk6mSAiQk9BUkQgMSBUTyI7TlM7IiAgSlVNUFM6Ijs6gSBTsjEgpCBOUzqLIEpQKFMpsTAgpyCZIFM7Ij4iO0pQKFMpOyIgIjsAYAp1AIIgUzqZAJoKdwCZICJPTiI7UDsiIE1PVkVTIExFRlQiO0s6mSAiTU9WRSAxLTMiOzqNIDkzMDqLIFFUIKcgjgC4CngAUrLFKEskKTqLIFKzMSCwIFKxMyCnIDExOQDdCnkAULJQqlI6iyBQsbJOUyCnIFdOsjE6mSAiSE9NRSEiOo4ABwt6AIsgSlAoUCmxMCCnIJkgIkpVTVAgVE8iOxIBQQAV//8fFf//HxX//x8V//8fFf//HxX//x8V//8fFf//HxX//x8V//8fFf//HxX//x8V//8fFf//HxX//x8V//8fCKiiChH8/wcT//8HE///BxP//wcT//8HE///BxP//wcS//8DEv//AxL//wMS//8DEv//AxL//wMR//8BEf//ARH//wER//8BEf//AUNIVVRFLUNIT09TRVKgoKCgoDAxoDJBoKCgoAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/4IRAENIVVRFLUNIT09TRVKgoKAAAAAAAAAAAAANAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"]]};</script>
+<script src="../_web/c64.js"></script>
+<script src="../_web/drive.js"></script>
+<script src="../_web/roms.js"></script>
+<script src="../_web/page.js"></script>
+</body>
+</html>

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Square Magic</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../_web/style.css">
+</head>
+<body>
+<header>
+<a class="back" href="../index.html">All games</a>
+<h1>Square Magic</h1>
+<p class="lead">Fill the blanks so every row, column and diagonal adds up the same.</p>
+</header>
+<main>
+<div id="stage">
+<div id="view">
+<canvas id="screen" width="384" height="272" tabindex="0" aria-label="C64 screen"></canvas>
+<button id="play" type="button">Start</button>
+<div class="badge" id="loading" hidden>Loading</div>
+<div class="badge" id="paused" hidden>Paused</div>
+</div>
+<div id="keyboard" role="group" aria-label="C64 keyboard" hidden></div>
+</div>
+<div class="bar">
+<button id="pause" type="button" aria-pressed="false">Pause</button>
+<button id="fast" type="button" aria-pressed="false">Fast forward</button>
+<button id="reset" type="button">Restart</button>
+<button id="mute" type="button" aria-pressed="false">Sound is on</button>
+<button id="keys" type="button" aria-pressed="false">C64 keyboard</button>
+<button id="full" type="button">Full screen</button>
+<a class="button main" href="square-magic.d64" download>Download disk image (.d64)</a>
+</div>
+<p id="note" role="status"></p>
+<div class="bar" id="saves" hidden>
+<span>This game saved files in this browser.</span>
+<button id="get-saves" type="button">Disk with your files</button>
+<button id="drop-saves" type="button">Erase them</button>
+</div>
+<h2>How to play</h2>
+<pre>A MAGIC SQUARE USES EACH NUMBER 1 TO
+N*N ONCE, WITH ALL ROWS, COLUMNS AND
+BOTH DIAGONALS ADDING TO THE SAME
+TOTAL. SOME CELLS ARE GIVEN. FILL THE
+REST (CELL AS ROW+COL, E.G. 23) IN THE
+ENTRIES GIVEN.</pre>
+<h2>Levels and passwords</h2>
+<p>There are 20 levels, each harder than the last, and 3 lives per sitting. A 9-letter password is shown before every level and on game over. It stores your level and score, so no disk is needed.</p>
+<p>On the title screen press <strong>N</strong> for a new game, <strong>P</strong> to type a password, or <strong>Q</strong> to quit. During a level, <strong>Q</strong> gives up and returns to the title.</p>
+<h2>Keyboard</h2>
+<p>Type as you would on a C64. The arrow keys are the cursor keys. <kbd>Esc</kbd> is RUN/STOP, <kbd>Backspace</kbd> is DEL, <kbd>Alt</kbd> is the Commodore key and <kbd>Page Up</kbd> is RESTORE.</p>
+<h2>Controller</h2>
+<p id="pad-state" role="status"></p>
+<p>Back (Select, Share) switches between playing and typing. When typing, the D-pad picks a key on the on-screen keyboard, A presses it, B is DEL, X is Space, Y is SHIFT and Start is RETURN. </p>
+<details>
+<summary>Buttons, and how to change them</summary>
+<table><tbody id="binds"></tbody></table>
+<p><button id="pad-reset" type="button" hidden>Back to the original buttons</button></p>
+</details>
+</main>
+<footer>Runs in a small C64 emulator inside this page.</footer>
+<script>window.PROGRAM = {"pad":{"a":"SPACE","b":"RETURN","start":"N","lt":"Q","rt":"P"},"joystick":false,"chords":false,"typing":true,"first":"N","id":"games/square-magic","name":"square-magic","file":"SQUARE-MAGIC","disk":[[336,"EQoBCCMIAQCPIFNRVUFSRSBNQUdJQyAtIEM2NCBCQVNJQyBWMgA1CAIASUSyMzQ3OokgMjAwMABKCGQATrIzOosgTFaxOSCnIE6yNACUCGUAUySyIjAyMDcwNjA5MDUwMTA0MDMwOCI6iyBOsjQgpyBTJLIiMTYwMzAyMTMwNTEwMTEwODA5MDYwNzEyMDQxNTE0MDEiANQIZgCBIEmyMSCkIE46gSBKsjEgpCBOOkcoSSxKKbLFKMooUyQsMqwoKEmrMSmsTqpKKasxLDIpKTqCIEosSQAUCWcAgSBLsjEgpCAxqqVSKDQpOoEgSbIxIKQgTjqBIEqyMSCkIE46SBELSU5VRSBBTlkgVElNRSBXSVRIOiI6mTqZICIgICI7UFckAEETVgmZOpkgIlBSRVNTIEEgS0VZIjqBIERasjEgpCA2MDA6giBEWjqNIDExMDA6iSAyMTAwAGcTxAlTQ7JTQ6pMVqwxMDqLIFNDsTY1MDAwIKcgU0OyNjUwMDAAoxPOCZk6mSAiTEVWRUwgQ0xFQVIhIFBSRVNTIEEgS0VZIjqBIERasjEgpCAzMDA6giBEWjqNIDExMDAAvxPTCUxWskxWqjE6iyBMVrOyMjAgpyAyMzEwAPYT2AlMVrIyMDqNIDUwMDA6jSAxMDAwOpkgIioqKiBZT1UgTUFTVEURDDqJIDIzMDAADxGYCIsgSySyIlEiIKcgmSDHKDE0Nyk6gAAkEaIIiyBLJLOxIlAiIKcgMjE5MABNEawIUSSyIiI6lyAxOTgsMDqFICJQQVNTV09SRCI7USQ6jSA2MDAwAIgRtgiLIEJEsjEgpyBNJLIiVEhBVCBQQVNTV09SRCBJUyBOT1QgVkFMSUQiOo0gMTIwMDqJIDIxMDAAmhH8CExJsjM6WLK7KKtUSSkAvxEGCY0gNTAwMDqNIDEwMDA6mSAiUEFTU1dPUkQ6ICI7UFckAOYREAmZOpkgIlBSRVNTIEEgS0VZIChRPVRJVExFKSI6jSAxMTAwAPoRGgmLEQ0pOkOyQ6syNTasVig2KQAUFaETVig3KbK1KEOtMTYpOlYoOCmyQ6sxNqxWKDcpAEMVphNQVySyIiI6ULIwOoEgSbIwIKQgODpQsihWKEkpqklEqkmsNapQKa8gMTUAYRWwE1BXJLJQVySqyihBJCxQqjEsMSk6giBJOo4AeRVwF0JEsjE6iyDDKFEkKbOxOSCnII4AlRV6F0JEsjA6ULIwOoEgSbIwIKQgODpDsqsxAMQVhBeBIEqyMCCkIDE1OosgyihRJCxJqjEsMSmyyihBJCxKqjEsMSkgpyBDskoA3RWOF4IgSjqLIEOzMCCnIEJEsjE6Q7IwAP8VmBdWKBEOjgAmD9AHlyA1MzI4MCwwOpcgNTMyODEsMDqXIDY0NiwxOpcgNjUwLDEyODpYsrsoq1RJKQBaD9oHhiBWKDgpOkEksiJCQ0RGR0hKS0xNTlBSU1RYIjpUVCSyIlNRVUFSRSBNQUdJQyIAcA/kB5YgpVIoTimytSi7KDEprE4pAJoP7geGIEcoNCw0KSxIKDQsNCksRlgoNCw0KSxaVig0LDQpLFUoMTYpAK0PNAiZIMcoMTQ3KTtUVCQ6mQDaDz4ImSAiQSBNQUdJQyBTUVVBUkUgVVNFUyBFQUNIIE5VTUJFUiAxIFRPIgAHEEAImSAiTipOIE9OQ0UsIFdJVEg="],[342,"ERAxIKQgTjpSMbIwOkMxsjA6gSBKsjEgpCBOOlIxslIxqlpWKEksSik6QzGyQzGqWlYoSixJKTqCIEoASQ0zAYsgUjGzsVMwILAgQzGzsVMwIKcgjgBRDTQBgiBJAI0NNQFEMbIwOkQysjA6gSBJsjEgpCBOOkQxskQxqlpWKEksSSk6RDKyRDKqWlYoSSxOqjGrSSk6giBJAKgNNgGLIEQxslMwIK8gRDKyUzAgpyBNR7IxAK4NNwGOALkNhANRVLIwOo4A4A2OA1EksiIiOpcgMTk4LDA6hSBRJDqLIFEksiJRIiCnIFFUsjEAEQ6PA4EgWlqyMSCkIMMoUSQpOg=="],[344,"ERJTIExFRlQiO0UAKgt2AJkgIkNFTEwgKFJPVytDT0wpIjs6jSA5MTA6iyBRVCCnII4AYgt3AFKytShBrTEwKTpDsrUoQasxMKxSKTqLIFKzMSCwIFKxTiCwIEOzMSCwIEOxTiCnIDExOACRC3gAiyBGWChSLEMpsjEgpyCZICJUSEFUIE9ORSBJUyBHSVZFTi4iOokgMTE4AK8LeQCZICJWQUxVRSI7Oo0gOTEwOosgUVQgpyCOAM4LegBasrUoQSk6iyBaszEgsCBasU6sTiCnIDEyMQDoC3sAWlYoUixDKbJaOkWyRasxOo0gMzAwAA4MfACLIE1HIKcgV06yMQ=="],[346,"ERQoSixOqjGrSSmyRyhJLEopOoIgSixJAEIJaACBIEmyMSCkIE46gSBKsjEgpCBOOkcoSSxKKbJIKEksSik6giBKLEksSwBXCWkAiyC7KDEpsbIuNSCnIDEwOQCHCWoAgSBJsjEgpCBOOoEgSrIxIKQgTjpIKEksSimyRyhJLE6qMatKKTqCIEosSQCzCWsAgSBJsjEgpCBOOoEgSrIxIKQgTjpHKEksSimySChJLEopOoIgSixJANkJbQBCTLIzqrUoTFatMyk6iyBOsjQgpyBCTLIxqrUoTFatMikADApuAIEgSbIxIKQgTjqBIEqyMSCkIE46RlgoSSxKKbIxOhEDUkVEIElUISAqKioiOpkAIBTiCZkgIkZJTkFMIFNDT1JFIjtTQzqZICJQQVNTV09SRDogIjtQVyQAVhTsCZk6mSAiUFJFU1MgQSBLRVkiOoEgRFqyMSCkIDkwMDqCIERaOo0gMTEwMDqJIDIxMDAAfRSIE1YoMCmytShMVq0xNik6VigxKbJMVqsxNqxWKDApOlSyU0MAsBSSE4EgSbI1IKQgMiCpIKsxOlYoSSmyVKsxNqy1KFStMTYpOlSytShUrTE2KTqCIEkA9BScE0OyTFasN6pTQ6wzqklErDExOkOyQ6s0MDk2rLUoQ600MDk2KTpWKDYpsrUoQ60yNTYRASBLJLIiUSIgpyAyMTAwACUSJAlXTrIwOlFUsjA6jSAxMDAwOpcgMTk4LDA6jSAxMDA6lyA2NDYsMQA3Ei4JiyBXTrIxIKcgMjUwMABREjgJTEmyTEmrMTqLIExJsjAgpyAyMzcwAJYSOgmZOpkgIk5PVCBUSElTIFRJTUUuIFBSRVNTIEEgS0VZIjqBIERasjEgpCAzMDA6giBEWjqNIDExMDA6iSAyMzEwANASQgmZOpkgIkdBTUUgT1ZFUi4gUFJFU1MgQSBLRVkiOoEgRFqyMSCkIDMwMDqCIERaOo0gMTEwMAALE0cJjSA1MDAwOo0gMTAwMDqZICJDT05UALpJKbIoQ6tJRKtJrDWrUCmvIDE1OlCyQzqCIEkANhaiF0xWslYoMCmsMTaqVigxKTpTQ7JWKDIprDQwOTaqVigzKawyNTaqVig0KawxNqpWKDUpAF8WrBdDskxWrDeqU0OsM6pJRKwxMTpDskOrNDA5Nqy1KEOtNDA5NikAlBa2F4sgQ7OxVig2KawyNTaqVig3KawxNqpWKDgpILAgTFazMSCwIExWsTIwIKcgQkSyMQCaFsAXjgAAACCkIDE1OosgyihRJCxJqjEsMSmyyihBJCxKqjEsMSkgpyBDskoA3RWOF4IgSjqLIEOzMCCnIEJEsjE6Q7IwAP8VmBdWKBECIEFMTCBST1dTLCBDT0xVTU5TIEFORCIAMRBCCJkgIkJPVEggRElBR09OQUxTIEFERElORyBUTyBUSEUgU0FNRSIAXxBECJkgIlRPVEFMLiBTT01FIENFTExTIEFSRSBHSVZFTi4gRklMTCBUSEUiAI4QRgiZICJSRVNUIChDRUxMIEFTIFJPVytDT0wsIEUuRy4gMjMpIElOIFRIRSIApRBICJkgIkVOVFJJRVMgR0lWRU4uIgDOEIQImTqZICJOPU5FVyBHQU1FICBQPVBBU1NXT1JEICBRPVFVSVQiAPUQjgiNIDExMDA6iyBLJLIiTiIgpyBMVrIxOlNDsjA="],[352,"EQSLIFpaszEwIK8gyihRJCxaWiwxKbOxIkUiIKcgggAlDpADQbLFKMgoUSQsWlqrMSkpACsOmAOOADcOogOXIDE5OCwwAE4OowOhIEskOosgSySyIiIgpyA5MzEAYg6kA4sgSySyIlEiIKcgUVSyMQBoDqUDjgB5DugDmSDHKDE0Nyk7VFQkAKIO8gOZICJMRVZFTCI7TFY7IiBMSVZFUyI7TEk7IiBTQ09SRSI7U0MAqg78A5k6jgC2DkwElyAxOTgsMADODlYEoSBLJDqLIEsksiIiIKcgMTExMADUDmAEjgDzDrAEmTqZIE0kOoEgRFqyMSCkIDkwMDqCIERaOg=="],[354,"EQY6mSAiQSBNQUdJQyBTUVVBUkUhIjqOAB4MfQCLIEWxMCCnIDExNQA4DH4AmSAiT1VUIE9GIEVOVFJJRVMuIjqOAFgMLAFNR7IwOoEgSbIxIKQgTqxOOlUoSSmyMDqCIEkAgAwtAYEgSbIxIKQgTjqBIEqyMSCkIE46iyBaVihJLEopsjAgpyCOAKIMLgFVKFpWKEksSikpslUoWlYoSSxKKSmqMTqCIEosSQDADC8BgSBJsjEgpCBOrE46iyBVKEkps7ExIKcgjgDIDDABgiBJAO0MMQFTMLIwOoEgSrIxIKQgTjpTMLJTMKpaVigxLEopOoIgSgAvDTIBgSBJsg=="],[356,"EQiCIEosSTqBIEuyMSCkIEJMADYKbwBJsjGqpVIoTik6SrIxqqVSKE4pOosgRlgoSSxKKbIwIKcgMTExAEgKcABGWChJLEopsjA6giBLAH0KcQCBIEmyMSCkIE46gSBKsjEgpCBOOlpWKEksSimyRyhJLEoprEZYKEksSik6giBKLEkAkApyAEWyQkyqM6u1KExWrTgpAMcKcwCZOoEgSbIxIKQgTjqBIEqyMSCkIE46iyBaVihJLEopsjAgpyCZICIgID8iOzqJIDExNwDiCnQAmSDJKCIgIqrEKFpWKEksSikpLDMpOwADC3UAgiBKOpk6giBJOpkgIkVOVFJJRRIBQQAV//8fFf//HxX//x8V//8fFf//HxX//x8V//8fFf//HxX//x8V//8fFf//HxX//x8V//8fFf//HxX//x8V//8fBqCCChH8/wcT//8HE///BxP//wcT//8HE///BxP//wcS//8DEv//AxL//wMS//8DEv//AxL//wMR//8BEf//ARH//wER//8BEf//AVNRVUFSRS1NQUdJQ6CgoKCgoDAxoDJBoKCgoAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/4IRAFNRVUFSRS1NQUdJQ6CgoKAAAAAAAAAAAAAPAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"]]};</script>
+<script src="../_web/c64.js"></script>
+<script src="../_web/drive.js"></script>
+<script src="../_web/roms.js"></script>
+<script src="../_web/page.js"></script>
+</body>
+</html>

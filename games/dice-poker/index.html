@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dice Poker</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../_web/style.css">
+</head>
+<body>
+<header>
+<a class="back" href="../index.html">All games</a>
+<h1>Dice Poker</h1>
+<p class="lead">Roll, hold and re-roll to build poker hands.</p>
+</header>
+<main>
+<div id="stage">
+<div id="view">
+<canvas id="screen" width="384" height="272" tabindex="0" aria-label="C64 screen"></canvas>
+<button id="play" type="button">Start</button>
+<div class="badge" id="loading" hidden>Loading</div>
+<div class="badge" id="paused" hidden>Paused</div>
+</div>
+<div id="keyboard" role="group" aria-label="C64 keyboard" hidden></div>
+</div>
+<div class="bar">
+<button id="pause" type="button" aria-pressed="false">Pause</button>
+<button id="fast" type="button" aria-pressed="false">Fast forward</button>
+<button id="reset" type="button">Restart</button>
+<button id="mute" type="button" aria-pressed="false">Sound is on</button>
+<button id="keys" type="button" aria-pressed="false">C64 keyboard</button>
+<button id="full" type="button">Full screen</button>
+<a class="button main" href="dice-poker.d64" download>Download disk image (.d64)</a>
+</div>
+<p id="note" role="status"></p>
+<div class="bar" id="saves" hidden>
+<span>This game saved files in this browser.</span>
+<button id="get-saves" type="button">Disk with your files</button>
+<button id="drop-saves" type="button">Erase them</button>
+</div>
+<h2>How to play</h2>
+<pre>KEYS 1-5 HOLD A DIE. SPACE ROLLS.
+TWO RE-ROLLS A ROUND. BEAT THE GOAL.</pre>
+<h2>Levels and passwords</h2>
+<p>There are 20 levels, each harder than the last, and 3 lives per sitting. An 8-letter password is shown before every level and on game over. It stores your level and score, so no disk is needed.</p>
+<p>On the title screen press <strong>N</strong> for a new game, <strong>P</strong> to type a password, or <strong>Q</strong> to quit. Between levels, <strong>Q</strong> returns to the title.</p>
+<h2>Keyboard</h2>
+<p>Type as you would on a C64. The arrow keys are the cursor keys. <kbd>Esc</kbd> is RUN/STOP, <kbd>Backspace</kbd> is DEL, <kbd>Alt</kbd> is the Commodore key and <kbd>Page Up</kbd> is RESTORE.</p>
+<h2>Controller</h2>
+<p id="pad-state" role="status"></p>
+<p>Back (Select, Share) switches between playing and typing. When typing, the D-pad picks a key on the on-screen keyboard, A presses it, B is DEL, X is Space, Y is SHIFT and Start is RETURN. </p>
+<details>
+<summary>Buttons, and how to change them</summary>
+<table><tbody id="binds"></tbody></table>
+<p><button id="pad-reset" type="button" hidden>Back to the original buttons</button></p>
+</details>
+</main>
+<footer>Runs in a small C64 emulator inside this page.</footer>
+<script>window.PROGRAM = {"pad":{"a":"SPACE","b":"RETURN","start":"N","lt":"Q","rt":"P"},"joystick":false,"chords":false,"typing":true,"first":"N","id":"games/dice-poker","name":"dice-poker","file":"DICE-POKER","disk":[[336,"EQoBCCEIAQCPIERJQ0UgUE9LRVIgLSBDNjQgQkFTSUMgVjIAOAgCAElEsjE0MjpNRLIwOokgMjAwMABeCGQAU7IwOlSyMTpHsjUwqkxWrDQ6iyBNRLIyIKcgR7JHqjMwAIgIbgCNIDEwMDA6gSBJsjEgpCA1OkgoSSmyMDqCIEk6UrIzOo0gNjAwALsIeACZIMcoMTkpOpk6mSAiUk9VTkQiO1Q7Ik9GIDUgIFNDT1JFIjtTOyJHT0FMIjtHANYIggCZICJST0xMUyBMRUZUIjtSqzE7IiAiAO4IjACBIEmyMSCkIDU6jSA1MDA6giBJAP4IlgCLIFKyMSCnIDIwMADrKFEkLEmqMSwxKbLKKEEkLEqqMSwxKSCnIEOySgAfE44XgiBKOosgQ7MwIKcgQkSyMTpDsjAAQROYF1YoSSmyKEOrSUSrSaw1q1ApryAxNTpQskM6giBJAHgTohdMVrJWKDAprDE2qlYoMSk6U0OyVigyKaw0MDk2qlYoMymsMjU2qlYoNCmsMTaqVig1KQCfE6wXQ7JMVqw3qlNDrDOqSUSsMTE6Q7JDqzI1Nqy1KEOtMjU2KQDLE7YXiyBDs7FWKDYprDE2qlYoNykgsCBMVrMxILAgTFaxMjAgpyBCRLIxANETwBeOAAAAMQAGE4QXgSBKsjAgpCAxNTqLIMoRDCIRzglNJLIiTEVWRUwgQ0xFQVIhIjqNIDEyMDA6TFayTFaqMTqLIExWs7IyMCCnIDIzMTAAWRHYCUxWsjIwOo0gNTAwMDqNIDEwMDA6mSAiKioqIFlPVSBNQVNURVJFRCBJVCEgKioqIjqZAIMR4gmZICJGSU5BTCBTQ09SRSI7U0M6mSAiUEFTU1dPUkQ6ICI7UFckALkR7AmZOpkgIlBSRVNTIEEgS0VZIjqBIERasjEgpCA5MDA6giBEWjqNIDExMDA6iSAyMTAwAOARiBNWKDApsrUoTFatMTYpOlYoMSmyTFarMTasVigwKTpUslNDABMSkhOBIEmyNSCk"],[340,"EQ4gSySzsSJQIiCnIDIxOTAAKg+sCFEksiIiOpcgMTk4LDA6hSAiUEFTU1dPUkQiO1EkOo0gNjAwMABlD7YIiyBCRLIxIKcgTSSyIlRIQVQgUEFTU1dPUkQgSVMgTk9UIFZBTElEIjqNIDEyMDA6iSAyMTAwAHcP/AhMSbIzOliyuyirVEkpAJwPBgmNIDUwMDA6jSAxMDAwOpkgIlBBU1NXT1JEOiAiO1BXJADDDxAJmTqZICJQUkVTUyBBIEtFWSAoUT1USVRMRSkiOo0gMTEwMADXDxoJiyBLJLIiUSIgpyAyMTAwAP0PJAlXTrIwOo0gMTAwMDqXIDE5OCwwOg=="],[342,"ERBgBI4AGA2wBJk6mSBNJDqBIERasjEgpCA5MDA6giBEWjqOAD4NFAWXIDc4MSxZOpcgNzgyLFg6lyA3ODMsMDqeIDY1NTIwOo4AcQ3QB5cgNTMyODAsMDqXIDUzMjgxLDA6lyA2NDYsMTqXIDY1MCwxMjg6WLK7KKtUSSkAmQ3VB0myMDpKsjA6ULIwOk+yMDpYsjA6WbIwOkOyMDpRsjA6S7IwAMsN2geGIFYoNyk6QSSyIkJDREZHSEpLTE1OUFJTVFgiOlRUJLIiRElDRSBQT0tFUiIA1Q3kB40gOTAwAOgNNAiZIMcoMTQ3KTtUVCQ6mQASDj4ImSAiS0VZUw=="],[344,"ERILLAGLIEYgpyBQsjI4Ok0ksiJTVFJBSUdIVCIANgs2AYsgQbI0IKcgULI0MDpNJLIiRk9VUiBBTElLRSIAWQtAAYsgQbGyNSCnIFCyNjA6TSSyIkZJVkUgQUxJS0UhIgCVC0oBU7JTqlA6U0OyU0OqUDpNJLJNJKoiICsiqsQoUCk6jSAxMjAwOlSyVKoxOosgVLOyNSCnIDExMACpC1QBiyBTsbJHIKcgV06yMTqOAM0LXgFNJLIiTk9UIEVOT1VHSCBQT0lOVFMiOo0gMTIwMDqOAPsL9AFYsjaqSaw1OlmyOTqNIDEzMDA6mSAiWyI7yijEKEQoSSkpLDIpOw=="],[346,"ERQAFgmgAI0gMTEwMDqLIEsksiJRIiCnII4ATwmqAEmyxShLJCk6iyBJsTAgryBJszYgpyCLIE1Es7ExILAgSChJKbIwIKcgSChJKbIxq0goSSkAYwm0AIsgSySzsSIgIiCnIDE0MAB5Cb4AUrJSqzE6jSA2MDA6iSAxMjAAsgnIAIEgSbIwIKQgNjpOKEkpsjA6giBJOoEgSbIxIKQgNTpOKEQoSSkpsk4oRChJKSmqMTqCIEkA0QnSAFeyMDqLIE1EsjIgpyBXsk4oMSk6TigxKbIwAAsK3ABBsjA6QrIwOkuyMDqBIEmyMSCkIDY6iyBOKEkpsUEgpyBCskE6QQ=="],[348,"EQEgMiCpIKsxOlYoSSmyVKsxNqy1KFStMTYpOlSytShUrTE2KTqCIEkAVhKcE0OyTFasN6pTQ6wzqklErDExOkOyQ6syNTastShDrTI1Nik6Vig2KbK1KEOtMTYpOlYoNymyQ6sxNqxWKDYpAIUSphNQVySyIiI6ULIwOoEgSbIwIKQgNzpQsihWKEkpqklEqkmsNapQKa8gMTUAoxKwE1BXJLJQVySqyihBJCxQqjEsMSk6giBJOo4AuxJwF0JEsjE6iyDDKFEkKbOxOCCnII4A1xJ6F0JEsjA6ULIwOoEgSbIwIKQgNzpDsqsxAAYThBeBIEqyMCCkIDE1Oosgyg=="],[350,"EQKNIDEwMDqXIDY0NiwxAA8QLgmLIFdOsjEgpyAyNTAwAEIQOAlMSbJMSasxOosgTEmxMCCnIE0ksiJUUlkgQUdBSU4hIjqNIDEyMDA6iSAyMzEwAGQQQgmNIDUwMDA6jSAxMDAwOpkgIkdBTUUgT1ZFUiI6mQCREEwJmSAiQ09OVElOVUUgQU5ZIFRJTUUgV0lUSDoiOpk6mSAiICAiO1BXJADHEFYJmTqZICJQUkVTUyBBIEtFWSI6gSBEWrIxIKQgNjAwOoIgRFo6jSAxMTAwOokgMjEwMADtEMQJU0OyU0OqTFasMTA6iyBTQ7E2NTAwMCCnIFNDsjY1MDAwAA=="],[352,"EQQgMS01IEhPTEQgQSBESUUuIFNQQUNFIFJPTExTLiIAPw5ACJkgIlRXTyBSRS1ST0xMUyBBIFJPVU5ELiBCRUFUIFRIRSBHT0FMLiIARQ5CCJkAcw5ECJkgIlJPTEwsIEhPTEQgQU5EIFJFLVJPTEwgVE8gQlVJTEQgUE9LRVIiAIIORgiZICJIQU5EUy4iAKsOhAiZOpkgIk49TkVXIEdBTUUgIFA9UEFTU1dPUkQgIFE9UVVJVCIA0g6OCI0gMTEwMDqLIEsksiJOIiCnIExWsjE6U0OyMDqJIDIzMDAA7A6YCIsgSySyIlEiIKcgmSDHKDE0Nyk6gAABD6IIiw=="],[354,"EQYiXSIAKAz+AViyNqpJrDU6WbIxMTqNIDEzMDA6iyBIKEkpsjEgpyCZICJITEQiOo4AQgwIApkgIiAiO8ooxChJKSwyKTsiICI6jgBsDFgCgSBJsjEgpCA1OosgSChJKbIwIKcgRChJKbIxqrUouygxKaw2KQB2DGICgiBJOo4AjQyEA4YgRCg1KSxIKDUpLE4oNik6jgCeDOgDmSDHKDE0Nyk7VFQkAMcM8gOZICJMRVZFTCI7TFY7IiBMSVZFUyI7TEk7IiBTQ09SRSI7U0MAzwz8A5k6jgDbDEwElyAxOTgsMADzDFYEoSBLJDqLIEsksiIiIKcgMTExMAD5DA=="],[356,"EQiyTihJKTpLskk6iSAyNDAAIQrmAIsgTihJKbFCIKcgQrJOKEkpAC8K8ACCIEk6QbJBqlcAXAr6AFCyMDpNJLIiTk9USElORyI6iyBBsjIgpyBQsjU6TSSyIkEgUEFJUiIAgQoEAYsgQbIyIK8gQrIyIKcgULIxMjpNJLIiVFdPIFBBSVIiAKMKDgGLIEGyMyCnIFCyMjA6TSSyIlRIUkVFIEFMSUtFIgDKChgBiyBBsjMgryBCsjIgpyBQsjMwOk0ksiJGVUxMIEhPVVNFIgD4CiIBRrIwOosgQbIxIK8gV7IwIKcgiyBOKDEpsjAgsCBOKDYpsjAgpyBGsjEAFRIBQQAV//8fFf//HxX//x8V//8fFf//HxX//x8V//8fFf//HxX//x8V//8fFf//HxX//x8V//8fFf//HxX//x8V//8fCaiqChH8/wcT//8HE///BxP//wcT//8HE///BxP//wcS//8DEv//AxL//wMS//8DEv//AxL//wMR//8BEf//ARH//wER//8BEf//AURJQ0UtUE9LRVKgoKCgoKCgoDAxoDJBoKCgoAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/4IRAERJQ0UtUE9LRVKgoKCgoKAAAAAAAAAAAAAMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"]]};</script>
+<script src="../_web/c64.js"></script>
+<script src="../_web/drive.js"></script>
+<script src="../_web/roms.js"></script>
+<script src="../_web/page.js"></script>
+</body>
+</html>

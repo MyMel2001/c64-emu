@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ticker Tape</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../_web/style.css">
+</head>
+<body>
+<header>
+<a class="back" href="../index.html">All games</a>
+<h1>Ticker Tape</h1>
+<p class="lead">Read tomorrow&#x27;s prices today and trade for the best profit.</p>
+</header>
+<main>
+<div id="stage">
+<div id="view">
+<canvas id="screen" width="384" height="272" tabindex="0" aria-label="C64 screen"></canvas>
+<button id="play" type="button">Start</button>
+<div class="badge" id="loading" hidden>Loading</div>
+<div class="badge" id="paused" hidden>Paused</div>
+</div>
+<div id="keyboard" role="group" aria-label="C64 keyboard" hidden></div>
+</div>
+<div class="bar">
+<button id="pause" type="button" aria-pressed="false">Pause</button>
+<button id="fast" type="button" aria-pressed="false">Fast forward</button>
+<button id="reset" type="button">Restart</button>
+<button id="mute" type="button" aria-pressed="false">Sound is on</button>
+<button id="keys" type="button" aria-pressed="false">C64 keyboard</button>
+<button id="full" type="button">Full screen</button>
+<a class="button main" href="ticker-tape.d64" download>Download disk image (.d64)</a>
+</div>
+<p id="note" role="status"></p>
+<div class="bar" id="saves" hidden>
+<span>This game saved files in this browser.</span>
+<button id="get-saves" type="button">Disk with your files</button>
+<button id="drop-saves" type="button">Erase them</button>
+</div>
+<h2>How to play</h2>
+<pre>THE WHOLE PRICE TAPE IS SHOWN IN
+ADVANCE. EACH DAY PRESS B TO BUY ONE
+SHARE, S TO SELL IT, OR SPACE TO WAIT.
+YOU CAN HOLD ONE SHARE AND HAVE A
+LIMIT ON BUYS. REACH THE PROFIT GOAL.</pre>
+<h2>Levels and passwords</h2>
+<p>There are 20 levels, each harder than the last, and 3 lives per sitting. A 9-letter password is shown before every level and on game over. It stores your level and score, so no disk is needed.</p>
+<p>On the title screen press <strong>N</strong> for a new game, <strong>P</strong> to type a password, or <strong>Q</strong> to quit. During a level, <strong>Q</strong> gives up and returns to the title.</p>
+<h2>Keyboard</h2>
+<p>Type as you would on a C64. The arrow keys are the cursor keys. <kbd>Esc</kbd> is RUN/STOP, <kbd>Backspace</kbd> is DEL, <kbd>Alt</kbd> is the Commodore key and <kbd>Page Up</kbd> is RESTORE.</p>
+<h2>Controller</h2>
+<p id="pad-state" role="status"></p>
+<p>Back (Select, Share) switches between playing and typing. When typing, the D-pad picks a key on the on-screen keyboard, A presses it, B is DEL, X is Space, Y is SHIFT and Start is RETURN. </p>
+<details>
+<summary>Buttons, and how to change them</summary>
+<table><tbody id="binds"></tbody></table>
+<p><button id="pad-reset" type="button" hidden>Back to the original buttons</button></p>
+</details>
+</main>
+<footer>Runs in a small C64 emulator inside this page.</footer>
+<script>window.PROGRAM = {"pad":{"a":"SPACE","b":"RETURN","start":"N","x":"B","y":"S","lt":"Q","rt":"P"},"joystick":false,"chords":false,"typing":true,"first":"N","id":"games/ticker-tape","name":"ticker-tape","file":"TICKER-TAPE","disk":[[336,"EQoBCCIIAQCPIFRJQ0tFUiBUQVBFIC0gQzY0IEJBU0lDIFYyADQIAgBJRLIzMzI6iSAyMDAwAIMIZABOsjiqtShMVq0yKTpQKDEpsjEwqqVSKDEwKTqBIEmyMiCkIE46UChJKbJQKEmrMSmqpVIoOSmrNDqLIFAoSSmzMiCnIFAoSSmyMgCLCGUAgiBJALwIZgBLsjGqtShMVq03KTqBIEqyMCCkIEs6QlUoSimyqzk5OTpTRShKKbIwOoIgSgD3CGcAgSBJsjEgpCBOOoEgSrIxIKQgSzpYslNFKEqrMSmrUChJKTqLIFixQlUoSikgpyBCVShKKbJYABwJaABYsgDWF4IgSjqLIEOzMCCnIEJEsjE6Q7IwACETmBdWKEkpsihDq0lEq0msNatQKa8gMTU6ULJDOoIgSQBYE6IXTFayVigwKawxNqpWKDEpOlNDslYoMimsNDA5NqpWKDMprDI1NqpWKDQprDE2qlYoNSkAgROsF0OyTFasN6pTQ6wzqklErDExOkOyQ6s0MDk2rLUoQ600MDk2KQC2E7YXiyBDs7FWKDYprDI1NqpWKDcprDE2qlYoOCkgsCBMVrMxILAgTFaxMjAgpyBCRLIxALwTwBeOAAAAIKQgMTU6iyDKKFEkLEmqMSwxKbLKKEEkLEqqMSwxKSCnIEOySgD/Eo4RDDUwMDA6jSAxMDAwOpkgIioqKiBZT1UgTUFTVEVSRUQgSVQhICoqKiI6mQBCEeIJmSAiRklOQUwgU0NPUkUiO1NDOpkgIlBBU1NXT1JEOiAiO1BXJAB4EewJmTqZICJQUkVTUyBBIEtFWSI6gSBEWrIxIKQgOTAwOoIgRFo6jSAxMTAwOokgMjEwMACfEYgTVigwKbK1KExWrTE2KTpWKDEpskxWqzE2rFYoMCk6VLJTQwDSEZITgSBJsjUgpCAyIKkgqzE6VihJKbJUqzE2rLUoVK0xNik6VLK1KFStMTYpOoIgSQAWEpwTQ7JMVqw3qlNDrDOqSUSsMTE6Q7JD"],[340,"EQ4gS0VZIChRPVRJVExFKSI6jSAxMTAwABwPGgmLIEsksiJRIiCnIDIxMDAARw8kCVdOsjA6UVSyMDqNIDEwMDA6lyAxOTgsMDqNIDEwMDqXIDY0NiwxAFkPLgmLIFdOsjEgpyAyNTAwAHMPOAlMSbJMSasxOosgTEmyMCCnIDIzNzAAuA86CZk6mSAiTk9UIFRISVMgVElNRS4gUFJFU1MgQSBLRVkiOoEgRFqyMSCkIDMwMDqCIERaOo0gMTEwMDqJIDIzMTAA8g9CCZk6mSAiR0FNRSBPVkVSLiBQUkVTUyBBIEtFWSI6gSBEWrIxIKQgMzAwOoIgRFo6jSAxMQ=="],[342,"ERBXSE9MRSBQUklDRSBUQVBFIElTIFNIT1dOIElOIgBADUAImSAiQURWQU5DRS4gRUFDSCBEQVkgUFJFU1MgQiBUTyBCVVkgT05FIgBvDUIImSAiU0hBUkUsIFMgVE8gU0VMTCBJVCwgT1IgU1BBQ0UgVE8gV0FJVC4iAJkNRAiZICJZT1UgQ0FOIEhPTEQgT05FIFNIQVJFIEFORCBIQVZFIEEiAMcNRgiZICJMSU1JVCBPTiBCVVlTLiBSRUFDSCBUSEUgUFJPRklUIEdPQUwuIgDwDYQImTqZICJOPU5FVyBHQU1FICBQPVBBU1NXT1JEICBRPVFVSVQiABcOjg=="],[344,"ERIuIjqOAAkLhANRVLIwOo4AMAuOA1EksiIiOpcgMTk4LDA6hSBRJDqLIFEksiJRIiCnIFFUsjEAYQuPA4EgWlqyMSCkIMMoUSQpOosgWlqzMTAgryDKKFEkLFpaLDEps7EiRSIgpyCCAHULkANBssUoyChRJCxaWqsxKSkAewuYA44AhwuiA5cgMTk4LDAAngujA6EgSyQ6iyBLJLIiIiCnIDkzMQCyC6QDiyBLJLIiUSIgpyBRVLIxALgLpQOOAMkL6AOZIMcoMTQ3KTtUVCQA8gvyA5kgIkxFVkVMIjtMVjsiIExJVkVTIjtMSTsiIFNDT1JFIjtTQwD6C/wDmQ=="],[346,"ERRCVShKKapQKEkpOosgWLFTRShKKSCnIFNFKEopslgAJglpAIIgSixJADoJagCLIFNFKEspszMgpyAxMDAAXQlrAEeyU0UoSymrtSgyq0xWrTEwKTqLIEezMSCnIEeyMQB0CWwARLIxOkNBsjA6SESyMDpLTLJLAJsJbgCZOpkgIlRBUEU6Ijs6gSBJsjEgpCBOOpkgUChJKTs6giBJAPIJcACZOpkgIkRBWSI7RDsiT0YiO047IiBQUklDRSI7UChEKTsiIFBST0ZJVCI7Q0E7IiBIT0xEIjtIRDsiIEJVWVMgTEVGVCI7S0w7IiBHT0FMIjtHAAUKcgCNIDkzMA=="],[348,"EQGrNDA5Nqy1KEOtNDA5Nik6Vig2KbK1KEOtMjU2KTpDskOrMjU2rFYoNikANhKhE1YoNymytShDrTE2KTpWKDgpskOrMTasVig3KQBlEqYTUFcksiIiOlCyMDqBIEmyMCCkIDg6ULIoVihJKapJRKpJrDWqUCmvIDE1AIMSsBNQVySyUFckqsooQSQsUKoxLDEpOoIgSTqOAJsScBdCRLIxOosgwyhRJCmzsTkgpyCOALcSehdCRLIwOlCyMDqBIEmyMCCkIDg6Q7KrMQDmEoQXgSBKsjAgpCAxNTqLIMooUSQsSaoxLDEpssooQSQsSqoxLDEpIKcgQ7JKAP8Sjg=="],[350,"EQIwMAAtEEcJjSA1MDAwOo0gMTAwMDqZICJDT05USU5VRSBBTlkgVElNRSBXSVRIOiI6mTqZICIgICI7UFckAGMQVgmZOpkgIlBSRVNTIEEgS0VZIjqBIERasjEgpCA2MDA6giBEWjqNIDExMDA6iSAyMTAwAIkQxAlTQ7JTQ6pMVqwxMDqLIFNDsTY1MDAwIKcgU0OyNjUwMDAAxRDOCZk6mSAiTEVWRUwgQ0xFQVIhIFBSRVNTIEEgS0VZIjqBIERasjEgpCAzMDA6giBEWjqNIDExMDAA4RDTCUxWskxWqjE6iyBMVrOyMjAgpyAyMzEwABgR2AlMVrIyMDqNIA=="],[352,"EQQIjSAxMTAwOosgSySyIk4iIKcgTFayMTpTQ7IwOokgMjMwMAAxDpgIiyBLJLIiUSIgpyCZIMcoMTQ3KTqAAEYOogiLIEsks7EiUCIgpyAyMTkwAG8OrAhRJLIiIjqXIDE5OCwwOoUgIlBBU1NXT1JEIjtRJDqNIDYwMDAAqg62CIsgQkSyMSCnIE0ksiJUSEFUIFBBU1NXT1JEIElTIE5PVCBWQUxJRCI6jSAxMjAwOokgMjEwMAC8DvwITEmyMzpYsrsoq1RJKQDhDgYJjSA1MDAwOo0gMTAwMDqZICJQQVNTV09SRDogIjtQVyQACA8QCZk6mSAiUFJFU1MgQQ=="],[354,"EQY6jgAGDEwElyAxOTgsMAAeDFYEoSBLJDqLIEsksiIiIKcgMTExMAAkDGAEjgBDDLAEmTqZIE0kOoEgRFqyMSCkIDkwMDqCIERaOo4AdgzQB5cgNTMyODAsMDqXIDUzMjgxLDA6lyA2NDYsMTqXIDY1MCwxMjg6WLK7KKtUSSkAqQzaB4YgVig4KTpBJLIiQkNERkdISktMTU5QUlNUWCI6VFQksiJUSUNLRVIgVEFQRSIAvwzkB5YgpVIoTimytSi7KDEprE4pANcM7geGIFAoMTgpLEJVKDMpLFNFKDMpAOoMNAiZIMcoMTQ3KTtUVCQ6mQATDT4ImSAiVEhFIA=="],[356,"EQg6iyBRVCCnII4AQAp0AIsgSySyIkIiIK8gSESyMCCvIEtMsTAgpyBIRLIxOkNBskNBq1AoRCk6S0yyS0yrMTqJIDEyMgBsCnYAiyBLJLIiUyIgryBIRLIxIKcgSESyMDpDQbJDQapQKEQpOokgMTIyAIAKeACLIEsks7EiICIgpyAxMTQAlwp6AESyRKoxOosgRLOyTiCnIDExMgCvCnwAiyBIRLIxIKcgQ0GyQ0GqUChOKQDiCn4AiyBDQbGyRyCnIFdOsjE6mSAiUFJPRklUIjtDQTsiLSBBIEdPT0QgUlVOISI6jgD+CoAAmSAiT05MWSI7Q0E7IlBST0ZJVBIBQQAV//8fFf//HxX//x8V//8fFf//HxX//x8V//8fFf//HxX//x8V//8fFf//HxX//x8V//8fFf//HxX//x8V//8fCaiqChH8/wcT//8HE///BxP//wcT//8HE///BxP//wcS//8DEv//AxL//wMS//8DEv//AxL//wMR//8BEf//ARH//wER//8BEf//AVRJQ0tFUi1UQVBFoKCgoKCgoDAxoDJBoKCgoAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/4IRAFRJQ0tFUi1UQVBFoKCgoKAAAAAAAAAAAAAMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"]]};</script>
+<script src="../_web/c64.js"></script>
+<script src="../_web/drive.js"></script>
+<script src="../_web/roms.js"></script>
+<script src="../_web/page.js"></script>
+</body>
+</html>

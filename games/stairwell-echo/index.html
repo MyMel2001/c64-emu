@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stairwell Echo</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../_web/style.css">
+</head>
+<body>
+<header>
+<a class="back" href="../index.html">All games</a>
+<h1>Stairwell Echo</h1>
+<p class="lead">Climb floors while a ghost repeats your steps late.</p>
+</header>
+<main>
+<div id="stage">
+<div id="view">
+<canvas id="screen" width="384" height="272" tabindex="0" aria-label="C64 screen"></canvas>
+<button id="play" type="button">Start</button>
+<div class="badge" id="loading" hidden>Loading</div>
+<div class="badge" id="paused" hidden>Paused</div>
+</div>
+<div id="keyboard" role="group" aria-label="C64 keyboard" hidden></div>
+</div>
+<div class="bar">
+<button id="pause" type="button" aria-pressed="false">Pause</button>
+<button id="fast" type="button" aria-pressed="false">Fast forward</button>
+<button id="reset" type="button">Restart</button>
+<button id="mute" type="button" aria-pressed="false">Sound is on</button>
+<button id="keys" type="button" aria-pressed="false">C64 keyboard</button>
+<button id="full" type="button">Full screen</button>
+<a class="button main" href="stairwell-echo.d64" download>Download disk image (.d64)</a>
+</div>
+<p id="note" role="status"></p>
+<div class="bar" id="saves" hidden>
+<span>This game saved files in this browser.</span>
+<button id="get-saves" type="button">Disk with your files</button>
+<button id="drop-saves" type="button">Erase them</button>
+</div>
+<h2>How to play</h2>
+<pre>TYPE U OR D TO CLIMB OR DESCEND, W TO
+WAIT. A GHOST REPEATS EVERY MOVE 2
+TURNS LATE. NEVER SHARE A FLOOR WITH
+IT. FETCH THE LAMP FROM THE ROOF AND
+BRING IT BACK TO FLOOR 1 BEFORE THE
+CLOCK RUNS OUT.</pre>
+<h2>Levels and passwords</h2>
+<p>There are 20 levels, each harder than the last, and 3 lives per sitting. A 9-letter password is shown before every level and on game over. It stores your level and score, so no disk is needed.</p>
+<p>On the title screen press <strong>N</strong> for a new game, <strong>P</strong> to type a password, or <strong>Q</strong> to quit. During a level, <strong>Q</strong> gives up and returns to the title.</p>
+<h2>Keyboard</h2>
+<p>Type as you would on a C64. The arrow keys are the cursor keys. <kbd>Esc</kbd> is RUN/STOP, <kbd>Backspace</kbd> is DEL, <kbd>Alt</kbd> is the Commodore key and <kbd>Page Up</kbd> is RESTORE.</p>
+<h2>Controller</h2>
+<p id="pad-state" role="status"></p>
+<p>Back (Select, Share) switches between playing and typing. When typing, the D-pad picks a key on the on-screen keyboard, A presses it, B is DEL, X is Space, Y is SHIFT and Start is RETURN. </p>
+<details>
+<summary>Buttons, and how to change them</summary>
+<table><tbody id="binds"></tbody></table>
+<p><button id="pad-reset" type="button" hidden>Back to the original buttons</button></p>
+</details>
+</main>
+<footer>Runs in a small C64 emulator inside this page.</footer>
+<script>window.PROGRAM = {"pad":{"up":"U","down":"D","a":"RETURN","b":"SPACE","start":"N","x":"W","lt":"Q","rt":"P"},"joystick":false,"chords":false,"typing":false,"first":"N","id":"games/stairwell-echo","name":"stairwell-echo","file":"STAIRWELL-ECHO","disk":[[336,"EQoBCCUIAQCPIFNUQUlSV0VMTCBFQ0hPIC0gQzY0IEJBU0lDIFYyADcIAgBJRLIzOTc6iSAyMDAwAGgIZABUsjA6ULIxOkeyMTpFsjiqtShMVq0zKTpOskWsMqoxMKu1KExWrTUpOkyyMABzCGkATShUKbIwAKEIbgCZICJZT1UiO1A7IiBHSE9TVCI7RzsiIFJPT0YiO0U7IiBUVVJOUyI7TgC0CHMAjSA5MzA6iyBRVCCnII4Aywh4AESyMDqLIEsksiJVIiCnIESyMQDfCHoAiyBLJLIiRCIgpyBEsqsxAPkIfACLIESyMCCvIEsks7EiVyIgpyAxMTUAEwl+AA=="],[338,"EQy1KFStMTYpOoIgSQA9EZwTQ7JMVqw3qlNDrDOqSUSsMTE6Q7JDqzQwOTastShDrTQwOTYpOlYoNimytShDrTI1Nik6Q7JDqzI1NqxWKDYpAF0RoRNWKDcpsrUoQ60xNik6Vig4KbJDqzE2rFYoNykAjBGmE1BXJLIiIjpQsjA6gSBJsjAgpCA4OlCyKFYoSSmqSUSqSaw1qlApryAxNQCqEbATUFckslBXJKrKKEEkLFCqMSwxKTqCIEk6jgDCEXAXQkSyMTqLIMMoUSQps7E5IKcgjgDeEXoXQkSyMDpQsjA6gSBJsjAgpCA4OkOyqzEADRKEF4EgSrIwIKQgMQ=="],[340,"EQ4uIFBSRVNTIEEgS0VZIjqBIERasjEgpCAzMDA6giBEWjqNIDExMDAAVA9HCY0gNTAwMDqNIDEwMDA6mSAiQ09OVElOVUUgQU5ZIFRJTUUgV0lUSDoiOpk6mSAiICAiO1BXJACKD1YJmTqZICJQUkVTUyBBIEtFWSI6gSBEWrIxIKQgNjAwOoIgRFo6jSAxMTAwOokgMjEwMACwD8QJU0OyU0OqTFasMTA6iyBTQ7E2NTAwMCCnIFNDsjY1MDAwAOwPzgmZOpkgIkxFVkVMIENMRUFSISBQUkVTUyBBIEtFWSI6gSBEWrIxIKQgMzAwOoIgRFo6jSAxMTAwAAgQ0w=="],[342,"ERAgIk49TkVXIEdBTUUgIFA9UEFTU1dPUkQgIFE9UVVJVCIAPg2OCI0gMTEwMDqLIEsksiJOIiCnIExWsjE6U0OyMDqJIDIzMDAAWA2YCIsgSySyIlEiIKcgmSDHKDE0Nyk6gABtDaIIiyBLJLOxIlAiIKcgMjE5MACWDawIUSSyIiI6lyAxOTgsMDqFICJQQVNTV09SRCI7USQ6jSA2MDAwANENtgiLIEJEsjEgpyBNJLIiVEhBVCBQQVNTV09SRCBJUyBOT1QgVkFMSUQiOo0gMTIwMDqJIDIxMDAA4w38CExJsjM6WLK7KKtUSSkACA4GCY0gNTAwMDqNIDEwMA=="],[344,"ERJMSTsiIFNDT1JFIjtTQwAQC/wDmTqOABwLTASXIDE5OCwwADQLVgShIEskOosgSySyIiIgpyAxMTEwADoLYASOAFkLsASZOpkgTSQ6gSBEWrIxIKQgOTAwOoIgRFo6jgCMC9AHlyA1MzI4MCwwOpcgNTMyODEsMDqXIDY0NiwxOpcgNjUwLDEyODpYsrsoq1RJKQDCC9oHhiBWKDgpOkEksiJCQ0RGR0hKS0xNTlBSU1RYIjpUVCSyIlNUQUlSV0VMTCBFQ0hPIgDYC+QHliClUihOKbK1KLsoMSmsTikA5AvuB4YgTSg0MCkA9ws0CJkgxygxNDcpO1RUJDqZAA=="],[346,"ERRYslA6ULJQqkQ6iyBQszEgpyBQsjEAIwl/AIsgULFFIKcgULJFAEoJgABNKFQpslCrWDpUslSqMTqLIFSxsjIgpyBHskeqTShUqzIpAHcJggCLIFCyRyCvIFSxMSCnIJkgIlRIRSBHSE9TVCBHUkFCUyBZT1UhIjqOALMJhQCLIEyyMCCvIFCyRSCnIEyyMTqZICJZT1UgVEFLRSBUSEUgTEFNUC4gTk9XIEJBQ0sgRE9XTiEiAOoJhwCLIEyyMSCvIFCyMSCnIFdOsjE6mSAiU0FGRSBPTiBUSEUgR1JPVU5EIEZMT09SISI6jgAACowATrJOqzE6iyBOsTAgpw=="],[348,"APs1OosgyihRJCxJqjEsMSmyyihBJCxKqjEsMSkgpyBDskoAJhKOF4IgSjqLIEOzMCCnIEJEsjE6Q7IwAEgSmBdWKEkpsihDq0lEq0msNatQKa8gMTU6ULJDOoIgSQB/EqIXTFayVigwKawxNqpWKDEpOlNDslYoMimsNDA5NqpWKDMprDI1NqpWKDQprDE2qlYoNSkAqBKsF0OyTFasN6pTQ6wzqklErDExOkOyQ6s0MDk2rLUoQ600MDk2KQDdErYXiyBDs7FWKDYprDI1NqpWKDcprDE2qlYoOCkgsCBMVrMxILAgTFaxMjAgpyBCRLIxAOMSwBeOAAAAIKQgMQ=="],[350,"EQIJTFayTFaqMTqLIExWs7IyMCCnIDIzMTAAPxDYCUxWsjIwOo0gNTAwMDqNIDEwMDA6mSAiKioqIFlPVSBNQVNURVJFRCBJVCEgKioqIjqZAGkQ4gmZICJGSU5BTCBTQ09SRSI7U0M6mSAiUEFTU1dPUkQ6ICI7UFckAJ8Q7AmZOpkgIlBSRVNTIEEgS0VZIjqBIERasjEgpCA5MDA6giBEWjqNIDExMDA6iSAyMTAwAMYQiBNWKDApsrUoTFatMTYpOlYoMSmyTFarMTasVigwKTpUslNDAPkQkhOBIEmyNSCkIDIgqSCrMTpWKEkpslSrMTastShUrTE2KTpUsg=="],[352,"EQQwOpkgIlBBU1NXT1JEOiAiO1BXJAAvDhAJmTqZICJQUkVTUyBBIEtFWSAoUT1USVRMRSkiOo0gMTEwMABDDhoJiyBLJLIiUSIgpyAyMTAwAG4OJAlXTrIwOlFUsjA6jSAxMDAwOpcgMTk4LDA6jSAxMDA6lyA2NDYsMQCADi4JiyBXTrIxIKcgMjUwMACaDjgJTEmyTEmrMTqLIExJsjAgpyAyMzcwAN8OOgmZOpkgIk5PVCBUSElTIFRJTUUuIFBSRVNTIEEgS0VZIjqBIERasjEgpCAzMDA6giBEWjqNIDExMDA6iSAyMzEwABkPQgmZOpkgIkdBTUUgT1ZFUg=="],[354,"EQYlDD4ImSAiVFlQRSBVIE9SIEQgVE8gQ0xJTUIgT1IgREVTQ0VORCwgVyBUTyIAUAxACJkgIldBSVQuIEEgR0hPU1QgUkVQRUFUUyBFVkVSWSBNT1ZFIDIiAH0MQgiZICJUVVJOUyBMQVRFLiBORVZFUiBTSEFSRSBBIEZMT09SIFdJVEgiAKoMRAiZICJJVC4gRkVUQ0ggVEhFIExBTVAgRlJPTSBUSEUgUk9PRiBBTkQiANYMRgiZICJCUklORyBJVCBCQUNLIFRPIEZMT09SIDEgQkVGT1JFIFRIRSIA7gxICJkgIkNMT0NLIFJVTlMgT1VULiIAFw2ECJk6mQ=="],[356,"EQggMTEwABQKkQCZICJUT08gU0xPVy4iOo4AHwqEA1FUsjA6jgBGCo4DUSSyIiI6lyAxOTgsMDqFIFEkOosgUSSyIlEiIKcgUVSyMQB3Co8DgSBaWrIxIKQgwyhRJCk6iyBaWrMxMCCvIMooUSQsWlosMSmzsSJFIiCnIIIAiwqQA0GyxSjIKFEkLFpaqzEpKQCRCpgDjgCdCqIDlyAxOTgsMAC0CqMDoSBLJDqLIEsksiIiIKcgOTMxAMgKpAOLIEsksiJRIiCnIFFUsjEAzgqlA44A3wroA5kgxygxNDcpO1RUJAAIC/IDmSAiTEVWRUwiO0xWOyIgTElWRVMiOxIBQQAV//8fFf//HxX//x8V//8fFf//HxX//x8V//8fFf//HxX//x8V//8fFf//HxX//x8V//8fFf//HxX//x8V//8fCqqqChH8/wcT//8HE///BxP//wcT//8HE///BxP//wcS//8DEv//AxL//wMS//8DEv//AxL//wMR//8BEf//ARH//wER//8BEf//AVNUQUlSV0VMTC1FQ0hPoKCgoDAxoDJBoKCgoAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/4IRAFNUQUlSV0VMTC1FQ0hPoKAAAAAAAAAAAAALAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"]]};</script>
+<script src="../_web/c64.js"></script>
+<script src="../_web/drive.js"></script>
+<script src="../_web/roms.js"></script>
+<script src="../_web/page.js"></script>
+</body>
+</html>

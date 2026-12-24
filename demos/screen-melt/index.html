@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Screen Melt</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../_web/style.css">
+</head>
+<body>
+<header>
+<a class="back" href="../index.html">All demos</a>
+<h1>Screen Melt</h1>
+<p class="lead">A rainbow picture melts down the screen one column at a time, by moving the colour RAM two rows at each step.</p>
+</header>
+<main>
+<div id="stage">
+<div id="view">
+<canvas id="screen" width="384" height="272" tabindex="0" aria-label="C64 screen"></canvas>
+<button id="play" type="button">Start</button>
+<div class="badge" id="loading" hidden>Loading</div>
+<div class="badge" id="paused" hidden>Paused</div>
+</div>
+<div id="keyboard" role="group" aria-label="C64 keyboard" hidden></div>
+</div>
+<div class="bar">
+<button id="pause" type="button" aria-pressed="false">Pause</button>
+<button id="fast" type="button" aria-pressed="false">Fast forward</button>
+<button id="reset" type="button">Restart</button>
+<button id="mute" type="button" aria-pressed="false">Sound is on</button>
+<button id="keys" type="button" aria-pressed="false">C64 keyboard</button>
+<button id="full" type="button">Full screen</button>
+<a class="button main" href="screen-melt.d64" download>Download disk image (.d64)</a>
+</div>
+<p id="note" role="status"></p>
+<div class="bar" id="saves" hidden>
+<span>This demo saved files in this browser.</span>
+<button id="get-saves" type="button">Disk with your files</button>
+<button id="drop-saves" type="button">Erase them</button>
+</div>
+
+<h2>Keyboard</h2>
+<p>Type as you would on a C64. The arrow keys are the cursor keys. <kbd>Esc</kbd> is RUN/STOP, <kbd>Backspace</kbd> is DEL, <kbd>Alt</kbd> is the Commodore key and <kbd>Page Up</kbd> is RESTORE.</p>
+<h2>Controller</h2>
+<p id="pad-state" role="status"></p>
+<p>Back (Select, Share) switches between playing and typing. When typing, the D-pad picks a key on the on-screen keyboard, A presses it, B is DEL, X is Space, Y is SHIFT and Start is RETURN. </p>
+<details>
+<summary>Buttons, and how to change them</summary>
+<table><tbody id="binds"></tbody></table>
+<p><button id="pad-reset" type="button" hidden>Back to the original buttons</button></p>
+</details>
+</main>
+<footer>Runs in a small C64 emulator inside this page.</footer>
+<script>window.PROGRAM = {"pad":{"a":"SPACE","b":"RETURN","start":"RETURN"},"joystick":false,"chords":false,"typing":false,"first":"RETURN","id":"demos/screen-melt","name":"screen-melt","file":"SCREEN-MELT","disk":[[336,"EQoBCDIIAQCPIFNDUkVFTiBNRUxUIC0gQzY0IEJBU0lDIERFTU8gQlkgQ0xBVURFK01FTACDCAIAjyBBIFJBSU5CT1cgSU1BR0UgTUVMVFMgRE9XTiBUSEUgU0NSRUVOIE9ORSBDT0xVTU4gQVQgQSBUSU1FLiBBTlkgS0VZIFFVSVRTLgDYCAMAjyBBIFNNQUxMIE1BQ0hJTkUgQ09ERSBST1VUSU5FIEFUIDgyOCBNT1ZFUyBBIENPTFVNTiBPRiBDT0xPVVIgUkFNIERPV04gVFdPIFJPV1MA/ggKAJcgNTMyODAsMDqXIDUzMjgxLDA6hiBEKDM5KSxMKDM5KQ=="],[344,"ALYsMTUyLDE1NSw1LDE1NQBKC9IAgyAyNCwxMDUsMTEyLDEzMywyNTEsMTY5LDIxOSwxMzMsMjUyLDE2MCwwLDE3NywyNTEsMTYwLDgwLDE0NQCMC9wAgyAyNTEsMTY1LDI1MSw1NiwyMzMsNDAsMTMzLDI1MSwxNzYsMiwxOTgsMjUyLDIwMiwyMDgsMjM0LDEzOACsC+YAgyAxNDUsMjUxLDE2MCw0MCwxNDUsMjUxLDk2AAAANDqXIDUzMjgxLDY6lyA2NDYsMTQ6gAAIC8gAgyAyOCwxNTAsMTI5LDE1OCwxNTMsMzAsMTU5LDE1NCwzMSwxNTYsMTQ5LDE1MQ=="],[346,"ERQAOQkPAIYgUSgxNSk6gSBKsjAgpCAxNTqHIFEoSik6gjqBIEmyMCCkIDM4OocgRDqXIDgyOKpJLEQ6ggBzCRQAUkIksiIiOoEgSbIwIKQgMzqBIEqyMCCkIDE1OlJCJLJSQiSqxyhRKEopKaoiICI6giBKLEkAhwkeAJkgxygxNDcpO8coMTgpOwCsCSgAgSBSsjAgpCAyMzpTsihSrDOqtShSrTYprDUpIK8gMTUAxQkyAJkgyihSQiQsMqxTqjEsODApOzqCAPgJNwCBIEmyMCCkIDM5OpcgNTYyNTaqSSzCKDU1NDU2qkkpOpcgMTk4NKpJLDE2MDqCAB0KPA=="],[356,"EQgAgSBJsjAgpCAzOTpEKEkpsjIzOkwoSSmySTqCOk2yNDAATQpkAEmytSi7KDEprE0pOkOyTChJKTqXIDc4MCxDOpcgNzgxLEQoQyk6niA4MjgAgwpuAEQoQymyRChDKasyOosgRChDKbMwIKcgTbJNqzE6TChJKbJMKE0pOosgTbIwIKcgMzAAmgqWAKEgQSQ6iyBBJLIiIiCnIDEwMADHCqAAmSDHKDE0Nyk6lyA1MzI4MCwxNDqXIDUzMjgxLDY6lyA2NDYsMTQ6gAAIC8gAgyAyOCwxNTAsMTI5LDE1OCwxNTMsMzAsMTU5LDE1NCwzMSwxNTYsMTQ5LDE1MRIBQQAV//8fFf//HxX//x8V//8fFf//HxX//x8V//8fFf//HxX//x8V//8fFf//HxX//x8V//8fFf//HxX//x8V//8fEf76DxH8/wcT//8HE///BxP//wcT//8HE///BxP//wcS//8DEv//AxL//wMS//8DEv//AxL//wMR//8BEf//ARH//wER//8BEf//AVNDUkVFTi1NRUxUoKCgoKCgoDAxoDJBoKCgoAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/4IRAFNDUkVFTi1NRUxUoKCgoKAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"]]};</script>
+<script src="../_web/c64.js"></script>
+<script src="../_web/drive.js"></script>
+<script src="../_web/roms.js"></script>
+<script src="../_web/page.js"></script>
+</body>
+</html>

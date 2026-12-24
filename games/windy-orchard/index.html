@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windy Orchard</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../_web/style.css">
+</head>
+<body>
+<header>
+<a class="back" href="../index.html">All games</a>
+<h1>Windy Orchard</h1>
+<p class="lead">Gusts push the fruit sideways as it falls.</p>
+</header>
+<main>
+<div id="stage">
+<div id="view">
+<canvas id="screen" width="384" height="272" tabindex="0" aria-label="C64 screen"></canvas>
+<button id="play" type="button">Start</button>
+<div class="badge" id="loading" hidden>Loading</div>
+<div class="badge" id="paused" hidden>Paused</div>
+</div>
+<div id="keyboard" role="group" aria-label="C64 keyboard" hidden></div>
+</div>
+<div class="bar">
+<button id="pause" type="button" aria-pressed="false">Pause</button>
+<button id="fast" type="button" aria-pressed="false">Fast forward</button>
+<button id="reset" type="button">Restart</button>
+<button id="mute" type="button" aria-pressed="false">Sound is on</button>
+<button id="keys" type="button" aria-pressed="false">C64 keyboard</button>
+<button id="full" type="button">Full screen</button>
+<a class="button main" href="windy-orchard.d64" download>Download disk image (.d64)</a>
+</div>
+<p id="note" role="status"></p>
+<div class="bar" id="saves" hidden>
+<span>This game saved files in this browser.</span>
+<button id="get-saves" type="button">Disk with your files</button>
+<button id="drop-saves" type="button">Erase them</button>
+</div>
+<h2>How to play</h2>
+<pre>A AND D MOVE THE BASKET. Q QUITS.
+CATCH ENOUGH TO CLEAR THE LEVEL.</pre>
+<h2>Levels and passwords</h2>
+<p>There are 20 levels, each harder than the last, and 3 lives per sitting. An 8-letter password is shown before every level and on game over. It stores your level and score, so no disk is needed.</p>
+<p>On the title screen press <strong>N</strong> for a new game, <strong>P</strong> to type a password, or <strong>Q</strong> to quit. Between levels, <strong>Q</strong> returns to the title.</p>
+<h2>Keyboard</h2>
+<p>Type as you would on a C64. The arrow keys are the cursor keys. <kbd>Esc</kbd> is RUN/STOP, <kbd>Backspace</kbd> is DEL, <kbd>Alt</kbd> is the Commodore key and <kbd>Page Up</kbd> is RESTORE.</p>
+<h2>Controller</h2>
+<p id="pad-state" role="status"></p>
+<p>Back (Select, Share) switches between playing and typing. When typing, the D-pad picks a key on the on-screen keyboard, A presses it, B is DEL, X is Space, Y is SHIFT and Start is RETURN. </p>
+<details>
+<summary>Buttons, and how to change them</summary>
+<table><tbody id="binds"></tbody></table>
+<p><button id="pad-reset" type="button" hidden>Back to the original buttons</button></p>
+</details>
+</main>
+<footer>Runs in a small C64 emulator inside this page.</footer>
+<script>window.PROGRAM = {"pad":{"left":"A","right":"D","a":"RETURN","b":"SPACE","start":"N","lt":"Q","rt":"P"},"joystick":false,"chords":false,"typing":false,"first":"N","id":"games/windy-orchard","name":"windy-orchard","file":"WINDY-ORCHARD","disk":[[336,"EQoBCCQIAQCPIFdJTkRZIE9SQ0hBUkQgLSBDNjQgQkFTSUMgVjIAOggCAElEsjY2Ok1EsjI6iSAyMDAwAHIIZACNIDEwMDA6QrIxOTpOsjaqTFY6SLIwOk2yMzpUsjA6gSBJsjAgpCA0OkYoSSmyMDqCIEkAmwhuAEuyMaq1KExWrTYpOkeytSgxMqtMVq0zKTqLIEezNSCnIEeyNQC9CHgAlyAxOTg0qzQwqkIsODU6lyA1NjI1Nqs0MKpCLDcA0wiCAKEgSyQ6iyBLJLIiUSIgpyCOAPMIjABPskI6iyBLJLIiQSIgryBCsTEwIKcgQrJCqzIADwmWAIsgSySyIgBOM6pJRKwxMTpDskOrMjU2rLUoQ60yNTYpAC4TtheLIEOzsVYoNimsMTaqVig3KSCwIExWszEgsCBMVrEyMCCnIEJEsjEANBPAF44AAAAxAGkShBeBIEqyMCCkIDE1OosgyihRJCxJqjEsMSmyyihBJCxKqjEsMSkgpyBDskoAghKOF4IgSjqLIEOzMCCnIEJEsjE6Q7IwAKQSmBdWKEkpsihDq0lEq0msNatQKa8gMTU6ULJDOoIgSQDbEqIXTFayVigwKawxNqpWKDEpOlNDslYoMimsNDA5NqpWKDMprDI1NqpWKDQprDE2qlYoNSkAAhOsF0OyTFasN6pTQ6wRDCAiUFJFU1MgQSBLRVkiOoEgRFqyMSCkIDkwMDqCIERaOo0gMTEwMDqJIDIxMDAAQxGIE1YoMCmytShMVq0xNik6VigxKbJMVqsxNqxWKDApOlSyU0MAdhGSE4EgSbI1IKQgMiCpIKsxOlYoSSmyVKsxNqy1KFStMTYpOlSytShUrTE2KTqCIEkAuRGcE0OyTFasN6pTQ6wzqklErDExOkOyQ6syNTastShDrTI1Nik6Vig2KbK1KEOtMTYpOlYoNymyQ6sxNqxWKDYpAOgRphNQVySyIiI6ULIwOoEgSbIwIKQgNzpQsihWKEkpqklEqkmsNapQKa8gMTUABhKw"],[340,"EQ5TU1dPUkQ6ICI7UFckACYPEAmZOpkgIlBSRVNTIEEgS0VZIChRPVRJVExFKSI6jSAxMTAwADoPGgmLIEsksiJRIiCnIDIxMDAAYA8kCVdOsjA6jSAxMDAwOpcgMTk4LDA6jSAxMDA6lyA2NDYsMQByDy4JiyBXTrIxIKcgMjUwMAClDzgJTEmyTEmrMTqLIExJsTAgpyBNJLIiVFJZIEFHQUlOISI6jSAxMjAwOokgMjMxMADHD0IJjSA1MDAwOo0gMTAwMDqZICJHQU1FIE9WRVIiOpkA9A9MCZkgIkNPTlRJTlVFIEFOWSBUSU1FIFdJVEg6IjqZOpkgIiAgIg=="],[342,"ERAwOlGyMDpLsjAANA3aB4YgVig3KTpBJLIiQkNERkdISktMTU5QUlNUWCI6VFQksiJXSU5EWSBPUkNIQVJEIgA+DeQHjSA5MDAAUQ00CJkgxygxNDcpO1RUJDqZAHsNPgiZICJBIEFORCBEIE1PVkUgVEhFIEJBU0tFVC4gUSBRVUlUUy4iAKQNQAiZICJDQVRDSCBFTk9VR0ggVE8gQ0xFQVIgVEhFIExFVkVMLiIAqg1CCJkA1g1ECJkgIkdVU1RTIFBVU0ggVEhFIEZSVUlUIFNJREVXQVlTIEFTIElUIgDlDUYImSAiRkFMTFMuIgAODoQImTqZICJOPU5FVw=="],[344,"ERKLIE1EsjEgryC7KDEpsy4zNSCnIFooSSmyNDI6UShJKbIxAEILEwGLIE1Es7EyIKcgiyC2KFgoSSmrQimxMTMgpyBYKEkpskIAeAsYAYIgSTqZIMcoMTkpOpk6mSAiQ0FVR0hUIjtIOyJPRiI7TjsiIExJVkVTIExFRlQiO00AhwsiAYsgTbOyMCCnII4AtAssAYsgSLGyTiCnIFdOsjE6TSSyIkJBU0tFVCBGVUxMISI6jSAxMjAwOo4A0gs2AYEgRLIxIKQgNjCrTFasMzqCIEQ6iSAxMzAA8wuEA4YgRig0KSxYKDQpLFkoNCksWig0KSxRKDQpOo4ABAzoAw=="],[346,"ERREIiCvIEKzMjkgpyBCskKqMgBACaAAiyBPs7FCIKcglyAxOTQ0qk8sMzI6lyAxOTQ0qkIsODU6lyA1NjIxNqpCLDcAZQmqAFSyVKoxOoEgSbIwIKQgS6sxOosgRihJKbIwIKcgMjYwAIwJtACXIDEwMjSqWShJKaw0MKpYKEkpLDMyOlkoSSmyWShJKaoxALkJvgCLIE1EsjIgryC7KDEpsy4zIKcgWChJKbJYKEkpqrUouygxKawzKasxAM8JwwCLIFgoSSmzOSCnIFgoSSmyOQDnCcQAiyBYKEkpsTMwIKcgWChJKbIzMAAwCsgAiyBZKEkpszIzIKcglyAxMA=="],[348,"EQETUFckslBXJKrKKEEkLFCqMSwxKTqCIEk6jgAeEnAXQkSyMTqLIMMoUSQps7E4IKcgjgA6EnoXQkSyMDpQsjA6gSBJsjAgpCA3OkOyqzEAaRKEF4EgSrIwIKQgMTU6iyDKKFEkLEmqMSwxKbLKKEEkLEqqMSwxKSCnIEOySgCCEo4XgiBKOosgQ7MwIKcgQkSyMTpDsjAApBKYF1YoSSmyKEOrSUSrSaw1q1ApryAxNTpQskM6giBJANsSohdMVrJWKDAprDE2qlYoMSk6U0OyVigyKaw0MDk2qlYoMymsMjU2qlYoNCmsMTaqVig1KQACE6wXQ7JMVqw3qlNDrA=="],[350,"EQI7UFckACoQVgmZOpkgIlBSRVNTIEEgS0VZIjqBIERasjEgpCA2MDA6giBEWjqNIDExMDA6iSAyMTAwAFAQxAlTQ7JTQ6pMVqwxMDqLIFNDsTY1MDAwIKcgU0OyNjUwMDAAhRDOCU0ksiJMRVZFTCBDTEVBUiEiOo0gMTIwMDpMVrJMVqoxOosgTFazsjIwIKcgMjMxMAC8ENgJTFayMjA6jSA1MDAwOo0gMTAwMDqZICIqKiogWU9VIE1BU1RFUkVEIElUISAqKioiOpkA5hDiCZkgIkZJTkFMIFNDT1JFIjtTQzqZICJQQVNTV09SRDogIjtQVyQAHBHsCZk6mQ=="],[352,"EQQgR0FNRSAgUD1QQVNTV09SRCAgUT1RVUlUIgA1Do4IjSAxMTAwOosgSySyIk4iIKcgTFayMTpTQ7IwOokgMjMwMABPDpgIiyBLJLIiUSIgpyCZIMcoMTQ3KTqAAGQOogiLIEsks7EiUCIgpyAyMTkwAI0OrAhRJLIiIjqXIDE5OCwwOoUgIlBBU1NXT1JEIjtRJDqNIDYwMDAAyA62CIsgQkSyMSCnIE0ksiJUSEFUIFBBU1NXT1JEIElTIE5PVCBWQUxJRCI6jSAxMjAwOokgMjEwMADaDvwITEmyMzpYsrsoq1RJKQD/DgYJjSA1MDAwOo0gMTAwMDqZICJQQQ=="],[354,"EQaZIMcoMTQ3KTtUVCQALQzyA5kgIkxFVkVMIjtMVjsiIExJVkVTIjtMSTsiIFNDT1JFIjtTQwA1DPwDmTqOAEEMTASXIDE5OCwwAFkMVgShIEskOosgSySyIiIgpyAxMTEwAF8MYASOAH4MsASZOpkgTSQ6gSBEWrIxIKQgOTAwOoIgRFo6jgCkDBQFlyA3ODEsWTqXIDc4MixYOpcgNzgzLDA6niA2NTUyMDqOANcM0AeXIDUzMjgwLDA6lyA1MzI4MSwwOpcgNjQ2LDE6lyA2NTAsMTI4OliyuyirVEkpAP8M1QdJsjA6SrIwOlCyMDpPsjA6WLIwOlmyMDpDsg=="],[356,"EQgyNKpZKEkprDQwqlgoSSksWihJKTqXIDU1Mjk2qlkoSSmsNDCqWChJKSxRKEkpOokgMjgwAFkK0gBGKEkpsjA6QbK2KFgoSSmrQimzMjqLIFooSSmyNDIgpyAyNDAAcQrcAIsgQSCnIEiySKoxOlNDslNDqjMAgwrhAIsgqCBBIKcgTbJNqzEAjQrmAIkgMjgwAJ0K8ACLIEEgpyBNsk2rMQCnCvoAiSAyODAAwQoEAYsgVLNHILAguygxKbEuNSCnIDI4MAAcCw4BVLIwOkYoSSmyMTpZKEkpsjM6WChJKbIxMKq1KLsoMSmsMjApOlooSSmyODE6UShJKbIyOhIBQQAV//8fFf//HxX//x8V//8fFf//HxX//x8V//8fFf//HxX//x8V//8fFf//HxX//x8V//8fFf//HxX//x8V//8fCaiqChH8/wcT//8HE///BxP//wcT//8HE///BxP//wcS//8DEv//AxL//wMS//8DEv//AxL//wMR//8BEf//ARH//wER//8BEf//AVdJTkRZLU9SQ0hBUkSgoKCgoDAxoDJBoKCgoAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/4IRAFdJTkRZLU9SQ0hBUkSgoKAAAAAAAAAAAAAMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"]]};</script>
+<script src="../_web/c64.js"></script>
+<script src="../_web/drive.js"></script>
+<script src="../_web/roms.js"></script>
+<script src="../_web/page.js"></script>
+</body>
+</html>

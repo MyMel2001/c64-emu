@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Water Hazards</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../_web/style.css">
+</head>
+<body>
+<header>
+<a class="back" href="../index.html">All games</a>
+<h1>Water Hazards</h1>
+<p class="lead">Ponds lie on the course.</p>
+</header>
+<main>
+<div id="stage">
+<div id="view">
+<canvas id="screen" width="384" height="272" tabindex="0" aria-label="C64 screen"></canvas>
+<button id="play" type="button">Start</button>
+<div class="badge" id="loading" hidden>Loading</div>
+<div class="badge" id="paused" hidden>Paused</div>
+</div>
+<div id="keyboard" role="group" aria-label="C64 keyboard" hidden></div>
+</div>
+<div class="bar">
+<button id="pause" type="button" aria-pressed="false">Pause</button>
+<button id="fast" type="button" aria-pressed="false">Fast forward</button>
+<button id="reset" type="button">Restart</button>
+<button id="mute" type="button" aria-pressed="false">Sound is on</button>
+<button id="keys" type="button" aria-pressed="false">C64 keyboard</button>
+<button id="full" type="button">Full screen</button>
+<a class="button main" href="water-hazards.d64" download>Download disk image (.d64)</a>
+</div>
+<p id="note" role="status"></p>
+<div class="bar" id="saves" hidden>
+<span>This game saved files in this browser.</span>
+<button id="get-saves" type="button">Disk with your files</button>
+<button id="drop-saves" type="button">Erase them</button>
+</div>
+<h2>How to play</h2>
+<pre>A/D SET POWER, 10S WITH W/S.
+SPACE SWINGS. FINISH 3 HOLES IN PAR.</pre>
+<h2>Levels and passwords</h2>
+<p>There are 20 levels, each harder than the last, and 3 lives per sitting. An 8-letter password is shown before every level and on game over. It stores your level and score, so no disk is needed.</p>
+<p>On the title screen press <strong>N</strong> for a new game, <strong>P</strong> to type a password, or <strong>Q</strong> to quit. Between levels, <strong>Q</strong> returns to the title.</p>
+<h2>Keyboard</h2>
+<p>Type as you would on a C64. The arrow keys are the cursor keys. <kbd>Esc</kbd> is RUN/STOP, <kbd>Backspace</kbd> is DEL, <kbd>Alt</kbd> is the Commodore key and <kbd>Page Up</kbd> is RESTORE.</p>
+<h2>Controller</h2>
+<p id="pad-state" role="status"></p>
+<p>Back (Select, Share) switches between playing and typing. When typing, the D-pad picks a key on the on-screen keyboard, A presses it, B is DEL, X is Space, Y is SHIFT and Start is RETURN. </p>
+<details>
+<summary>Buttons, and how to change them</summary>
+<table><tbody id="binds"></tbody></table>
+<p><button id="pad-reset" type="button" hidden>Back to the original buttons</button></p>
+</details>
+</main>
+<footer>Runs in a small C64 emulator inside this page.</footer>
+<script>window.PROGRAM = {"pad":{"up":"W","left":"A","down":"S","right":"D","a":"SPACE","b":"RETURN","start":"N","lt":"Q","rt":"P"},"joystick":false,"chords":false,"typing":false,"first":"N","id":"games/water-hazards","name":"water-hazards","file":"WATER-HAZARDS","disk":[[336,"EQoBCCQIAQCPIFdBVEVSIEhBWkFSRFMgLSBDNjQgQkFTSUMgVjIAOwgCAElEsjEyODpNRLIxOokgMjAwMABUCGQASLIxOlSyMDpHsjEyq7UoTFatNCkAnQhuAEyyOTCqtSi7KDEprDIwMCk6QrIwOlOyMDpQsjUwOleyMDpasqs5OTqLIE1EsjEgpyBasjQwqrUouygxKawoTKs3MCkpAMoIeACNIDEwMDA6iyBNRLIyIKcgV7K1KLsoMSmsKDExqkxWrDIpKas1q0xWAPkIggCZICJIT0xFIjtIOyJPRiAzICBTVFJPS0VTIjtUqlM7IkxJTUlUIjtHOpkAPQmMAACQF0xWslYoMCmsMTaqVigxKTpTQ7JWKDIprDQwOTaqVigzKawyNTaqVig0KawxNqpWKDUpAEQTrBdDskxWrDeqU0OsM6pJRKwxMTpDskOrMjU2rLUoQ60yNTYpAHATtheLIEOzsVYoNimsMTaqVig3KSCwIExWszEgsCBMVrEyMCCnIEJEsjEAdhPAF44AAAAxAKsShBeBIEqyMCCkIDE1OosgyihRJCxJqjEsMSmyyihBJCxKqjEsMSkgpyBDskoAxBKOF4IgSjqLIEOzMCCnIEJEsjE6Q7IwAOYSmBdWKEkpsihDq0lEq0msNatQKa8gMTU6ULJDOoIgSQAdE6IRDFRFUkVEIElUISAqKioiOpkAKBHiCZkgIkZJTkFMIFNDT1JFIjtTQzqZICJQQVNTV09SRDogIjtQVyQAXhHsCZk6mSAiUFJFU1MgQSBLRVkiOoEgRFqyMSCkIDkwMDqCIERaOo0gMTEwMDqJIDIxMDAAhRGIE1YoMCmytShMVq0xNik6VigxKbJMVqsxNqxWKDApOlSyU0MAuBGSE4EgSbI1IKQgMiCpIKsxOlYoSSmyVKsxNqy1KFStMTYpOlSytShUrTE2KTqCIEkA+xGcE0OyTFasN6pTQ6wzqklErDExOkOyQ6syNTastShDrTI1Nik6Vig2KbK1KEOtMTYp"],[340,"EQ5OT1QgVkFMSUQiOo0gMTIwMDqJIDIxMDAAHA/8CExJsjM6WLK7KKtUSSkAQQ8GCY0gNTAwMDqNIDEwMDA6mSAiUEFTU1dPUkQ6ICI7UFckAGgPEAmZOpkgIlBSRVNTIEEgS0VZIChRPVRJVExFKSI6jSAxMTAwAHwPGgmLIEsksiJRIiCnIDIxMDAAog8kCVdOsjA6jSAxMDAwOpcgMTk4LDA6jSAxMDA6lyA2NDYsMQC0Dy4JiyBXTrIxIKcgMjUwMADnDzgJTEmyTEmrMTqLIExJsTAgpyBNJLIiVFJZIEFHQUlOISI6jSAxMjAwOokgMjMxMAAJEEIJjSA1MA=="],[342,"ERAxLDA6lyA2NDYsMTqXIDY1MCwxMjg6WLK7KKtUSSkAPA3VB0myMDpKsjA6ULIwOk+yMDpYsjA6WbIwOkOyMDpRsjA6S7IwAHEN2geGIFYoNyk6QSSyIkJDREZHSEpLTE1OUFJTVFgiOlRUJLIiV0FURVIgSEFaQVJEUyIAew3kB40gOTAwAI4NNAiZIMcoMTQ3KTtUVCQ6mQCzDT4ImSAiQS9EIFNFVCBQT1dFUiwgMTBTIFdJVEggVy9TLiIA4A1ACJkgIlNQQUNFIFNXSU5HUy4gRklOSVNIIDMgSE9MRVMgSU4gUEFSLiIA5g1CCJkAFQ5ECJkgIlBPTkRTIA=="],[344,"ERIprDcpqzM6iyBFszAgpyBFsjAAKAssAU+yQjqLIEKzTCCnIEKyQqpFOokgMzIwADILNgFCskKrRQBtC0ABiyBNRLIxIK8gQrGyWiCvIEKzWqoyNSCnIFOyU6oxOkKyTzpNJLIiU1BMQVNIISI6jSAxMjAwAIsLSgGLILYoQqtMKbOyNqu1KExWrTYpIKcgMzcwAJsLVAGLIEKzMCCnIEKyMADHC14BiyBUqlOxskcgpyBNJLIiT1VUIE9GIFNUUk9LRVMiOo0gMTIwMDqOANELaAGJIDEyMAAQDHIBVLJUqlM6TSSyIklOIFRIRSBIT0xFISI6jSAxMjAwOlNDsg=="],[346,"ERSZICJQSU4gQVQiO0w7IiAgIEJBTEwgQVQiO0I6iyBNRLIxIKcgmSAiV0FURVIgRlJPTSI7WjsiVE8iO1qqMjUAVQmWAIsgTUSyMiCnIJkgIldJTkQiO1cAjQmgAIEgSbIwIKQgMzc6Q7I0NTpRskmsODqLIE1EsjEgryBRsbJaIK8gUbNaqjI1IKcgQ7I4NwDCCaoAlyAxMDI0qjE2rDQwqkksQzqXIDU1Mjk2qjE2rDQwqkksNaooQ7I4NymsqzE6giBJAOkJtABJsrUoTK04KTqLIEmzMzggpyCXIDEwMjSqMTWsNDCqSSw2ABgKvgBJsrUoQq04KTqLIEmxsg=="],[348,"EQE6Vig3KbJDqzE2rFYoNikAKhKmE1BXJLIiIjpQsjA6gSBJsjAgpCA3OlCyKFYoSSmqSUSqSaw1qlApryAxNQBIErATUFckslBXJKrKKEEkLFCqMSwxKTqCIEk6jgBgEnAXQkSyMTqLIMMoUSQps7E4IKcgjgB8EnoXQkSyMDpQsjA6gSBJsjAgpCA3OkOyqzEAqxKEF4EgSrIwIKQgMTU6iyDKKFEkLEmqMSwxKbLKKEEkLEqqMSwxKSCnIEOySgDEEo4XgiBKOosgQ7MwIKcgQkSyMTpDsjAA5hKYF1YoSSmyKEOrSUSrSaw1q1ApryAxNTpQskM6giBJAB0Tog=="],[350,"EQIwMDqNIDEwMDA6mSAiR0FNRSBPVkVSIjqZADYQTAmZICJDT05USU5VRSBBTlkgVElNRSBXSVRIOiI6mTqZICIgICI7UFckAGwQVgmZOpkgIlBSRVNTIEEgS0VZIjqBIERasjEgpCA2MDA6giBEWjqNIDExMDA6iSAyMTAwAJIQxAlTQ7JTQ6pMVqwxMDqLIFNDsTY1MDAwIKcgU0OyNjUwMDAAxxDOCU0ksiJMRVZFTCBDTEVBUiEiOo0gMTIwMDpMVrJMVqoxOosgTFazsjIwIKcgMjMxMAD+ENgJTFayMjA6jSA1MDAwOo0gMTAwMDqZICIqKiogWU9VIE1BUw=="],[352,"EQRMSUUgT04gVEhFIENPVVJTRS4gU1BMQVNIRVMgQ09TVCIAJw5GCJkgIkEgU1RST0tFLiIAUA6ECJk6mSAiTj1ORVcgR0FNRSAgUD1QQVNTV09SRCAgUT1RVUlUIgB3Do4IjSAxMTAwOosgSySyIk4iIKcgTFayMTpTQ7IwOokgMjMwMACRDpgIiyBLJLIiUSIgpyCZIMcoMTQ3KTqAAKYOogiLIEsks7EiUCIgpyAyMTkwAM8OrAhRJLIiIjqXIDE5OCwwOoUgIlBBU1NXT1JEIjtRJDqNIDYwMDAACg+2CIsgQkSyMSCnIE0ksiJUSEFUIFBBU1NXT1JEIElTIA=="],[354,"EQZTQ6oyMDpIskiqMTqLIEizsjMgpyAxMTAAKgx8AVNDslNDqihHq1QprDE1OldOsjE6jgAwDIQDjgBBDOgDmSDHKDE0Nyk7VFQkAGoM8gOZICJMRVZFTCI7TFY7IiBMSVZFUyI7TEk7IiBTQ09SRSI7U0MAcgz8A5k6jgB+DEwElyAxOTgsMACWDFYEoSBLJDqLIEsksiIiIKcgMTExMACcDGAEjgC7DLAEmTqZIE0kOoEgRFqyMSCkIDkwMDqCIERaOo4A4QwUBZcgNzgxLFk6lyA3ODIsWDqXIDc4MywwOp4gNjU1MjA6jgAUDdAHlyA1MzI4MCwwOpcgNTMyOA=="],[356,"EQgwIK8gSbMzOCCnIJcgMTAyNKoxNaw0MKpJLDgxAD4KyABYsjA6WbIxOTqNIDEzMDA6mSAiUE9XRVIiO1A7IiAgICIAVgrSAI0gMTEwMDqLIEsksiJRIiCnII4AawrcAIsgSySyIkQiIKcgULJQqjEAgArmAIsgSySyIkEiIKcgULJQqzEAlgrwAIsgSySyIlciIKcgULJQqjEwAKwK+gCLIEsksiJTIiCnIFCyUKsxMAC8CgQBiyBQszEgpyBQsjEA0AoOAYsgULExNTAgpyBQsjE1MADkChgBiyBLJLOxIiAiIKcgMjAwAAwLIgFTslOqMTpFslCqV6q1KLsoMRIBQQAV//8fFf//HxX//x8V//8fFf//HxX//x8V//8fFf//HxX//x8V//8fFf//HxX//x8V//8fFf//HxX//x8V//8fCaiqChH8/wcT//8HE///BxP//wcT//8HE///BxP//wcS//8DEv//AxL//wMS//8DEv//AxL//wMR//8BEf//ARH//wER//8BEf//AVdBVEVSLUhBWkFSRFOgoKCgoDAxoDJBoKCgoAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/4IRAFdBVEVSLUhBWkFSRFOgoKAAAAAAAAAAAAAMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"]]};</script>
+<script src="../_web/c64.js"></script>
+<script src="../_web/drive.js"></script>
+<script src="../_web/roms.js"></script>
+<script src="../_web/page.js"></script>
+</body>
+</html>
