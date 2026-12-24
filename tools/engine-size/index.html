@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Engine Size</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../webs/style.css">
+</head>
+<body>
+<header>
+<a class="back" href="../index.html">All tools</a>
+<h1>Engine Size</h1>
+<p class="lead">Displacement and compression ratio of an engine from bore and stroke.</p>
+</header>
+<main>
+<div id="stage">
+<div id="view">
+<canvas id="screen" width="384" height="272" tabindex="0" aria-label="C64 screen"></canvas>
+<button id="play" type="button">Start</button>
+<div class="badge" id="loading" hidden>Loading</div>
+<div class="badge" id="paused" hidden>Paused</div>
+</div>
+<div id="keyboard" role="group" aria-label="C64 keyboard" hidden></div>
+</div>
+<div class="bar">
+<button id="pause" type="button" aria-pressed="false">Pause</button>
+<button id="fast" type="button" aria-pressed="false">Fast forward</button>
+<button id="reset" type="button">Restart</button>
+<button id="mute" type="button" aria-pressed="false">Sound is on</button>
+<button id="keys" type="button" aria-pressed="false">C64 keyboard</button>
+<button id="full" type="button">Full screen</button>
+<a class="button main" href="engine-size.d64" download>Download disk image (.d64)</a>
+</div>
+<p id="note" role="status"></p>
+<div class="bar" id="saves" hidden>
+<span>This tool saved files in this browser.</span>
+<button id="get-saves" type="button">Disk with your files</button>
+<button id="drop-saves" type="button">Erase them</button>
+</div>
+<h2>How to use</h2>
+<p>Press a number to change that value, then RETURN. An empty entry keeps the old value.</p>
+<div class="scroll"><table><thead><tr><th>Key</th><th>Value</th></tr></thead><tbody>
+<tr><td>1</td><td>BORE MM</td></tr>
+<tr><td>2</td><td>STROKE MM</td></tr>
+<tr><td>3</td><td>CYLINDERS</td></tr>
+<tr><td>4</td><td>CHAMBER CC (EACH)</td></tr>
+</tbody></table></div>
+<p><code>S</code> shows a password that holds your values, <code>L</code> loads one, <code>Q</code> quits. No disk is needed. A password from one tool is rejected by the others.</p>
+<h2>Keyboard</h2>
+<p>Type as you would on a C64. The arrow keys are the cursor keys. <kbd>Esc</kbd> is RUN/STOP, <kbd>Backspace</kbd> is DEL, <kbd>Alt</kbd> is the Commodore key and <kbd>Page Up</kbd> is RESTORE.</p>
+<h2>Controller</h2>
+<p id="pad-state" role="status"></p>
+<p>Back (Select, Share) switches between playing and typing. When typing, the D-pad picks a key on the on-screen keyboard, A presses it, B is DEL, X is Space, Y is SHIFT and Start is RETURN. </p>
+<details>
+<summary>Buttons, and how to change them</summary>
+<table><tbody id="binds"></tbody></table>
+<p><button id="pad-reset" type="button" hidden>Back to the original buttons</button></p>
+</details>
+</main>
+<footer>Runs in a small C64 emulator inside this page.</footer>
+<script>window.PROGRAM = {"pad":{"a":"SPACE","b":"RETURN","start":"RETURN","x":"0","y":"E","rb":"L","lb":"S","lt":"Q"},"joystick":false,"chords":false,"typing":true,"first":"RETURN","id":"tools/engine-size","name":"engine-size","file":"ENGINE-SIZE","disk":[[336,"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"],[356,"EQhYOo0gMzUwMDpSJLJaUiQ6jSAxNzAwOo4AXgpABk9LsjA6lyAxNDQsMDqXIDc4MCxEVjqeIDY1NDU3OpcgNzgwLDExMTqeIDY1NDI3Op4gNjU0NTQ6iyBTVLIwIKcgT0uyMQBkCkoGjgB6CqQGWkSyMDqLIFpSJLIiIiCnII4AyAquBoEgWk+ywyhaUiQpIKQgMSCpIKsxOosgyihaUiQsWk8sMSmyIkUiIKcgiyC2KMUoyihaUiQsWk+qMSkpKbEyMCCnIFpSJLIiMCIA3Qq4BoIgWk86WkSyxShaUiQpOo4AFwvQB5cgNTMyODAsMDqXIDUzMjgxLDA6lyA2NBIBQQAV//8fFf//HxX//x8V//8fFf//HxX//x8V//8fFf//HxX//x8V//8fFf//HxX//x8V//8fFf//HxX//x8V//8fAQAACBH8/wcT//8HE///BxP//wcT//8HE///BxP//wcS//8DEv//AxL//wMS//8DEv//AxL//wMR//8BEf//ARH//wER//8BEf//AUVOR0lORS1TSVpFoKCgoKCgoDAxoDJBoKCgoAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/4IRAEVOR0lORS1TSVpFoKCgoKAAAAAAAAAAAAAUAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"]]};</script>
+<script src="../webs/c64.js"></script>
+<script src="../webs/drive.js"></script>
+<script src="../webs/roms.js"></script>
+<script src="../webs/page.js"></script>
+</body>
+</html>
